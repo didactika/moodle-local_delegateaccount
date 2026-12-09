@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - A site with the plugin's files but not the plugin installed no longer stops with the notice that the capability local/delegateaccount:use was not found: the user menu and the administration page leave out the plugin until its capabilities exist.
+- The notifications of a delegation are sent when only the authorised user or only the delegated account receives them: the plugin loaded only the recipients and stopped without a word because the message also names the other person.
+- A notification is sent when the person who granted or revoked the access is unknown, for example a script or a deleted account: that person only fills {$a->actor} of a custom message, which is left empty.
 
 ## [1.3.1-m405] - 2026-11-25
 

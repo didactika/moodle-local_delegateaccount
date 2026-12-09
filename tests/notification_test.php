@@ -193,6 +193,72 @@ final class notification_test extends \advanced_testcase {
     }
 
     /**
+     * With only the authorised user as recipient, they still read about the account they can use.
+     */
+    public function test_only_the_authorised_user_is_notified(): void {
+        set_config('notificationrecipients', 'authorised', 'local_delegateaccount');
+
+        $sink = $this->redirectMessages();
+        $id = $this->create_delegation();
+        $messages = $this->index_by_recipient($sink->get_messages());
+
+        $this->assertSame([(int)$this->realuser->id], array_keys($messages));
+        $this->assertStringContainsString(
+            'You can now access the account of Tom Target',
+            $messages[(int)$this->realuser->id]->fullmessagehtml
+        );
+
+        $sink->clear();
+        manager::revoke_delegations([$id]);
+        $this->assertSame([(int)$this->realuser->id], array_keys($this->index_by_recipient($sink->get_messages())));
+    }
+
+    /**
+     * With only the delegated account as recipient, it still reads who can use it.
+     */
+    public function test_only_the_delegated_account_is_notified(): void {
+        set_config('notificationrecipients', 'target', 'local_delegateaccount');
+
+        $sink = $this->redirectMessages();
+        $id = $this->create_delegation();
+        $messages = $this->index_by_recipient($sink->get_messages());
+
+        $this->assertSame([(int)$this->target->id], array_keys($messages));
+        $this->assertStringContainsString(
+            'Ada Authorised can now access your account',
+            $messages[(int)$this->target->id]->fullmessagehtml
+        );
+
+        $sink->clear();
+        manager::revoke_delegations([$id]);
+        $this->assertSame([(int)$this->target->id], array_keys($this->index_by_recipient($sink->get_messages())));
+    }
+
+    /**
+     * The person who acted only fills {$a->actor}, so the notification is sent without them, with that placeholder empty.
+     */
+    public function test_notification_is_sent_without_the_actor(): void {
+        global $DB, $USER;
+
+        set_config('notificationtemplate_granted_en', '<p>Granted by [{$a->actor}]</p>', 'local_delegateaccount');
+        $id = $this->create_delegation();
+        $delegation = $DB->get_record('local_delegateaccount', ['id' => $id], '*', MUST_EXIST);
+
+        $sink = $this->redirectMessages();
+        $this->assertTrue(notification_manager::notify($delegation, notification_manager::ACTION_CREATED, (int)$USER->id));
+        foreach ($sink->get_messages() as $message) {
+            $this->assertStringContainsString('Granted by [' . fullname($USER) . ']', $message->fullmessagehtml);
+        }
+
+        $sink->clear();
+        $this->assertTrue(notification_manager::notify($delegation, notification_manager::ACTION_CREATED, 0));
+        $this->assertCount(2, $sink->get_messages());
+        foreach ($sink->get_messages() as $message) {
+            $this->assertStringContainsString('Granted by []', $message->fullmessagehtml);
+        }
+    }
+
+    /**
      * Never notify stops notifications for delegations created while notifications were on.
      */
     public function test_never_policy_applies_to_existing_delegations(): void {
