@@ -750,17 +750,28 @@ class manager {
      * @return array<int, array<int, \stdClass>> Map of delegateduserid => [realuserid => user record].
      */
     public static function get_real_users_for_delegated_accounts(array $delegateduserids): array {
-        global $DB;
+        global $CFG, $DB;
 
         $delegateduserids = array_values(array_unique(array_filter(
             array_map('intval', $delegateduserids),
-            static fn(int $id): bool => $id > 0
+            static fn(int $id): bool => $id > 0 && !isguestuser($id)
         )));
+        if (self::protect_privileged_targets()) {
+            $adminids = array_fill_keys(
+                array_filter(array_map('intval', explode(',', (string)$CFG->siteadmins))),
+                true
+            );
+            $delegateduserids = array_values(array_filter(
+                $delegateduserids,
+                static fn(int $id): bool => !isset($adminids[$id])
+            ));
+        }
         if (empty($delegateduserids)) {
             return [];
         }
 
         [$delinsql, $delparams] = $DB->get_in_or_equal($delegateduserids, SQL_PARAMS_NAMED, 'del');
+        [$authorisedsql, $authorisedparams] = self::get_authorised_users_condition('u.id');
         $userfields = \core_user\fields::for_name()->get_sql('u', false, '', '', false)->selects;
         $now = time();
 
@@ -776,31 +787,24 @@ class manager {
                   JOIN {user} u ON u.id = da.realuserid
                   JOIN {user} u2 ON u2.id = da.delegateduserid
                  WHERE da.delegateduserid $delinsql
+                   AND da.realuserid <> da.delegateduserid
                    AND da.activekey = 0
                    AND da.timerevoked = 0
                    AND da.timestart <= :timestartnow
                    AND (da.timeend = 0 OR da.timeend > :timeendnow)
                    AND u.deleted = 0
                    AND u.suspended = 0
+                   AND $authorisedsql
                    AND u2.deleted = 0
                    AND u2.suspended = 0
               ORDER BY u.lastname ASC, u.firstname ASC, u.id ASC";
 
-        $records = $DB->get_records_sql($sql, array_merge($delparams, [
+        $records = $DB->get_records_sql($sql, $delparams + $authorisedparams + [
             'timestartnow' => $now,
             'timeendnow' => $now,
-        ]));
+        ]);
         if (empty($records)) {
             return [];
-        }
-
-        $syscontext = \context_system::instance();
-        $authorisedids = [];
-        foreach (\get_users_by_capability($syscontext, 'local/delegateaccount:use', 'u.id') as $capableuser) {
-            $authorisedids[(int)$capableuser->id] = true;
-        }
-        foreach (get_admins() as $admin) {
-            $authorisedids[(int)$admin->id] = true;
         }
 
         $result = [];
@@ -810,10 +814,6 @@ class manager {
             }
 
             $realuserid = (int)$record->id;
-            if (!isset($authorisedids[$realuserid])) {
-                continue;
-            }
-
             $delegateduserid = (int)$record->delegateduserid;
             $result[$delegateduserid][$realuserid] = (object)[
                 'id' => $realuserid,
