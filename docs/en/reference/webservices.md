@@ -16,6 +16,7 @@ for that integration.
 | --- | --- | --- |
 | `local_delegateaccount_get_delegations` | `local/delegateaccount:view` | Read a stable page of delegation records. |
 | `local_delegateaccount_get_user_delegations` | `local/delegateaccount:view` | Read one authorised user's delegation history. |
+| `local_delegateaccount_get_real_users_for_delegated_accounts` | `local/delegateaccount:view` | Resolve one or more target accounts (paginated) to their active, authorised real users and `outcome` (`delegated` or `notdelegated`). |
 | `local_delegateaccount_create_delegation` | `local/delegateaccount:create` | Create one delegation idempotently using scalar identifiers. |
 | `local_delegateaccount_create_delegations` | `local/delegateaccount:create` | Create a user-by-target matrix idempotently. |
 | `local_delegateaccount_update_delegations` | `local/delegateaccount:update` | Apply one validity period and notification decision to selected records. |
@@ -131,6 +132,17 @@ GET https://moodle.example/webservice/rest/server.php
 ?wstoken=<SECRET>&moodlewsrestformat=json
 &wsfunction=local_delegateaccount_get_user_delegations
 &realuserid=120&page=0&perpage=25&status=active
+```
+
+Resolve one or more target accounts to their currently active, authorised real
+users (each entry reports `isdelegated` and `outcome`: `delegated` or
+`notdelegated`):
+
+```text
+GET https://moodle.example/webservice/rest/server.php
+?wstoken=<SECRET>&moodlewsrestformat=json
+&wsfunction=local_delegateaccount_get_real_users_for_delegated_accounts
+&delegateduserids[0]=450&delegateduserids[1]=451&page=0&perpage=25
 ```
 
 Revoke two records explicitly:

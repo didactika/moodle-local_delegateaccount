@@ -12,6 +12,7 @@ order: 42
 | --- | --- | --- |
 | `local_delegateaccount_get_delegations` | `local/delegateaccount:view` | Leer una página estable de registros de delegaciones. |
 | `local_delegateaccount_get_user_delegations` | `local/delegateaccount:view` | Leer el historial de delegaciones de un usuario autorizado. |
+| `local_delegateaccount_get_real_users_for_delegated_accounts` | `local/delegateaccount:view` | Resolver una o varias cuentas de destino (paginadas) en sus usuarios reales activos y autorizados y su `outcome` (`delegated` o `notdelegated`). |
 | `local_delegateaccount_create_delegation` | `local/delegateaccount:create` | Crear una delegación de forma idempotente usando identificadores escalares. |
 | `local_delegateaccount_create_delegations` | `local/delegateaccount:create` | Crear de forma idempotente una matriz de usuarios por destinos. |
 | `local_delegateaccount_update_delegations` | `local/delegateaccount:update` | Aplicar un periodo de validez y una decisión de notificación a los registros seleccionados. |
@@ -89,6 +90,15 @@ GET https://moodle.example/webservice/rest/server.php
 ?wstoken=<SECRET>&moodlewsrestformat=json
 &wsfunction=local_delegateaccount_get_user_delegations
 &realuserid=120&page=0&perpage=25&status=active
+```
+
+Resolver una o varias cuentas de destino en los usuarios reales activos y autorizados que pueden actuar en su nombre (cada cuenta incluye `isdelegated` y `outcome`: `delegated` o `notdelegated`):
+
+```text
+GET https://moodle.example/webservice/rest/server.php
+?wstoken=<SECRET>&moodlewsrestformat=json
+&wsfunction=local_delegateaccount_get_real_users_for_delegated_accounts
+&delegateduserids[0]=450&delegateduserids[1]=451&page=0&perpage=25
 ```
 
 Revocar dos registros de forma explícita:

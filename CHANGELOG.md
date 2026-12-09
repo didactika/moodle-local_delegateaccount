@@ -5,6 +5,13 @@ All notable changes to this plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.3-m405] - 2026-12-09
+
+### Added
+
+- `manager::get_real_users_for_delegated_accounts()` resolves one or more target accounts to the active, authorised real users who currently hold delegation access to them.
+- New paginated read web-service function `local_delegateaccount_get_real_users_for_delegated_accounts` (requires `local/delegateaccount:view`), resolving one or more target accounts and reporting `isdelegated` and `outcome` (`delegated` or `notdelegated`) alongside their active authorised real users through the **Delegated account management** external service.
+
 ## [1.3.2-m405] - 2026-12-09
 
 ### Fixed
