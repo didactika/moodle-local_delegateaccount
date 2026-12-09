@@ -57,18 +57,19 @@ class notification_manager {
             return false;
         }
 
-        $userids[] = $actorid;
-        $users = $DB->get_records_list(
-            'user',
-            'id',
-            array_unique($userids)
-        );
-        if (!isset($users[$delegation->realuserid], $users[$delegation->delegateduserid], $users[$actorid])) {
+        // The message names both people of the delegation whoever receives it, and the person who acted only fills
+        // {$a->actor}, so a missing actor (a script, or a deleted account) does not stop the notification.
+        $users = $DB->get_records_list('user', 'id', array_unique([
+            (int)$delegation->realuserid,
+            (int)$delegation->delegateduserid,
+            $actorid,
+        ]));
+        if (!isset($users[$delegation->realuserid], $users[$delegation->delegateduserid])) {
             return false;
         }
 
         $sent = false;
-        foreach (self::get_recipient_ids($delegation) as $recipientid) {
+        foreach ($userids as $recipientid) {
             if (!isset($users[$recipientid])) {
                 continue;
             }
@@ -81,7 +82,7 @@ class notification_manager {
                 $delegation,
                 $users[$delegation->realuserid],
                 $users[$delegation->delegateduserid],
-                $users[$actorid],
+                $users[$actorid] ?? null,
                 $recipient
             );
 
@@ -150,7 +151,7 @@ class notification_manager {
      * @param \stdClass $delegation Delegation database record.
      * @param \stdClass $authoriseduser Authorised user record.
      * @param \stdClass $delegateduser Delegated account record.
-     * @param \stdClass $actor User who performed the action.
+     * @param \stdClass|null $actor User who performed the action, if known.
      * @param \stdClass $recipient Notification recipient.
      * @return \core\message\message Message ready to send.
      */
@@ -161,7 +162,7 @@ class notification_manager {
         \stdClass $delegation,
         \stdClass $authoriseduser,
         \stdClass $delegateduser,
-        \stdClass $actor,
+        ?\stdClass $actor,
         \stdClass $recipient
     ): \core\message\message {
         // Compose in the recipient's language, so that dates and any other text formatted
@@ -280,7 +281,7 @@ class notification_manager {
      * @param \stdClass $delegation Delegation database record.
      * @param \stdClass $authoriseduser Authorised user record.
      * @param \stdClass $delegateduser Target account record.
-     * @param \stdClass $actor User who performed the action.
+     * @param \stdClass|null $actor User who performed the action, if known.
      * @param \stdClass $recipient Notification recipient.
      * @return string Rendered HTML notification.
      */
@@ -291,7 +292,7 @@ class notification_manager {
         \stdClass $delegation,
         \stdClass $authoriseduser,
         \stdClass $delegateduser,
-        \stdClass $actor,
+        ?\stdClass $actor,
         \stdClass $recipient
     ): string {
         global $OUTPUT, $SITE;
@@ -317,7 +318,7 @@ class notification_manager {
                 'customcontent' => self::replace_placeholders($customcontent, [
                     'authoriseduser' => s($names->authoriseduser),
                     'delegateduser' => s($names->delegateduser),
-                    'actor' => s(fullname($actor)),
+                    'actor' => $actor ? s(fullname($actor)) : '',
                     'timestart' => s($timestart),
                     'timeend' => s($timeend),
                     'sitefullname' => s($names->sitefullname),
