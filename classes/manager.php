@@ -744,6 +744,92 @@ class manager {
     }
 
     /**
+     * Retrieves active authorised real users grouped by delegated target account ID.
+     *
+     * @param int[] $delegateduserids Target delegated account user IDs.
+     * @return array<int, array<int, \stdClass>> Map of delegateduserid => [realuserid => user record].
+     */
+    public static function get_real_users_for_delegated_accounts(array $delegateduserids): array {
+        global $DB;
+
+        $delegateduserids = array_values(array_unique(array_filter(
+            array_map('intval', $delegateduserids),
+            static fn(int $id): bool => $id > 0
+        )));
+        if (empty($delegateduserids)) {
+            return [];
+        }
+
+        [$delinsql, $delparams] = $DB->get_in_or_equal($delegateduserids, SQL_PARAMS_NAMED, 'del');
+        $userfields = \core_user\fields::for_name()->get_sql('u', false, '', '', false)->selects;
+        $now = time();
+
+        $sql = "SELECT da.id AS delegationid,
+                       da.delegateduserid,
+                       da.timestart,
+                       da.timeend,
+                       da.timerevoked,
+                       da.activekey,
+                       u.id,
+                       $userfields
+                  FROM {local_delegateaccount} da
+                  JOIN {user} u ON u.id = da.realuserid
+                  JOIN {user} u2 ON u2.id = da.delegateduserid
+                 WHERE da.delegateduserid $delinsql
+                   AND da.activekey = 0
+                   AND da.timerevoked = 0
+                   AND da.timestart <= :timestartnow
+                   AND (da.timeend = 0 OR da.timeend > :timeendnow)
+                   AND u.deleted = 0
+                   AND u.suspended = 0
+                   AND u2.deleted = 0
+                   AND u2.suspended = 0
+              ORDER BY u.lastname ASC, u.firstname ASC, u.id ASC";
+
+        $records = $DB->get_records_sql($sql, array_merge($delparams, [
+            'timestartnow' => $now,
+            'timeendnow' => $now,
+        ]));
+        if (empty($records)) {
+            return [];
+        }
+
+        $syscontext = \context_system::instance();
+        $authorisedids = [];
+        foreach (\get_users_by_capability($syscontext, 'local/delegateaccount:use', 'u.id') as $capableuser) {
+            $authorisedids[(int)$capableuser->id] = true;
+        }
+        foreach (get_admins() as $admin) {
+            $authorisedids[(int)$admin->id] = true;
+        }
+
+        $result = [];
+        foreach ($records as $record) {
+            if (self::get_delegation_status($record, $now) !== self::STATUS_ACTIVE) {
+                continue;
+            }
+
+            $realuserid = (int)$record->id;
+            if (!isset($authorisedids[$realuserid])) {
+                continue;
+            }
+
+            $delegateduserid = (int)$record->delegateduserid;
+            $result[$delegateduserid][$realuserid] = (object)[
+                'id' => $realuserid,
+                'firstname' => $record->firstname,
+                'lastname' => $record->lastname,
+                'middlename' => $record->middlename,
+                'alternatename' => $record->alternatename,
+                'firstnamephonetic' => $record->firstnamephonetic,
+                'lastnamephonetic' => $record->lastnamephonetic,
+            ];
+        }
+
+        return $result;
+    }
+
+    /**
      * Returns one stable page of delegation records for component and external consumers.
      *
      * @param int $page Zero-based page number.
