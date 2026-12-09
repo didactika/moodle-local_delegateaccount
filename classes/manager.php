@@ -958,7 +958,7 @@ class manager {
             'local_delegateaccount',
             "realuserid $realsql AND delegateduserid $delegatedsql AND activekey = 0",
             $params + $delegatedparams,
-            '',
+            'id ASC',
             'id, realuserid, delegateduserid'
         );
 
