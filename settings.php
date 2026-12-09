@@ -225,15 +225,17 @@ if ($hassiteconfig) {
     $ADMIN->add('localplugins', $settings);
 }
 
+// Moodle reads this file before the plugin is installed, when its capabilities do not exist yet.
 if (
-    $hassiteconfig ||
-    has_any_capability(
+    get_capability_info('local/delegateaccount:view') &&
+    get_capability_info('local/delegateaccount:manage') &&
+    ($hassiteconfig || has_any_capability(
         [
             'local/delegateaccount:view',
             'local/delegateaccount:manage',
         ],
         context_system::instance()
-    )
+    ))
 ) {
     $managepage = new admin_externalpage(
         'local_delegateaccount_manage',

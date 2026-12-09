@@ -41,6 +41,8 @@ final class before_top_of_body {
             !isloggedin() ||
             isguestuser() ||
             \core\session\manager::is_loggedinas() ||
+            // Moodle runs the hooks of a plugin that is on disk but not installed yet, when the capability does not exist.
+            !get_capability_info('local/delegateaccount:use') ||
             !has_capability('local/delegateaccount:use', \context_system::instance())
         ) {
             return;
