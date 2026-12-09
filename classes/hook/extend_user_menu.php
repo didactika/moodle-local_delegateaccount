@@ -37,7 +37,11 @@ final class extend_user_menu {
             return;
         }
 
-        if (!has_capability('local/delegateaccount:use', \context_system::instance())) {
+        // Moodle runs the hooks of a plugin that is on disk but not installed yet, when the capability does not exist.
+        if (
+            !get_capability_info('local/delegateaccount:use') ||
+            !has_capability('local/delegateaccount:use', \context_system::instance())
+        ) {
             return;
         }
 
