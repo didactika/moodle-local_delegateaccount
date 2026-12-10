@@ -267,6 +267,7 @@ $string['perm_form_hint'] = 'Select Save changes at the foot of the page to appl
 $string['perm_intro_delegation'] = 'What a session opened through this delegation may do. Not set keeps the setting of the site, or what the roles of the account give it.';
 $string['perm_intro_site'] = 'What every delegated session may do, whichever delegation opened it. Not set keeps what the roles of the account give it; a delegation can set its own permission on top.';
 $string['perm_legend'] = 'What each permission does';
+$string['perm_lists_note'] = 'Some Moodle lists, such as My courses, the participants or the graders of a course, are built from the roles of the account and do not see these permissions. They may show something the session cannot open, or leave out something it can. Whatever the session opens or does is always checked with these permissions.';
 $string['perm_notset'] = 'Not set';
 $string['perm_notset_desc'] = 'No change: the account keeps what its roles give it.';
 $string['perm_permission_for'] = 'Permission for {$a}';

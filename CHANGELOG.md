@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Lifting a restriction of the site for a delegation (setting Prevent or Allow where the site prohibits, or Allow where it prevents), by saving, changing several delegations at once or copying, asks for a second confirmation in a dialog with a box to tick. The web services `local_delegateaccount_save_session_permissions` and `local_delegateaccount_update_session_permissions` refuse it with `error_weakensite` unless `confirmweaken` is set.
+- The permission editor explains that some Moodle lists (My courses, participants, graders) are built from the roles of the account and do not see the session permissions, while everything the session opens or does is checked with them. Tests cover these course flows.
 
 ### Changed
 
