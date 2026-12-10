@@ -311,6 +311,8 @@ final class session_capabilities_test extends \advanced_testcase {
         $course = $this->getDataGenerator()->create_course();
         $coursecontext = \context_course::instance($course->id);
         $this->getDataGenerator()->enrol_user($target->id, $course->id, 'student');
+        // The next request loads the access data of the account with the enrolment.
+        reload_all_capabilities();
         session_capabilities::apply();
 
         $this->assertTrue(is_viewing($coursecontext, $real->id));
@@ -342,6 +344,7 @@ final class session_capabilities_test extends \advanced_testcase {
         $course = $this->getDataGenerator()->create_course();
         $this->getDataGenerator()->enrol_user($target->id, $course->id, 'student');
         set_config('realusercourseaccess', 0, 'local_delegateaccount');
+        reload_all_capabilities();
         session_capabilities::apply();
 
         $this->assertFalse(session_capabilities::real_user_course_access_enabled());
