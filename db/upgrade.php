@@ -192,5 +192,33 @@ function xmldb_local_delegateaccount_upgrade(int $oldversion): bool {
         upgrade_plugin_savepoint(true, 2026121003, 'local', 'delegateaccount');
     }
 
+    if ($oldversion < 2026121004) {
+        // The subject and message of each action are now set apart for the authorised user and for the delegated account. A
+        // subject or message saved before goes to both, as both received it until now.
+        foreach (['granted', 'revoked'] as $action) {
+            foreach (['notificationsubject', 'notificationtemplate'] as $type) {
+                $prefix = $type . '_' . $action . '_';
+                foreach ((array)get_config('local_delegateaccount') as $name => $value) {
+                    if (strpos($name, $prefix) !== 0) {
+                        continue;
+                    }
+                    $language = substr($name, strlen($prefix));
+                    if (!preg_match('/^[a-z0-9_]+$/', $language) || preg_match('/^(authorised|target)_/', $language)) {
+                        continue;
+                    }
+                    foreach (['authorised', 'target'] as $audience) {
+                        $newname = $type . '_' . $action . '_' . $audience . '_' . $language;
+                        if ((string)get_config('local_delegateaccount', $newname) === '') {
+                            set_config($newname, $value, 'local_delegateaccount');
+                        }
+                    }
+                    unset_config($name, 'local_delegateaccount');
+                }
+            }
+        }
+
+        upgrade_plugin_savepoint(true, 2026121004, 'local', 'delegateaccount');
+    }
+
     return true;
 }

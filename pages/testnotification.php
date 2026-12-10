@@ -27,21 +27,19 @@ require_once(__DIR__ . '/../../../config.php');
 use local_delegateaccount\form\test_notification_form;
 use local_delegateaccount\notification_manager;
 
-require_login();
+require_once($CFG->libdir . '/adminlib.php');
+
+admin_externalpage_setup('local_delegateaccount_testnotification');
 \local_delegateaccount\permission::require_not_delegated();
-$context = context_system::instance();
-require_capability('moodle/site:config', $context);
 
 $url = new moodle_url('/local/delegateaccount/pages/testnotification.php');
 $settingsurl = new moodle_url('/admin/settings.php', ['section' => 'local_delegateaccount_settings']);
 $title = get_string('testnotification', 'local_delegateaccount');
-$PAGE->set_context($context);
-$PAGE->set_url($url);
-$PAGE->set_pagelayout('admin');
-$PAGE->set_title($title);
-$PAGE->set_heading($title);
 
 $form = new test_notification_form($url);
+if ($form->is_cancelled()) {
+    redirect($settingsurl);
+}
 if ($data = $form->get_data()) {
     $languages = get_string_manager()->get_list_of_translations();
     $language = array_key_exists($data->language, $languages) ? $data->language : current_language();
@@ -67,11 +65,11 @@ if ($data = $form->get_data()) {
 }
 
 echo $OUTPUT->header();
+echo $OUTPUT->heading($title);
 echo $OUTPUT->notification(
     get_string('testnotification_intro', 'local_delegateaccount'),
     \core\output\notification::NOTIFY_INFO,
     false
 );
 $form->display();
-echo html_writer::link($settingsurl, get_string('back'));
 echo $OUTPUT->footer();

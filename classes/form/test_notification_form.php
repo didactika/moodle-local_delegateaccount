@@ -41,10 +41,10 @@ final class test_notification_form extends \moodleform {
         $mform->setDefault('language', current_language());
 
         $mform->addElement('select', 'action', get_string('testnotification_action', 'local_delegateaccount'), [
-            notification_manager::ACTION_CREATED => get_string('notification_subject_granted', 'local_delegateaccount'),
-            notification_manager::ACTION_REVOKED => get_string('notification_subject_revoked', 'local_delegateaccount'),
+            notification_manager::ACTION_CREATED => get_string('testnotification_action_granted', 'local_delegateaccount'),
+            notification_manager::ACTION_REVOKED => get_string('testnotification_action_revoked', 'local_delegateaccount'),
         ]);
 
-        $this->add_action_buttons(false, get_string('testnotification', 'local_delegateaccount'));
+        $this->add_action_buttons(true, get_string('testnotification', 'local_delegateaccount'));
     }
 }

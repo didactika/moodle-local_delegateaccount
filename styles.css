@@ -2339,6 +2339,7 @@ a[data-carousel-target-id=carousel-item-delegatedaccounts][data-flexitour=highli
 #page-admin-setting-local_delegateaccount_settings #region-main .mform fieldset,
 #page-admin-setting-local_delegateaccount_settings #region-main #adminsettings fieldset {
     padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
     border-bottom: 1px solid var(--dd-hairline);
 }
 
