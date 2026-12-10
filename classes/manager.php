@@ -50,6 +50,9 @@ class manager {
     /** Allow the person creating a delegation to choose whether to notify. */
     public const NOTIFICATION_OPTIONAL = 'optional';
 
+    /** Table that keeps the sessions open through each delegation. */
+    public const SESSIONS_TABLE = 'local_delegateaccount_sess';
+
     /**
      * Returns active users who currently have permission to use delegated accounts.
      *
@@ -67,32 +70,18 @@ class manager {
         $authorisedusers = [];
 
         if ($search !== '') {
+            // One query: people who hold the use capability or are site administrators, whose name or username matches.
+            [$authorisedsql, $params] = self::get_authorised_users_condition('u.id');
             $searchvalue = '%' . $DB->sql_like_escape($search) . '%';
             $sql = "SELECT $fields
                       FROM {user} u
-                     WHERE u.deleted = 0 AND u.suspended = 0
+                     WHERE u.deleted = 0 AND u.suspended = 0 AND $authorisedsql
                        AND (" . $DB->sql_like($DB->sql_fullname('u.firstname', 'u.lastname'), ':search1', false) . " OR " .
                                 $DB->sql_like('u.username', ':search2', false) . ")
-                  ORDER BY u.lastname ASC, u.firstname ASC";
-
-            $params = ['search1' => $searchvalue, 'search2' => $searchvalue];
-            $users = $DB->get_records_sql($sql, $params, 0, 500);
-
-            $admins = get_admins();
-            $adminids = [];
-            foreach ($admins as $admin) {
-                if ((int)$admin->suspended === 0) {
-                    $adminids[(int)$admin->id] = true;
-                }
-            }
-
-            foreach ($users as $user) {
-                if (isset($adminids[(int)$user->id]) || has_capability('local/delegateaccount:use', $context, $user->id)) {
-                    $authorisedusers[(int)$user->id] = fullname($user);
-                }
-                if ($limit > 0 && count($authorisedusers) >= $limit) {
-                    break;
-                }
+                  ORDER BY u.lastname ASC, u.firstname ASC, u.id ASC";
+            $params += ['search1' => $searchvalue, 'search2' => $searchvalue];
+            foreach ($DB->get_records_sql($sql, $params, 0, max(0, $limit)) as $user) {
+                $authorisedusers[(int)$user->id] = fullname($user);
             }
 
             return $authorisedusers;
@@ -176,59 +165,90 @@ class manager {
      * @return array<int, string> Full names indexed by user ID.
      */
     public static function get_delegated_account_options(int $realuserid = 0, string $search = '', int $limit = 0): array {
-        global $DB;
+        global $CFG, $DB;
 
-        $wheresql = 'deleted = 0 AND suspended = 0';
-        $params = [];
+        $wheresql = 'u.deleted = 0 AND u.suspended = 0 AND u.id <> :guestid';
+        $params = ['guestid' => (int)($CFG->siteguest ?? 0)];
         if ($search !== '') {
-            $searchparam = '%' . $DB->sql_like_escape($search) . '%';
-            $wheresql .= ' AND (' . implode(' OR ', [
-                $DB->sql_like($DB->sql_fullname('firstname', 'lastname'), ':search1', false, false),
-                $DB->sql_like('email', ':search2', false, false),
-            ]) . ')';
-            $params['search1'] = $searchparam;
-            $params['search2'] = $searchparam;
+            [$searchsql, $searchparams] = self::get_user_search_sql('u', $search, 'option', false);
+            $wheresql .= " AND $searchsql";
+            $params += $searchparams;
+        }
+        if ($realuserid > 0) {
+            // The authorised user, and the accounts they already have a delegation to that has not expired.
+            $wheresql .= ' AND u.id <> :realuserid AND NOT EXISTS (
+                               SELECT 1
+                                 FROM {local_delegateaccount} da
+                                WHERE da.realuserid = :darealuserid AND da.delegateduserid = u.id AND da.activekey = 0
+                                      AND (da.timeend = 0 OR da.timeend > :now))';
+            $params += ['realuserid' => $realuserid, 'darealuserid' => $realuserid, 'now' => time()];
+        }
+        $adminids = array_filter(array_map('intval', explode(',', (string)$CFG->siteadmins)));
+        if ($adminids && self::protect_privileged_targets()) {
+            [$adminsql, $adminparams] = $DB->get_in_or_equal($adminids, SQL_PARAMS_NAMED, 'admin', false);
+            $wheresql .= " AND u.id $adminsql";
+            $params += $adminparams;
         }
 
-        // Read a larger page than requested, so that the options left after exclusions still fill the limit.
-        $users = $DB->get_records_select(
-            'user',
-            $wheresql,
+        $users = $DB->get_records_sql(
+            "SELECT u.id, u.firstname, u.lastname, u.middlename, u.alternatename, u.firstnamephonetic, u.lastnamephonetic
+               FROM {user} u
+              WHERE $wheresql
+           ORDER BY u.lastname ASC, u.firstname ASC, u.id ASC",
             $params,
-            'lastname ASC, firstname ASC',
-            'id, firstname, lastname, middlename, alternatename, firstnamephonetic, lastnamephonetic',
             0,
-            $limit > 0 ? max($limit, 300) : 0
+            max(0, $limit)
         );
 
-        $excludeduserids = [];
-        if ($realuserid > 0) {
-            $excludeduserids = array_fill_keys($DB->get_fieldset_select(
-                'local_delegateaccount',
-                'delegateduserid',
-                'realuserid = :realuserid AND activekey = 0',
-                ['realuserid' => $realuserid]
-            ), true);
-            $excludeduserids[$realuserid] = true;
-        }
-
         $options = [];
-        $protectprivilegedtargets = self::protect_privileged_targets();
         foreach ($users as $user) {
-            $userid = (int)$user->id;
-            if (isset($excludeduserids[$userid]) || isguestuser($user)) {
-                continue;
-            }
-            if ($protectprivilegedtargets && is_siteadmin($userid)) {
-                continue;
-            }
-            $options[$userid] = fullname($user);
-            if ($limit > 0 && count($options) >= $limit) {
-                break;
-            }
+            $options[(int)$user->id] = fullname($user);
         }
 
         return $options;
+    }
+
+    /**
+     * Whether the current user may see the email addresses of other people, as the identity fields of the site allow.
+     *
+     * @return bool
+     */
+    public static function can_view_emails(): bool {
+        return in_array('email', \core_user\fields::get_identity_fields(\context_system::instance(), false), true);
+    }
+
+    /**
+     * Returns an SQL condition matching users whose name, or other identity fields, contain a text.
+     *
+     * The email address is only searched when the current user may see it, so a search does not reveal it.
+     *
+     * @param string $alias Alias of the user table.
+     * @param string $search Text to find.
+     * @param string $prefix Prefix of the parameter names.
+     * @param bool $withusername Whether to also search the username and the ID number.
+     * @return array SQL condition and its parameters.
+     */
+    public static function get_user_search_sql(string $alias, string $search, string $prefix, bool $withusername = true): array {
+        global $DB;
+
+        $like = '%' . $DB->sql_like_escape($search) . '%';
+        $fields = ['fullname'];
+        if ($withusername) {
+            $fields[] = 'username';
+            $fields[] = 'idnumber';
+        }
+        if (self::can_view_emails()) {
+            $fields[] = 'email';
+        }
+        $conditions = [];
+        $params = [];
+        foreach ($fields as $field) {
+            $column = $field === 'fullname' ? $DB->sql_fullname("$alias.firstname", "$alias.lastname") : "$alias.$field";
+            $conditions[] = $DB->sql_like($column, ":{$prefix}{$field}", false, false);
+            $params["{$prefix}{$field}"] = $like;
+        }
+
+        return ['(' . implode(' OR ', $conditions) . ')', $params];
     }
 
     /**
@@ -291,12 +311,30 @@ class manager {
     public static function get_delegated_access_error(int $realuserid, int $targetuserid): ?string {
         global $DB;
 
-        if (!self::can_use_delegated_accounts($realuserid) || !self::delegation_exists($realuserid, $targetuserid)) {
+        // It runs on every request of a delegated session, so both people and the delegation are read in one query.
+        $row = $DB->get_record_sql(
+            "SELECT ru.id, ru.deleted AS realdeleted, ru.suspended AS realsuspended,
+                    tu.id AS targetid, tu.deleted AS targetdeleted, tu.suspended AS targetsuspended,
+                    da.id AS delegationid, da.timestart, da.timeend, da.timerevoked, da.activekey
+               FROM {user} ru
+          LEFT JOIN {user} tu ON tu.id = :targetuserid
+          LEFT JOIN {local_delegateaccount} da ON da.realuserid = ru.id AND da.delegateduserid = :delegateduserid
+                    AND da.activekey = 0
+              WHERE ru.id = :realuserid",
+            ['realuserid' => $realuserid, 'targetuserid' => $targetuserid, 'delegateduserid' => $targetuserid]
+        );
+        if (
+            !$row || (int)$row->realdeleted !== 0 || (int)$row->realsuspended !== 0 || empty($row->delegationid)
+            || self::get_delegation_status($row) !== self::STATUS_ACTIVE
+            || !(is_siteadmin($realuserid) || has_capability('local/delegateaccount:use', \context_system::instance(), $realuserid))
+        ) {
             return 'error_unauthorised';
         }
 
-        $target = $DB->get_record('user', ['id' => $targetuserid], 'id, deleted, suspended');
-        if (!$target || (int)$target->deleted !== 0 || (int)$target->suspended !== 0 || isguestuser($target)) {
+        if (
+            empty($row->targetid) || (int)$row->targetdeleted !== 0 || (int)$row->targetsuspended !== 0
+            || isguestuser($targetuserid)
+        ) {
             return 'error_targetunavailable';
         }
 
@@ -325,6 +363,7 @@ class manager {
         if ($delegationid > 0) {
             self::remember_session($delegationid, session_id());
         }
+        $USER->local_delegateaccount_sid = session_id();
         session_capabilities::apply();
         // Load the permissions of the delegated account now, so that the very first page is already restricted.
         load_all_capabilities();
@@ -332,35 +371,61 @@ class manager {
     }
 
     /**
-     * Remembers that a session is open through a delegation.
+     * Remembers that a session is open through a delegation, and forgets the ones of the delegation that have ended.
      *
      * @param int $delegationid Delegation identifier.
      * @param string $sid Identifier of the session.
      */
-    private static function remember_session(int $delegationid, string $sid): void {
-        $cache = \cache::make('local_delegateaccount', 'sessions');
-        $sids = $cache->get($delegationid) ?: [];
-        $sids[$sid] = time();
-        $cache->set($delegationid, $sids);
+    public static function remember_session(int $delegationid, string $sid): void {
+        global $DB;
+
+        $DB->delete_records(self::SESSIONS_TABLE, ['sid' => $sid]);
+        foreach ($DB->get_records(self::SESSIONS_TABLE, ['delegationid' => $delegationid], '', 'id, sid') as $record) {
+            if (!\core\session\manager::session_exists($record->sid)) {
+                $DB->delete_records(self::SESSIONS_TABLE, ['id' => $record->id]);
+            }
+        }
+        $DB->insert_record(self::SESSIONS_TABLE, (object)[
+            'delegationid' => $delegationid,
+            'sid' => $sid,
+            'timecreated' => time(),
+        ]);
     }
 
     /**
      * Ends the sessions that are open through some delegations.
      *
-     * A session that was not remembered (the cache was purged) still ends at its next request, because every request is checked.
+     * A session that was not remembered still ends at its next request, because every request is checked.
      *
      * @param int[] $delegationids Delegation identifiers.
      */
     public static function end_sessions(array $delegationids): void {
-        $cache = \cache::make('local_delegateaccount', 'sessions');
-        foreach ($cache->get_many($delegationids) as $delegationid => $sids) {
-            foreach (array_keys($sids ?: []) as $sid) {
+        global $DB;
+
+        $delegationids = array_values(array_unique(array_filter(array_map('intval', $delegationids))));
+        foreach (array_chunk($delegationids, 500) as $chunk) {
+            [$insql, $params] = $DB->get_in_or_equal($chunk, SQL_PARAMS_NAMED, 'delegation');
+            foreach ($DB->get_fieldset_select(self::SESSIONS_TABLE, 'sid', "delegationid $insql", $params) as $sid) {
                 if ((string)$sid !== session_id()) {
-                    \core\session\manager::kill_session((string)$sid);
+                    \core\session\manager::destroy((string)$sid);
                 }
             }
-            $cache->delete($delegationid);
+            $DB->delete_records_select(self::SESSIONS_TABLE, "delegationid $insql", $params);
         }
+    }
+
+    /**
+     * Ends every session that is open through a delegation, as when the plugin is uninstalled.
+     */
+    public static function end_all_sessions(): void {
+        global $DB;
+
+        foreach ($DB->get_fieldset_select(self::SESSIONS_TABLE, 'sid', '1 = 1') as $sid) {
+            if ((string)$sid !== session_id()) {
+                \core\session\manager::destroy((string)$sid);
+            }
+        }
+        $DB->delete_records(self::SESSIONS_TABLE);
     }
 
     /**
@@ -369,7 +434,7 @@ class manager {
      * @return bool Whether the current session was ended.
      */
     public static function end_invalid_delegated_session(): bool {
-        global $USER;
+        global $DB, $USER;
 
         if (empty($USER->local_delegateaccount_delegated)) {
             return false;
@@ -381,9 +446,19 @@ class manager {
 
         $realuserid = (int)\core\session\manager::get_realuser()->id;
         if (self::get_delegated_access_error($realuserid, (int)$USER->id) === null) {
+            // A session opened before the sessions were kept in a table, or whose identifier changed, is remembered once, so
+            // that revoking its delegation or uninstalling the plugin can end it.
+            if (($USER->local_delegateaccount_sid ?? '') !== session_id()) {
+                $delegationid = session_capabilities::get_session_delegation_id();
+                if ($delegationid > 0) {
+                    self::remember_session($delegationid, session_id());
+                }
+                $USER->local_delegateaccount_sid = session_id();
+            }
             return false;
         }
 
+        $DB->delete_records(self::SESSIONS_TABLE, ['sid' => session_id()]);
         require_logout();
         return true;
     }
@@ -429,7 +504,9 @@ class manager {
         $delegateduserids = array_values(array_unique(array_map('intval', $delegateduserids)));
         self::validate_users($realuserids, $delegateduserids);
 
-        $existingmap = self::get_current_delegation_ids($realuserids, $delegateduserids);
+        // A delegation that has expired is kept as history and a new one is created in its place, with its permissions.
+        $expired = self::get_expired_delegation_ids($realuserids, $delegateduserids, $now);
+        $existingmap = array_diff_key(self::get_current_delegation_ids($realuserids, $delegateduserids), $expired);
 
         $candidates = [];
         $newcounts = [];
@@ -442,6 +519,7 @@ class manager {
                 $candidates[] = (object) [
                     'realuserid' => $realid,
                     'delegateduserid' => $delid,
+                    'renews' => $expired[$realid . ':' . $delid] ?? 0,
                 ];
                 $newcounts[$realid] = ($newcounts[$realid] ?? 0) + 1;
             }
@@ -455,6 +533,13 @@ class manager {
         $transaction = $DB->start_delegated_transaction();
 
         foreach ($candidates as $candidate) {
+            if ($candidate->renews > 0) {
+                // Leaves the expired delegation out of the current ones; it keeps its dates and stays expired.
+                $DB->update_record('local_delegateaccount', (object)[
+                    'id' => $candidate->renews,
+                    'activekey' => $candidate->renews,
+                ]);
+            }
             $record = new \stdClass();
             $record->realuserid = $candidate->realuserid;
             $record->delegateduserid = $candidate->delegateduserid;
@@ -471,6 +556,9 @@ class manager {
             $record->timenotified = 0;
 
             $record->id = (int) $DB->insert_record('local_delegateaccount', $record);
+            if ($candidate->renews > 0) {
+                session_capabilities::copy($candidate->renews, [$record->id], false);
+            }
             self::trigger_event('delegation_created', $record, (int) $USER->id);
             $createddelegations[] = $record;
             $count++;
@@ -511,9 +599,10 @@ class manager {
      * Revokes the selected active delegations while preserving their audit history.
      *
      * @param array $delegationids Array of primary key IDs from the local_delegateaccount table.
+     * @param bool $notify Whether the affected people are notified, as the notification settings say.
      * @return int Number of delegations revoked.
      */
-    public static function revoke_delegations(array $delegationids): int {
+    public static function revoke_delegations(array $delegationids, bool $notify = true): int {
         global $DB, $USER;
 
         if (empty($delegationids)) {
@@ -551,15 +640,43 @@ class manager {
         // The sessions that are open through them end now, not at their next request.
         self::end_sessions(array_map(fn(\stdClass $delegation): int => (int)$delegation->id, $revokeddelegations));
 
-        foreach ($revokeddelegations as $delegation) {
-            notification_manager::notify(
-                $delegation,
-                notification_manager::ACTION_REVOKED,
-                (int) $USER->id
-            );
+        if ($notify) {
+            foreach ($revokeddelegations as $delegation) {
+                notification_manager::notify(
+                    $delegation,
+                    notification_manager::ACTION_REVOKED,
+                    (int) $USER->id
+                );
+            }
         }
 
         return count($revokeddelegations);
+    }
+
+    /**
+     * Revokes the current delegations of a person, as authorised user or as delegated account, when the account is deleted.
+     *
+     * Nobody is notified: the account no longer exists. No limit of bulk operations applies.
+     *
+     * @param int $userid The deleted user.
+     * @return int Number of revoked delegations.
+     */
+    public static function revoke_delegations_of_user(int $userid): int {
+        global $DB;
+
+        $ids = $DB->get_fieldset_select(
+            'local_delegateaccount',
+            'id',
+            'activekey = 0 AND (realuserid = :realuserid OR delegateduserid = :delegateduserid)',
+            ['realuserid' => $userid, 'delegateduserid' => $userid]
+        );
+        $count = 0;
+        $maximum = self::get_config_int('maxbulkoperations', 100);
+        foreach (array_chunk(array_map('intval', $ids), $maximum > 0 ? $maximum : 500) as $chunk) {
+            $count += self::revoke_delegations($chunk, false);
+        }
+
+        return $count;
     }
 
     /**
@@ -665,14 +782,18 @@ class manager {
     public static function get_delegation_status(\stdClass $delegation, ?int $time = null): string {
         $time = $time ?? time();
 
-        if ((int)$delegation->timerevoked > 0 || (int)$delegation->activekey !== 0) {
+        if ((int)$delegation->timerevoked > 0) {
+            return self::STATUS_REVOKED;
+        }
+        // A delegation that expired and was renewed is no longer current, and stays expired.
+        if ((int)$delegation->timeend > 0 && (int)$delegation->timeend <= $time) {
+            return self::STATUS_EXPIRED;
+        }
+        if ((int)$delegation->activekey !== 0) {
             return self::STATUS_REVOKED;
         }
         if ((int)$delegation->timestart > $time) {
             return self::STATUS_SCHEDULED;
-        }
-        if ((int)$delegation->timeend > 0 && (int)$delegation->timeend <= $time) {
-            return self::STATUS_EXPIRED;
         }
 
         return self::STATUS_ACTIVE;
@@ -857,12 +978,12 @@ class manager {
         if ($search !== '') {
             $searchvalue = '%' . $DB->sql_like_escape($search) . '%';
             $searchparts = [];
-            foreach (
-                [
-                    'u1.firstname', 'u1.lastname', 'u1.username', 'u1.email',
-                    'u2.firstname', 'u2.lastname', 'u2.username', 'u2.email',
-                ] as $index => $field
-            ) {
+            $searchfields = ['u1.firstname', 'u1.lastname', 'u1.username', 'u2.firstname', 'u2.lastname', 'u2.username'];
+            if (self::can_view_emails()) {
+                $searchfields[] = 'u1.email';
+                $searchfields[] = 'u2.email';
+            }
+            foreach ($searchfields as $index => $field) {
                 $paramname = 'search' . $index;
                 $searchparts[] = $DB->sql_like($field, ':' . $paramname, false);
                 $params[$paramname] = $searchvalue;
@@ -880,10 +1001,11 @@ class manager {
             $where[] = 'da.activekey = 0 AND da.timestart > :scheduledstart';
             $params['scheduledstart'] = $now;
         } else if ($status === self::STATUS_EXPIRED) {
-            $where[] = 'da.activekey = 0 AND da.timeend > 0 AND da.timeend <= :expiredend';
+            $where[] = 'da.timerevoked = 0 AND da.timeend > 0 AND da.timeend <= :expiredend';
             $params['expiredend'] = $now;
         } else if ($status === self::STATUS_REVOKED) {
-            $where[] = '(da.activekey <> 0 OR da.timerevoked > 0)';
+            $where[] = '(da.timerevoked > 0 OR (da.activekey <> 0 AND (da.timeend = 0 OR da.timeend > :revokedend)))';
+            $params['revokedend'] = $now;
         } else if ($status !== '') {
             throw new \invalid_parameter_exception('Unsupported delegation status.');
         }
@@ -958,6 +1080,40 @@ class manager {
             'local_delegateaccount',
             "realuserid $realsql AND delegateduserid $delegatedsql AND activekey = 0",
             $params + $delegatedparams,
+            'id ASC',
+            'id, realuserid, delegateduserid'
+        );
+
+        $ids = [];
+        foreach ($records as $record) {
+            $ids[$record->realuserid . ':' . $record->delegateduserid] = (int)$record->id;
+        }
+
+        return $ids;
+    }
+
+    /**
+     * Returns the current delegations of some pairs of people that have expired, which a new delegation replaces.
+     *
+     * @param int[] $realuserids Authorised user identifiers.
+     * @param int[] $delegateduserids Target account identifiers.
+     * @param int $now Current time.
+     * @return int[] Delegation identifiers keyed by "realuserid:delegateduserid".
+     */
+    public static function get_expired_delegation_ids(array $realuserids, array $delegateduserids, int $now): array {
+        global $DB;
+
+        if (empty($realuserids) || empty($delegateduserids)) {
+            return [];
+        }
+
+        [$realsql, $params] = $DB->get_in_or_equal($realuserids, SQL_PARAMS_NAMED, 'real');
+        [$delegatedsql, $delegatedparams] = $DB->get_in_or_equal($delegateduserids, SQL_PARAMS_NAMED, 'delegated');
+        $records = $DB->get_records_select(
+            'local_delegateaccount',
+            "realuserid $realsql AND delegateduserid $delegatedsql AND activekey = 0 AND timerevoked = 0
+             AND timeend > 0 AND timeend <= :now",
+            $params + $delegatedparams + ['now' => $now],
             'id ASC',
             'id, realuserid, delegateduserid'
         );
@@ -1294,12 +1450,13 @@ class manager {
         [$inorsql, $params] = $DB->get_in_or_equal(array_keys($newcounts), SQL_PARAMS_NAMED, 'realuser');
         $params['timeendnow'] = time();
         $existingcounts = $DB->get_records_sql_menu(
-            "SELECT realuserid, COUNT(1)
-               FROM {local_delegateaccount}
-              WHERE realuserid $inorsql
-                AND activekey = 0
-                AND (timeend = 0 OR timeend > :timeendnow)
-           GROUP BY realuserid",
+            "SELECT da.realuserid, COUNT(1)
+               FROM {local_delegateaccount} da
+               JOIN {user} u ON u.id = da.delegateduserid AND u.deleted = 0 AND u.suspended = 0
+              WHERE da.realuserid $inorsql
+                AND da.activekey = 0
+                AND (da.timeend = 0 OR da.timeend > :timeendnow)
+           GROUP BY da.realuserid",
             $params
         );
 

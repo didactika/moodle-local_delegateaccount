@@ -166,9 +166,9 @@ final class session_capabilities_test extends \advanced_testcase {
     }
 
     /**
-     * Prevent leaves an override of a role in a course in place, as Prevent in a role definition does.
+     * Prevent also takes away what an override of a role in a course gives.
      */
-    public function test_prevent_keeps_course_overrides(): void {
+    public function test_prevent_applies_to_course_overrides(): void {
         global $DB;
 
         [$target, $delegationid] = $this->open_session();
@@ -185,8 +185,56 @@ final class session_capabilities_test extends \advanced_testcase {
         reload_all_capabilities();
         session_capabilities::apply();
 
-        $this->assertTrue(has_capability('moodle/course:viewparticipants', $coursecontext));
+        $this->assertFalse(has_capability('moodle/course:viewparticipants', $coursecontext));
         $this->assertFalse(has_capability('mod/forum:replypost', $coursecontext));
+        // Another capability the override gives is not touched.
+        assign_capability('moodle/course:viewhiddenactivities', CAP_ALLOW, $studentrole, $coursecontext->id, true);
+        reload_all_capabilities();
+        session_capabilities::apply();
+        $this->assertTrue(has_capability('moodle/course:viewhiddenactivities', $coursecontext));
+    }
+
+    /**
+     * The overrides stay for the rest of a request in which the account gets a new role, as when it enrols itself.
+     */
+    public function test_overrides_survive_a_role_change_in_the_request(): void {
+        [$target, $delegationid] = $this->open_session();
+        $course = $this->getDataGenerator()->create_course();
+        $coursecontext = \context_course::instance($course->id);
+        session_capabilities::update($delegationid, [
+            'mod/forum:replypost' => CAP_PREVENT,
+            'mod/forum:startdiscussion' => CAP_PROHIBIT,
+        ]);
+        session_capabilities::apply();
+
+        // Moodle marks the account dirty and reloads its access data at the next check; the overrides come back with it.
+        $this->getDataGenerator()->enrol_user($target->id, $course->id, 'student');
+
+        $this->assertTrue(has_capability('mod/forum:viewdiscussion', $coursecontext));
+        $this->assertFalse(has_capability('mod/forum:replypost', $coursecontext));
+        $this->assertFalse(has_capability('mod/forum:startdiscussion', $coursecontext));
+    }
+
+    /**
+     * A change that leaves a delegation less restricted than the site is found.
+     */
+    public function test_get_weakened(): void {
+        $this->resetAfterTest();
+        session_capabilities::update(0, [
+            'moodle/user:editownprofile' => CAP_PROHIBIT,
+            'moodle/user:changeownpassword' => CAP_PREVENT,
+        ]);
+
+        $this->assertSame([], session_capabilities::get_weakened([
+            'moodle/user:editownprofile' => CAP_PROHIBIT,
+            'moodle/user:changeownpassword' => CAP_PROHIBIT,
+            'moodle/user:update' => CAP_ALLOW,
+        ]));
+        $this->assertSame(['moodle/user:changeownpassword', 'moodle/user:editownprofile'], session_capabilities::get_weakened([
+            'moodle/user:editownprofile' => CAP_PREVENT,
+            'moodle/user:changeownpassword' => CAP_ALLOW,
+        ]));
+        $this->assertSame([], session_capabilities::get_weakened(['moodle/user:editownprofile' => CAP_INHERIT]));
     }
 
     /**

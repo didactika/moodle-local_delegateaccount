@@ -97,7 +97,8 @@ abstract class delegation_service extends external_api {
                     'realuserid' => $realuserid,
                     'delegateduserid' => $delegateduserid,
                     'delegationid' => $delegationid,
-                    'outcome' => isset($existing[$key])
+                    // A delegation that had expired is replaced by a new one, so a new identifier means it was created.
+                    'outcome' => isset($existing[$key]) && $existing[$key] === $delegationid
                         ? 'unchanged'
                         : ($delegationid > 0 ? 'created' : 'skipped'),
                 ];

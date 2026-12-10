@@ -97,7 +97,8 @@ final class listing {
         $params = $baseparams + $statusparams;
         $total = $DB->count_records_sql("SELECT COUNT(1) FROM {user} u WHERE $where", $params);
 
-        $order = match ($sort) {
+        // Sorting by an email address that may not be seen would reveal it.
+        $order = match ($sort === 'email' && !manager::can_view_emails() ? 'name' : $sort) {
             'email' => 'u.email',
             'active', 'accounts' => 'activecount',
             'scheduled' => 'scheduledcount',
@@ -419,17 +420,21 @@ final class listing {
                 "$alias.activekey = 0 AND $alias.timestart > :{$prefix}start",
                 ["{$prefix}start" => $now],
             ],
+            // A delegation that expired is still expired once a new one replaced it.
             manager::STATUS_EXPIRED => [
-                "$alias.activekey = 0 AND $alias.timeend > 0 AND $alias.timeend <= :{$prefix}end",
+                "$alias.timerevoked = 0 AND $alias.timeend > 0 AND $alias.timeend <= :{$prefix}end",
                 ["{$prefix}end" => $now],
             ],
-            manager::STATUS_REVOKED => ["($alias.activekey <> 0 OR $alias.timerevoked > 0)", []],
+            manager::STATUS_REVOKED => [
+                "($alias.timerevoked > 0 OR ($alias.activekey <> 0 AND ($alias.timeend = 0 OR $alias.timeend > :{$prefix}end)))",
+                ["{$prefix}end" => $now],
+            ],
             default => throw new \invalid_parameter_exception('Unsupported delegation status.'),
         };
     }
 
     /**
-     * Users whose name, username, email or ID number contains a text.
+     * Users whose name, username, ID number or, when it may be seen, email contains a text.
      *
      * @param string $alias Alias of the user table.
      * @param string $search Text to find.
@@ -437,17 +442,6 @@ final class listing {
      * @return array SQL condition and its parameters.
      */
     private static function search_sql(string $alias, string $search, string $prefix): array {
-        global $DB;
-
-        $like = '%' . $DB->sql_like_escape($search) . '%';
-        $conditions = [];
-        $params = [];
-        foreach (['fullname', 'username', 'email', 'idnumber'] as $field) {
-            $column = $field === 'fullname' ? $DB->sql_fullname("$alias.firstname", "$alias.lastname") : "$alias.$field";
-            $conditions[] = $DB->sql_like($column, ":{$prefix}{$field}", false, false);
-            $params["{$prefix}{$field}"] = $like;
-        }
-
-        return ['(' . implode(' OR ', $conditions) . ')', $params];
+        return manager::get_user_search_sql($alias, $search, $prefix);
     }
 }

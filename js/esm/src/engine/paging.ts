@@ -12,6 +12,9 @@
 /** The sizes a page of a list may have, 0 being every row at once. */
 export const PAGE_SIZES = [12, 24, 48, 96, 0];
 
+/** The rows the server sends when every row is asked for: a longer list is shown in pages of this size. */
+export const MAX_ALL_ROWS = 1000;
+
 /** The size a list starts with. */
 export const DEFAULT_PAGE_SIZE = 12;
 
@@ -30,13 +33,13 @@ export const pageSize = (perpage: number, fallback = DEFAULT_PAGE_SIZE): number 
  * ends in the list.
  *
  * @param page The page, from 0.
- * @param perpage Rows per page, 0 for all of them.
+ * @param perpage Rows per page, 0 for all of them, up to MAX_ALL_ROWS.
  * @param total How many rows there are.
  * @returns The range of the page.
  */
 export const pageRange = (page: number, perpage: number, total: number):
     {from: number; to: number; lastpage: number; start: number; end: number} => {
-    const size = perpage > 0 ? perpage : Math.max(total, 1);
+    const size = perpage > 0 ? perpage : Math.max(Math.min(total, MAX_ALL_ROWS), 1);
     const lastpage = Math.max(0, Math.ceil(total / size) - 1);
     const start = Math.min(page, lastpage) * size;
     const end = Math.min(total, start + size);

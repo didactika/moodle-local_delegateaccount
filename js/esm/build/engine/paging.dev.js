@@ -11,10 +11,11 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 const PAGE_SIZES = [12, 24, 48, 96, 0];
+const MAX_ALL_ROWS = 1e3;
 const DEFAULT_PAGE_SIZE = 12;
 const pageSize = /* @__PURE__ */ __name((perpage, fallback = DEFAULT_PAGE_SIZE) => PAGE_SIZES.includes(perpage) ? perpage : fallback, "pageSize");
 const pageRange = /* @__PURE__ */ __name((page, perpage, total) => {
-  const size = perpage > 0 ? perpage : Math.max(total, 1);
+  const size = perpage > 0 ? perpage : Math.max(Math.min(total, MAX_ALL_ROWS), 1);
   const lastpage = Math.max(0, Math.ceil(total / size) - 1);
   const start = Math.min(page, lastpage) * size;
   const end = Math.min(total, start + size);
@@ -26,6 +27,7 @@ const fitPageSizes = /* @__PURE__ */ __name((perpage, total) => ({
 }), "fitPageSizes");
 export {
   DEFAULT_PAGE_SIZE,
+  MAX_ALL_ROWS,
   PAGE_SIZES,
   fitPageSizes,
   pageRange,
