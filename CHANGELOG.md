@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The notification of a granted or revoked delegation identifies the site: it comes from the no-reply address under the full name of the site, and its built-in subject starts with that name, for example "Example University: Delegated account access granted".
-- The built-in message is written in a more formal tone and laid out like the notifications Moodle sends: it links to My delegated accounts (or to the site, for the delegated account), is signed with the name of the site and ends with a link to the notification preferences.
+- The built-in message is written in a more formal tone and laid out like the notifications Moodle sends: it links to My delegated accounts (or to the site, for the delegated account), and ends with a link to the notification preferences.
 - The subject and message of each action can be set apart for the authorised user and for the delegated account, in each language. Two menus on the Messages tab choose the one to edit, so the page no longer lists every field at once. Subjects and messages saved before are copied to both recipients on upgrade.
 - Subjects accept the placeholders of the messages, and both accept the new `{$a->recipient}`, `{$a->siteurl}` and `{$a->accountsurl}`.
 - The test notification is sent from a button on the Notifications tab, and its page keeps the administration navigation and breadcrumbs, with a Cancel button that goes back to the settings.

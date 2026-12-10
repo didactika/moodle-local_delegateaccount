@@ -390,8 +390,6 @@ class notification_manager {
         $settingaction = self::get_setting_action($action);
 
         $context = [
-            'siteurl' => $values['siteurl'],
-            'sitefullname' => $values['sitefullname'],
             'footer' => $string('notificationfooter', (object)[
                 'siteurl' => $escaped['siteurl'],
                 'sitefullname' => $escaped['sitefullname'],
@@ -422,7 +420,9 @@ class notification_manager {
             'hascustomcontent' => false,
             'greeting' => $string('notificationgreeting', $values['recipient']),
             'summary' => $string('notification_' . $settingaction . '_' . $audience, $names),
-            'detail' => $string('notification_' . $settingaction . '_' . $audience . '_detail', $names),
+            'detail' => $action === self::ACTION_CREATED
+                ? $string('notification_' . $settingaction . '_' . $audience . '_detail', $names)
+                : '',
             'isgranted' => $action === self::ACTION_CREATED,
             'accessstarts' => $string('notificationaccessstarts'),
             'timestart' => $values['timestart'],
@@ -433,7 +433,6 @@ class notification_manager {
                 ? $string('notificationviewaccounts')
                 : $string('notificationgotosite', $values['sitefullname']),
             'supportmessage' => $string('notificationsupportmessage'),
-            'signoff' => $string('notificationsignoff'),
         ]);
     }
 
