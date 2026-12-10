@@ -116,6 +116,61 @@ export const confirmDanger = async({title, text, button, trigger, action}) => {
 };
 
 /**
+ * Whether a call failed because it would lift restrictions of the site and must be confirmed first.
+ *
+ * @param {*} error The error of the call.
+ * @returns {boolean}
+ */
+export const needsWeakenConfirmation = (error) => Boolean(error && typeof error === 'object'
+    && error.errorcode === 'error_weakensite');
+
+/**
+ * The second confirmation asked before lifting restrictions of the site for some delegations: the warning tile, what the
+ * server said is lifted, and a box to tick before the warning button can be pressed.
+ *
+ * @param {Object} options The question.
+ * @param {string} options.text What is lifted, as the server said it.
+ * @param {HTMLElement} options.trigger Element that gets the focus back.
+ * @param {Function} options.action Does the action once confirmed; a rejection keeps the dialog open with the error.
+ * @returns {Promise<void>}
+ */
+export const confirmWeaken = async({text, trigger, action}) => {
+    const body = await Templates.render('local_delegateaccount/dialog/weaken', {text});
+    const modal = await ModalSaveCancel.create({
+        title: await getString('weaken_title', 'local_delegateaccount'),
+        body,
+        buttons: {save: await getString('weaken_confirm', 'local_delegateaccount')},
+        removeOnClose: true,
+        returnElement: trigger,
+    });
+    const root = modal.getRoot()[0];
+    const save = root.querySelector('[data-action="save"]');
+    const understood = root.querySelector('[data-region="weaken-understood"]');
+    save.classList.remove('btn-primary');
+    save.classList.add('btn-warning');
+    save.disabled = true;
+    understood.addEventListener('change', () => {
+        save.disabled = !understood.checked;
+    });
+    modal.getRoot().on(ModalEvents.save, async(event) => {
+        event.preventDefault();
+        save.disabled = true;
+        root.querySelector('[data-region="confirm-error"]').hidden = true;
+        try {
+            await action();
+            modal.destroy();
+        } catch (error) {
+            const alert = root.querySelector('[data-region="confirm-error"]');
+            alert.textContent = describeError(error);
+            alert.hidden = false;
+            save.disabled = !understood.checked;
+        }
+    });
+    modal.getRoot().on(ModalEvents.shown, () => root.querySelector('[data-action="cancel"]')?.focus());
+    modal.show();
+};
+
+/**
  * Opens one of the Moodle forms of the plugin in a dialog.
  *
  * @param {Object} options The form.
@@ -147,6 +202,9 @@ export const PAGE_SIZES = [12, 24, 48, 96, 0];
 /** The size a list starts with. */
 export const DEFAULT_PAGE_SIZE = 12;
 
+/** The rows the server sends when every row is asked for: a longer list is shown in pages of this size. */
+export const MAX_ALL_ROWS = 1000;
+
 /**
  * Brings a size read from the address to one the pager offers.
  *
@@ -160,12 +218,12 @@ export const pageSize = (perpage, fallback = DEFAULT_PAGE_SIZE) => (PAGE_SIZES.i
  * Which rows a page shows: the first and the last, counted from 1, and the last page there is.
  *
  * @param {number} page The page, from 0.
- * @param {number} perpage Rows per page, 0 for all of them.
+ * @param {number} perpage Rows per page, 0 for all of them, up to MAX_ALL_ROWS.
  * @param {number} total How many rows there are.
  * @returns {{from: number, to: number, lastpage: number, start: number, end: number}}
  */
 export const pageRange = (page, perpage, total) => {
-    const size = perpage > 0 ? perpage : Math.max(total, 1);
+    const size = perpage > 0 ? perpage : Math.max(Math.min(total, MAX_ALL_ROWS), 1);
     const lastpage = Math.max(0, Math.ceil(total / size) - 1);
     const start = Math.min(page, lastpage) * size;
     const end = Math.min(total, start + size);

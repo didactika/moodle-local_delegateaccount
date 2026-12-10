@@ -98,7 +98,7 @@ final class get_user_list extends list_service {
             $params['sort'],
             $params['direction'],
             $params['page'],
-            $params['perpage']
+            self::rows_per_page($params['perpage'])
         );
         $cancreate = $params['scope'] === listing::SCOPE_AUTHORISED && permission::has(permission::CREATE);
 
