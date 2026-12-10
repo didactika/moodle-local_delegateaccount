@@ -266,6 +266,7 @@ $string['perm_form_hint'] = 'Sélectionnez Enregistrer les modifications au bas 
 $string['perm_intro_delegation'] = 'Ce qu\'une session ouverte au moyen de cette délégation peut faire. « Non définie » conserve le réglage du site ou ce que les rôles du compte lui accordent.';
 $string['perm_intro_site'] = 'Ce que toute session déléguée peut faire, quelle que soit la délégation qui l\'a ouverte. « Non définie » conserve ce que les rôles du compte lui accordent ; une délégation peut définir sa propre permission par-dessus.';
 $string['perm_legend'] = 'Ce que fait chaque permission';
+$string['perm_lists_note'] = 'Certaines listes de Moodle, comme Mes cours ou les participants ou évaluateurs d\'un cours, sont construites à partir des rôles du compte et ne voient pas ces permissions. Elles peuvent montrer quelque chose que la session ne peut pas ouvrir, ou omettre quelque chose qu\'elle peut ouvrir. Tout ce que la session ouvre ou fait est toujours vérifié avec ces permissions.';
 $string['perm_notset'] = 'Non définie';
 $string['perm_notset_desc'] = 'Aucun changement : le compte conserve ce que ses rôles lui accordent.';
 $string['perm_permission_for'] = 'Permission pour {$a}';
