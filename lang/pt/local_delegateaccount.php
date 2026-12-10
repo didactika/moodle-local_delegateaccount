@@ -266,6 +266,7 @@ $string['perm_form_hint'] = 'Selecione Guardar alterações no fim da página pa
 $string['perm_intro_delegation'] = 'O que uma sessão aberta através desta delegação pode fazer. «Não definida» mantém a definição do site ou o que os papéis da conta lhe concedem.';
 $string['perm_intro_site'] = 'O que qualquer sessão delegada pode fazer, seja qual for a delegação que a abriu. «Não definida» mantém o que os papéis da conta lhe concedem; uma delegação pode definir a sua própria permissão por cima.';
 $string['perm_legend'] = 'O que faz cada permissão';
+$string['perm_lists_note'] = 'Algumas listas do Moodle, como As minhas disciplinas ou os participantes ou avaliadores de uma disciplina, são construídas a partir dos papéis da conta e não veem estas permissões. Podem mostrar algo que a sessão não pode abrir, ou omitir algo que pode. Tudo o que a sessão abre ou faz é sempre verificado com estas permissões.';
 $string['perm_notset'] = 'Não definida';
 $string['perm_notset_desc'] = 'Sem alteração: a conta mantém o que os seus papéis lhe concedem.';
 $string['perm_permission_for'] = 'Permissão para {$a}';

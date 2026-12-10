@@ -217,6 +217,9 @@ export default function PermissionEditor({strings, delegationid, site}: Permissi
                 <b className="d-block text-body">{text(name)}</b>{text(description)}
             </li>)}
         </ul>
+        <p className="small text-muted mb-0" data-region="listsnote">
+            <Icon name="i/info" strings={strings} /> {text('perm_lists_note')}
+        </p>
         {capabilities && !canedit && <div className="alert alert-info mb-0">{text('perm_readonly')}</div>}
         {notice && <div className="alert alert-info mb-0" role="status">{notice}</div>}
         <div className="card">
