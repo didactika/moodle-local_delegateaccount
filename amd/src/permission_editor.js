@@ -29,7 +29,16 @@ import Ajax from 'core/ajax';
 import Templates from 'core/templates';
 import Pending from 'core/pending';
 import {getString, getStrings} from 'core/str';
-import {DEFAULT_PAGE_SIZE, debounce, describeError, fitPageSizes, pageRange, toast} from 'local_delegateaccount/local/ui';
+import {
+    DEFAULT_PAGE_SIZE,
+    confirmWeaken,
+    debounce,
+    describeError,
+    fitPageSizes,
+    needsWeakenConfirmation,
+    pageRange,
+    toast,
+} from 'local_delegateaccount/local/ui';
 import {
     ALLOW,
     INHERIT,
@@ -484,10 +493,11 @@ class Editor {
         const label = button.textContent;
         button.disabled = true;
         button.textContent = await getString('perm_saving', 'local_delegateaccount');
-        try {
+        const changes = this.changes();
+        const store = async(confirmweaken) => {
             const result = await Ajax.call([{
                 methodname: 'local_delegateaccount_save_session_permissions',
-                args: {delegationid: this.config.delegationid, changes: this.changes()},
+                args: {delegationid: this.config.delegationid, changes, confirmweaken},
             }])[0];
             this.saved = toMap(result.overrides);
             this.current = new Map(this.saved);
@@ -495,8 +505,16 @@ class Editor {
             await this.render();
             await toast(await getString('perm_saved', 'local_delegateaccount'));
             this.root.dispatchEvent(new CustomEvent('local_delegateaccount:permissionssaved', {bubbles: true}));
+        };
+        try {
+            await store(false);
         } catch (error) {
-            await toast(describeError(error), 'danger');
+            // Lifting a restriction of the site is only saved once the person confirms it a second time.
+            if (needsWeakenConfirmation(error)) {
+                await confirmWeaken({text: describeError(error), trigger: button, action: () => store(true)});
+            } else {
+                await toast(describeError(error), 'danger');
+            }
         } finally {
             button.disabled = false;
             button.textContent = label;
