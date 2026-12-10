@@ -267,14 +267,27 @@ function PermissionEditor({ strings, delegationid, site }) {
       lineNumber: 215,
       columnNumber: 9
     }, this),
-    capabilities && !canedit && /* @__PURE__ */ jsxDEV("div", { className: "alert alert-info mb-0", children: text("perm_readonly") }, void 0, false, {
+    /* @__PURE__ */ jsxDEV("p", { className: "small text-muted mb-0", "data-region": "listsnote", children: [
+      /* @__PURE__ */ jsxDEV(Icon, { name: "i/info", strings }, void 0, false, {
+        fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
+        lineNumber: 221,
+        columnNumber: 13
+      }, this),
+      " ",
+      text("perm_lists_note")
+    ] }, void 0, true, {
       fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
       lineNumber: 220,
+      columnNumber: 9
+    }, this),
+    capabilities && !canedit && /* @__PURE__ */ jsxDEV("div", { className: "alert alert-info mb-0", children: text("perm_readonly") }, void 0, false, {
+      fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
+      lineNumber: 223,
       columnNumber: 38
     }, this),
     notice && /* @__PURE__ */ jsxDEV("div", { className: "alert alert-info mb-0", role: "status", children: notice }, void 0, false, {
       fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-      lineNumber: 221,
+      lineNumber: 224,
       columnNumber: 20
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "card", children: [
@@ -293,7 +306,7 @@ function PermissionEditor({ strings, delegationid, site }) {
             false,
             {
               fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-              lineNumber: 225,
+              lineNumber: 228,
               columnNumber: 21
             },
             this
@@ -315,7 +328,7 @@ function PermissionEditor({ strings, delegationid, site }) {
               false,
               {
                 fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-                lineNumber: 228,
+                lineNumber: 231,
                 columnNumber: 25
               },
               this
@@ -336,19 +349,19 @@ function PermissionEditor({ strings, delegationid, site }) {
               false,
               {
                 fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-                lineNumber: 230,
+                lineNumber: 233,
                 columnNumber: 25
               },
               this
             )
           ] }, void 0, true, {
             fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-            lineNumber: 227,
+            lineNumber: 230,
             columnNumber: 21
           }, this)
         ] }, void 0, true, {
           fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-          lineNumber: 224,
+          lineNumber: 227,
           columnNumber: 17
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center gap-2 flex-shrink-0", children: /* @__PURE__ */ jsxDEV(
@@ -366,7 +379,7 @@ function PermissionEditor({ strings, delegationid, site }) {
             }),
             children: /* @__PURE__ */ jsxDEV(Icon, { name: "i/reload", strings }, void 0, false, {
               fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-              lineNumber: 241,
+              lineNumber: 244,
               columnNumber: 29
             }, this)
           },
@@ -374,18 +387,18 @@ function PermissionEditor({ strings, delegationid, site }) {
           false,
           {
             fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-            lineNumber: 236,
+            lineNumber: 239,
             columnNumber: 21
           },
           this
         ) }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-          lineNumber: 235,
+          lineNumber: 238,
           columnNumber: 17
         }, this)
       ] }, void 0, true, {
         fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-        lineNumber: 223,
+        lineNumber: 226,
         columnNumber: 13
       }, this),
       /* @__PURE__ */ jsxDEV("div", { ref: box, className: "overflow-auto", "data-region": "capabilities", children: /* @__PURE__ */ jsxDEV(
@@ -398,7 +411,7 @@ function PermissionEditor({ strings, delegationid, site }) {
           isEmpty: Boolean(capabilities) && shown.length === 0,
           children: capabilities ? /* @__PURE__ */ jsxDEV("ul", { className: "list-group list-group-flush", children: items }, void 0, false, {
             fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-            lineNumber: 247,
+            lineNumber: 250,
             columnNumber: 37
           }, this) : skeleton
         },
@@ -406,13 +419,13 @@ function PermissionEditor({ strings, delegationid, site }) {
         false,
         {
           fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-          lineNumber: 245,
+          lineNumber: 248,
           columnNumber: 17
         },
         this
       ) }, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-        lineNumber: 244,
+        lineNumber: 247,
         columnNumber: 13
       }, this),
       capabilities && shown.length > 0 && /* @__PURE__ */ jsxDEV(
@@ -434,14 +447,14 @@ function PermissionEditor({ strings, delegationid, site }) {
         false,
         {
           fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-          lineNumber: 250,
+          lineNumber: 253,
           columnNumber: 50
         },
         this
       )
     ] }, void 0, true, {
       fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-      lineNumber: 222,
+      lineNumber: 225,
       columnNumber: 9
     }, this),
     changes.length > 0 && /* @__PURE__ */ jsxDEV(
@@ -455,7 +468,7 @@ function PermissionEditor({ strings, delegationid, site }) {
         children: [
           /* @__PURE__ */ jsxDEV("span", { className: "fw-bold text-nowrap", children: text("perm_unsaved", changes.length) }, void 0, false, {
             fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-            lineNumber: 260,
+            lineNumber: 263,
             columnNumber: 13
           }, this),
           /* @__PURE__ */ jsxDEV("span", { className: "d-flex flex-wrap gap-2", children: [
@@ -464,17 +477,17 @@ function PermissionEditor({ strings, delegationid, site }) {
               setNotice("");
             }, children: text("perm_discard") }, void 0, false, {
               fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-              lineNumber: 262,
+              lineNumber: 265,
               columnNumber: 17
             }, this),
             /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-primary", disabled: saving, onClick: () => void save(), children: saving ? text("perm_saving") : text("core:savechanges") }, void 0, false, {
               fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-              lineNumber: 266,
+              lineNumber: 269,
               columnNumber: 17
             }, this)
           ] }, void 0, true, {
             fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-            lineNumber: 261,
+            lineNumber: 264,
             columnNumber: 13
           }, this)
         ]
@@ -483,7 +496,7 @@ function PermissionEditor({ strings, delegationid, site }) {
       true,
       {
         fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-        lineNumber: 258,
+        lineNumber: 261,
         columnNumber: 32
       },
       this
@@ -500,7 +513,7 @@ function PermissionEditor({ strings, delegationid, site }) {
       false,
       {
         fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-        lineNumber: 271,
+        lineNumber: 274,
         columnNumber: 21
       },
       this
@@ -518,7 +531,7 @@ function PermissionEditor({ strings, delegationid, site }) {
       false,
       {
         fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-        lineNumber: 273,
+        lineNumber: 276,
         columnNumber: 20
       },
       this
@@ -544,33 +557,33 @@ function CapabilityRow({ capability, permission, changed, canedit, names, sitepe
     /* @__PURE__ */ jsxDEV("span", { className: "d-flex flex-column", children: [
       /* @__PURE__ */ jsxDEV("span", { className: "font-weight-bold fw-bold", children: capability.label }, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-        lineNumber: 306,
+        lineNumber: 309,
         columnNumber: 13
       }, this),
       /* @__PURE__ */ jsxDEV("span", { className: "small text-muted", children: [
         /* @__PURE__ */ jsxDEV("span", { className: "me-2", children: capability.name }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-          lineNumber: 308,
+          lineNumber: 311,
           columnNumber: 17
         }, this),
         capability.risks.map((risk) => /* @__PURE__ */ jsxDEV("span", { className: "badge border text-bg-warning", children: text(`core:risk${risk}short`) }, risk, false, {
           fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-          lineNumber: 309,
+          lineNumber: 312,
           columnNumber: 49
         }, this)),
         site && /* @__PURE__ */ jsxDEV("span", { className: "badge text-bg-secondary", children: text("perm_site_value", names[sitepermission]) }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-          lineNumber: 312,
+          lineNumber: 315,
           columnNumber: 26
         }, this)
       ] }, void 0, true, {
         fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-        lineNumber: 307,
+        lineNumber: 310,
         columnNumber: 13
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-      lineNumber: 305,
+      lineNumber: 308,
       columnNumber: 9
     }, this),
     /* @__PURE__ */ jsxDEV(
@@ -585,14 +598,14 @@ function CapabilityRow({ capability, permission, changed, canedit, names, sitepe
       false,
       {
         fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-        lineNumber: 317,
+        lineNumber: 320,
         columnNumber: 9
       },
       this
     )
   ] }, void 0, true, {
     fileName: "public/local/delegateaccount/js/esm/src/PermissionEditor.tsx",
-    lineNumber: 304,
+    lineNumber: 307,
     columnNumber: 12
   }, this);
 }

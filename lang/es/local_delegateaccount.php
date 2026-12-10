@@ -267,6 +267,7 @@ $string['perm_form_hint'] = 'Seleccione Guardar cambios al final de la página p
 $string['perm_intro_delegation'] = 'Lo que puede hacer una sesión abierta mediante esta delegación. Sin establecer conserva el ajuste del sitio, o lo que le conceden los roles de la cuenta.';
 $string['perm_intro_site'] = 'Lo que puede hacer cualquier sesión delegada, sea cual sea la delegación que la abrió. Sin establecer conserva lo que le conceden los roles de la cuenta; una delegación puede establecer su propio permiso por encima de este.';
 $string['perm_legend'] = 'Qué hace cada permiso';
+$string['perm_lists_note'] = 'Algunas listas de Moodle, como Mis cursos o los participantes o calificadores de un curso, se construyen a partir de los roles de la cuenta y no ven estos permisos. Pueden mostrar algo que la sesión no puede abrir, o no mostrar algo que sí puede. Todo lo que la sesión abre o hace se comprueba siempre con estos permisos.';
 $string['perm_notset'] = 'Sin establecer';
 $string['perm_notset_desc'] = 'Sin cambios: la cuenta conserva lo que le conceden sus roles.';
 $string['perm_permission_for'] = 'Permiso para {$a}';

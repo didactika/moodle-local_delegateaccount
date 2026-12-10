@@ -266,6 +266,7 @@ $string['perm_form_hint'] = 'Seleziona Salva le modifiche in fondo alla pagina p
 $string['perm_intro_delegation'] = 'Che cosa può fare una sessione aperta tramite questa delega. «Non impostato» mantiene l\'impostazione del sito o ciò che i ruoli dell\'account gli concedono.';
 $string['perm_intro_site'] = 'Che cosa può fare ogni sessione delegata, qualunque sia la delega che l\'ha aperta. «Non impostato» mantiene ciò che i ruoli dell\'account gli concedono; una delega può impostare il proprio permesso in aggiunta.';
 $string['perm_legend'] = 'Che cosa fa ogni permesso';
+$string['perm_lists_note'] = 'Alcuni elenchi di Moodle, come I miei corsi o i partecipanti o i valutatori di un corso, sono costruiti a partire dai ruoli dell\'account e non vedono questi permessi. Possono mostrare qualcosa che la sessione non può aprire, o non mostrare qualcosa che invece può. Tutto ciò che la sessione apre o fa è sempre verificato con questi permessi.';
 $string['perm_notset'] = 'Non impostato';
 $string['perm_notset_desc'] = 'Nessuna modifica: l\'account mantiene ciò che i suoi ruoli gli concedono.';
 $string['perm_permission_for'] = 'Permesso per {$a}';
