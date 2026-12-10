@@ -304,6 +304,76 @@ final class session_capabilities_test extends \advanced_testcase {
     }
 
     /**
+     * The authorised user enters a course the account is enrolled in, though they are not enrolled in it themselves.
+     */
+    public function test_real_user_enters_the_courses_of_the_account(): void {
+        [$target, , $real] = $this->open_session();
+        $course = $this->getDataGenerator()->create_course();
+        $coursecontext = \context_course::instance($course->id);
+        $this->getDataGenerator()->enrol_user($target->id, $course->id, 'student');
+        // The next request loads the access data of the account with the enrolment.
+        reload_all_capabilities();
+        session_capabilities::apply();
+
+        $this->assertTrue(is_viewing($coursecontext, $real->id));
+        // Moodle checks the person behind the session and then the account.
+        require_login($course, false, null, false, true);
+        $this->assertFalse(is_siteadmin($real->id));
+        // The account itself gets nothing from it.
+        $this->assertFalse(is_viewing($coursecontext, $target->id));
+    }
+
+    /**
+     * The authorised user does not enter a course the account cannot enter.
+     */
+    public function test_real_user_does_not_enter_other_courses(): void {
+        [, , $real] = $this->open_session();
+        $course = $this->getDataGenerator()->create_course();
+        session_capabilities::apply();
+
+        $this->assertTrue(is_viewing(\context_course::instance($course->id), $real->id));
+        $this->expectException(\require_login_exception::class);
+        require_login($course, false, null, false, true);
+    }
+
+    /**
+     * With the setting disabled, Moodle keeps the authorised user out of the courses they could not enter themselves.
+     */
+    public function test_real_user_course_access_can_be_disabled(): void {
+        [$target, , $real] = $this->open_session();
+        $course = $this->getDataGenerator()->create_course();
+        $this->getDataGenerator()->enrol_user($target->id, $course->id, 'student');
+        set_config('realusercourseaccess', 0, 'local_delegateaccount');
+        reload_all_capabilities();
+        session_capabilities::apply();
+
+        $this->assertFalse(session_capabilities::real_user_course_access_enabled());
+        $this->assertFalse(is_viewing(\context_course::instance($course->id), $real->id));
+        $this->expectException(\require_login_exception::class);
+        $this->expectExceptionMessage('Invalid course login-as access');
+        require_login($course, false, null, false, true);
+    }
+
+    /**
+     * Nothing is stored: in a request outside a delegated session the authorised user only has their own permissions.
+     */
+    public function test_real_user_keeps_own_permissions_outside_the_session(): void {
+        [, , $real] = $this->open_session();
+        $coursecontext = \context_course::instance($this->getDataGenerator()->create_course()->id);
+        session_capabilities::apply();
+        $this->assertTrue(is_viewing($coursecontext, $real->id));
+
+        // A new request of the authorised user, logged in normally.
+        \core\session\manager::init_empty_session();
+        accesslib_clear_all_caches_for_unit_testing();
+        $this->setUser($real);
+        session_capabilities::apply();
+
+        $this->assertFalse(is_viewing($coursecontext, $real->id));
+        $this->assertFalse(has_capability('moodle/course:view', \context_system::instance(), $real->id));
+    }
+
+    /**
      * Every change is logged.
      */
     public function test_events(): void {

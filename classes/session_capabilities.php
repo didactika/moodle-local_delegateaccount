@@ -29,6 +29,10 @@ namespace local_delegateaccount;
  * - Prevent is set, at site level, on the definition of every role the account has in the request, which is what Prevent means
  *   in "Define role". Overrides of those roles in courses or activities still apply below it.
  *
+ * Moodle also lets the person behind a "Log in as" session into a course only when that person is enrolled in it, can view it
+ * or is a site administrator. Unless the site turns it off, the authorised user is given moodle/course:view in the system
+ * context, only in the access data of the request, so a delegated account enters the courses that the account itself can.
+ *
  * @package    local_delegateaccount
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -48,6 +52,12 @@ final class session_capabilities {
 
     /** Identifier of the role that only exists in the access data of a delegated session. */
     private const ROLE_ID = -1;
+
+    /** Identifier of the role that only exists in the access data of the authorised user, during a delegated session. */
+    private const REAL_USER_ROLE_ID = -2;
+
+    /** Capability Moodle requires of the person behind a "Log in as" session to let it into a course. */
+    private const COURSE_VIEW = 'moodle/course:view';
 
     /** Offset of the identifiers that copy the roles of the account with Prevent applied: the copy of role 5 is -1000000005. */
     private const COPY_OFFSET = 1000000000;
@@ -334,6 +344,44 @@ final class session_capabilities {
             }
         }
         $ACCESSLIB_PRIVATE->accessdatabyuser[$USER->id] = $USER->access;
+        self::apply_real_user_course_access();
+    }
+
+    /**
+     * Whether the authorised user of a delegated session may enter the courses the account can enter.
+     *
+     * @return bool
+     */
+    public static function real_user_course_access_enabled(): bool {
+        $enabled = get_config('local_delegateaccount', 'realusercourseaccess');
+
+        // Enabled until the site saves the setting, as its default is.
+        return $enabled === false || !empty($enabled);
+    }
+
+    /**
+     * Lets the authorised user of the session pass the check Moodle makes of the person behind a "Log in as" session.
+     *
+     * require_login() lets a "Log in as" session into a course only when the real person is enrolled in it, can view it or is a
+     * site administrator, and only then checks the account. The authorised user is given moodle/course:view in the system
+     * context, in the access data of this request alone, so the account decides which courses the session enters, as it does
+     * for a site administrator. Nothing is stored and the authorised user keeps their own permissions outside the session.
+     */
+    private static function apply_real_user_course_access(): void {
+        global $ACCESSLIB_PRIVATE;
+
+        $realuserid = (int)\core\session\manager::get_realuser()->id;
+        // Starts from the roles of the authorised user, without what an earlier call of this request added.
+        unset($ACCESSLIB_PRIVATE->accessdatabyuser[$realuserid]);
+        if (!self::real_user_course_access_enabled() || is_siteadmin($realuserid)) {
+            return;
+        }
+
+        $path = \context_system::instance()->path;
+        $access = get_user_accessdata($realuserid);
+        $access['ra'][$path][self::REAL_USER_ROLE_ID] = self::REAL_USER_ROLE_ID;
+        $ACCESSLIB_PRIVATE->cacheroledefs[self::REAL_USER_ROLE_ID] = [$path => [self::COURSE_VIEW => CAP_ALLOW]];
+        $ACCESSLIB_PRIVATE->accessdatabyuser[$realuserid] = $access;
     }
 
     /**

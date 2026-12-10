@@ -5,6 +5,16 @@ All notable changes to this plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.4-m405] - 2026-12-10
+
+### Fixed
+
+- An authorised user who is not a site administrator enters the courses of the delegated account instead of seeing "Sorry, but you can not enter this course as ...". Moodle lets the person behind a "Log in as" session into a course only when that person is enrolled in it, can view it or is a site administrator, so the account worked for administrators alone. While a delegated session lasts, the authorised user is now given `moodle/course:view` in the access data of the request only; the account still decides which courses the session enters, nothing is stored and outside the session the authorised user keeps their own permissions.
+
+### Added
+
+- The setting **Let authorised users enter the courses of the account** (`realusercourseaccess`, on by default) turns that access off, for sites that want an authorised user to enter only the courses they could enter themselves.
+
 ## [1.3.3-m405] - 2026-12-09
 
 ### Added
