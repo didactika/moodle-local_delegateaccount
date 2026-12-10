@@ -1,0 +1,39 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_delegateaccount/dialog/weaken
+
+    The body of the second confirmation asked before lifting restrictions of the site for some delegations: the warning tile,
+    what is lifted, the box to tick before the action can be confirmed, and the place of the error if the action fails.
+
+    @copyright  2026 Didactika.org
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "text": "These changes lift restrictions that the site sets for every delegated session: moodle/user:editownprofile."
+    }
+}}
+<div class="d-flex align-items-start">
+    <span class="icon-box text-warning mr-3 me-3">{{#pix}}i/warning, core{{/pix}}</span>
+    <p class="mb-0">{{text}}</p>
+</div>
+<div class="form-check mt-3">
+    <input class="form-check-input" type="checkbox" id="{{uniqid}}-weaken-understood" data-region="weaken-understood">
+    <label class="form-check-label" for="{{uniqid}}-weaken-understood">{{#str}}weaken_acknowledge, local_delegateaccount{{/str}}</label>
+</div>
+<div class="alert alert-danger mt-3 mb-0" role="alert" data-region="confirm-error" hidden></div>

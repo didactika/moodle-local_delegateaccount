@@ -20,6 +20,8 @@ use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
 use local_delegateaccount\local\listing;
+use local_delegateaccount\permission;
+use local_delegateaccount\session_capabilities;
 
 /**
  * What the web services of the screens share: the structures of a person, of a list and of a selection.
@@ -34,6 +36,21 @@ use local_delegateaccount\local\listing;
 abstract class list_service extends delegation_service {
     /** Capability that lets a person change the permission overrides of delegated sessions. */
     public const MANAGE_PERMISSIONS = 'local/delegateaccount:managepermissions';
+
+    /**
+     * Rows a list returns when all of them are asked for (perpage 0), so that one request never reads an unbounded list.
+     */
+    public const MAX_ALL_ROWS = 1000;
+
+    /**
+     * Rows to read for a page size, where 0 (all of them) is bounded by self::MAX_ALL_ROWS.
+     *
+     * @param int $perpage Page size asked for, 0 for all.
+     * @return int Rows to read.
+     */
+    protected static function rows_per_page(int $perpage): int {
+        return $perpage > 0 ? $perpage : self::MAX_ALL_ROWS;
+    }
 
     /**
      * Validates the page of a list: a page from 0, and 1 to 100 rows per page, or 0 for every row at once.
@@ -182,11 +199,32 @@ abstract class list_service extends delegation_service {
     }
 
     /**
+     * Stops a change that would make a delegation less restricted than the site, unless the person confirmed it.
+     *
+     * The override of a delegation replaces the one of the site, so setting Prevent where the site prohibits, or Allow where
+     * the site prevents or prohibits, lifts a restriction of the site for that delegation.
+     *
+     * @param array $changes Permissions by capability, as they will be set on the delegations.
+     * @param bool $confirmed Whether the person confirmed it.
+     * @throws \moodle_exception error_weakensite, naming the capabilities, when it is not confirmed.
+     */
+    protected static function require_weakening_confirmed(array $changes, bool $confirmed): void {
+        if ($confirmed) {
+            return;
+        }
+        $weakened = session_capabilities::get_weakened($changes);
+        if ($weakened) {
+            throw new \moodle_exception('error_weakensite', 'local_delegateaccount', '', s(implode(', ', $weakened)));
+        }
+    }
+
+    /**
      * Requires the capability that changes permission overrides.
      */
     protected static function require_manage_permissions(): void {
         $context = \context_system::instance();
         self::validate_context($context);
+        permission::require_not_delegated();
         require_capability(self::MANAGE_PERMISSIONS, $context);
     }
 }

@@ -31,7 +31,7 @@ import ModalSaveCancel from 'core/modal_save_cancel';
 import ModalEvents from 'core/modal_events';
 import Templates from 'core/templates';
 import {getString, getStrings} from 'core/str';
-import {debounce, describeError, toast} from 'local_delegateaccount/local/ui';
+import {confirmWeaken, debounce, describeError, needsWeakenConfirmation, toast} from 'local_delegateaccount/local/ui';
 import {
     ALLOW,
     INHERIT,
@@ -305,10 +305,25 @@ export const openBulkPermissions = async({selection, count, trigger, onApplied})
             const args = mode === 'copy'
                 ? {selection, copyfrom: source.id, replace}
                 : {selection, changes: Array.from(changes, ([capability, permission]) => ({capability, permission}))};
-            const result = await Ajax.call([{methodname: 'local_delegateaccount_update_session_permissions', args}])[0];
-            modal.destroy();
-            await toast(await getString('bulk_applied', 'local_delegateaccount', result.count));
-            await onApplied();
+            const send = async(confirmweaken) => {
+                const result = await Ajax.call([{
+                    methodname: 'local_delegateaccount_update_session_permissions',
+                    args: {...args, confirmweaken},
+                }])[0];
+                modal.destroy();
+                await toast(await getString('bulk_applied', 'local_delegateaccount', result.count));
+                await onApplied();
+            };
+            try {
+                await send(false);
+            } catch (error) {
+                // Lifting a restriction of the site is only applied once the person confirms it a second time.
+                if (!needsWeakenConfirmation(error)) {
+                    throw error;
+                }
+                save.disabled = false;
+                await confirmWeaken({text: describeError(error), trigger: save, action: () => send(true)});
+            }
         } catch (error) {
             region('error').textContent = describeError(error);
             region('error').hidden = false;

@@ -211,4 +211,45 @@ final class session_permissions_test extends \advanced_testcase {
         $this->expectException(\moodle_exception::class);
         update_session_permissions::execute(['delegationids' => [$ids[1]], 'all' => false, 'filters' => []], [], $ids[0], false);
     }
+
+    /**
+     * Lifting a restriction of the site for a delegation is refused until it is confirmed, when saving, changing many
+     * delegations at once or copying.
+     */
+    public function test_weakening_the_site_needs_confirmation(): void {
+        $ids = $this->create_delegations(3);
+        session_capabilities::update(0, ['moodle/user:editownprofile' => CAP_PROHIBIT]);
+        $prevent = [['capability' => 'moodle/user:editownprofile', 'permission' => CAP_PREVENT]];
+
+        try {
+            save_session_permissions::execute($ids[0], $prevent);
+            $this->fail('Lifting a Prohibit of the site must be confirmed.');
+        } catch (\moodle_exception $exception) {
+            $this->assertSame('error_weakensite', $exception->errorcode);
+            $this->assertStringContainsString('moodle/user:editownprofile', $exception->getMessage());
+        }
+        $this->assertSame([], session_capabilities::get_overrides($ids[0]));
+
+        save_session_permissions::execute($ids[0], $prevent, true);
+        $this->assertSame(['moodle/user:editownprofile' => CAP_PREVENT], session_capabilities::get_overrides($ids[0]));
+
+        // A change that keeps the restriction needs nothing more.
+        save_session_permissions::execute($ids[1], [['capability' => 'moodle/user:editownprofile', 'permission' => CAP_PROHIBIT]]);
+
+        $selection = ['delegationids' => [$ids[1], $ids[2]], 'all' => false, 'filters' => []];
+        try {
+            update_session_permissions::execute($selection, $prevent);
+            $this->fail('Lifting a Prohibit of the site for many delegations must be confirmed.');
+        } catch (\moodle_exception $exception) {
+            $this->assertSame('error_weakensite', $exception->errorcode);
+        }
+        try {
+            update_session_permissions::execute($selection, [], $ids[0]);
+            $this->fail('Copying a weaker override must be confirmed.');
+        } catch (\moodle_exception $exception) {
+            $this->assertSame('error_weakensite', $exception->errorcode);
+        }
+        $this->assertSame(2, update_session_permissions::execute($selection, [], $ids[0], false, true)['count']);
+        $this->assertSame(['moodle/user:editownprofile' => CAP_PREVENT], session_capabilities::get_overrides($ids[2]));
+    }
 }

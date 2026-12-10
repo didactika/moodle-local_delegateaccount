@@ -62,7 +62,8 @@ final class exporter {
         return [
             'id' => (int)$user->id,
             'fullname' => fullname($user),
-            'email' => (string)($user->email ?? ''),
+            // Shown only when the identity fields of the site let the current user see it.
+            'email' => manager::can_view_emails() ? (string)($user->email ?? '') : '',
             'hasimage' => $hasimage,
             'imageurl' => $hasimage ? (new \user_picture($user))->get_url($PAGE)->out(false) : '',
             'initials' => $initials,

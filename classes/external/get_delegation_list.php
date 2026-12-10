@@ -75,7 +75,7 @@ final class get_delegation_list extends list_service {
             $params['sort'],
             $params['direction'],
             $params['page'],
-            $params['perpage']
+            self::rows_per_page($params['perpage'])
         );
         $overrides = session_capabilities::count_overrides(array_map(fn(\stdClass $row): int => (int)$row->id, $result['rows']));
 
