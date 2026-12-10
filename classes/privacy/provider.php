@@ -299,9 +299,10 @@ class provider implements
 
         $select = 'realuserid = :realuserid OR delegateduserid = :delegateduserid';
         $params = ['realuserid' => $userid, 'delegateduserid' => $userid];
-        \local_delegateaccount\session_capabilities::delete_for_delegations(
-            $DB->get_fieldset_select('local_delegateaccount', 'id', $select, $params)
-        );
+        $delegationids = $DB->get_fieldset_select('local_delegateaccount', 'id', $select, $params);
+        // The sessions open through them end, and their records go with them.
+        \local_delegateaccount\manager::end_sessions($delegationids);
+        \local_delegateaccount\session_capabilities::delete_for_delegations($delegationids);
         $DB->delete_records_select('local_delegateaccount', $select, $params);
         $DB->set_field('local_delegateaccount_caps', 'usermodified', 0, ['usermodified' => $userid]);
         $DB->set_field('local_delegateaccount', 'usercreated', 0, ['usercreated' => $userid]);

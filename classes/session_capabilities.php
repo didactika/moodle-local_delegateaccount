@@ -26,8 +26,8 @@ namespace local_delegateaccount;
  *
  * - Allow and Prohibit are given by a role that exists only in the access data of the request, as if it were assigned in the
  *   system context. A prohibit wins over everything, and an allow over every role that does not prohibit.
- * - Prevent is set, at site level, on the definition of every role the account has in the request, which is what Prevent means
- *   in "Define role". Overrides of those roles in courses or activities still apply below it.
+ * - Prevent is set on the definition of every role the account has in the request: at site level, which is what Prevent means
+ *   in "Define role", and also in every course or activity where the role is overridden, so no override gives it back.
  *
  * Moodle also lets the person behind a "Log in as" session into a course only when that person is enrolled in it, can view it
  * or is a site administrator. Unless the site turns it off, the authorised user is given moodle/course:view in the system
@@ -311,6 +311,43 @@ final class session_capabilities {
     }
 
     /**
+     * The capabilities that some permissions would leave less restricted for a delegation than the site leaves them.
+     *
+     * @param array $changes Permissions by capability, as a delegation would have them.
+     * @return string[] The capabilities whose permission is weaker than the Prevent or Prohibit of the site.
+     */
+    public static function get_weakened(array $changes): array {
+        $strength = [CAP_ALLOW => 1, CAP_PREVENT => 2, CAP_PROHIBIT => 3];
+        $site = self::get_overrides(self::SITE);
+        $weakened = [];
+        foreach ($changes as $capability => $permission) {
+            $sitepermission = $site[$capability] ?? null;
+            if (
+                in_array($sitepermission, [CAP_PREVENT, CAP_PROHIBIT], true)
+                && isset($strength[(int)$permission]) && $strength[(int)$permission] < $strength[$sitepermission]
+            ) {
+                $weakened[] = (string)$capability;
+            }
+        }
+        sort($weakened);
+
+        return $weakened;
+    }
+
+    /**
+     * Applies the overrides again after a change of roles in the middle of a request.
+     *
+     * Moodle reloads the access data of the current user, without the overrides, at the next capability check after a role is
+     * assigned or unassigned or a permission is changed in a context the user is in, for example when the account enrols itself
+     * in a course. Reloading it here first and applying the overrides again keeps them for the rest of the request.
+     */
+    public static function refresh(): void {
+        if (self::is_delegated_session()) {
+            self::apply();
+        }
+    }
+
+    /**
      * Applies the overrides to the access data of the current request.
      *
      * It runs on every request of a delegated session, so a change of an override also reaches the sessions that are open,
@@ -371,21 +408,23 @@ final class session_capabilities {
         global $ACCESSLIB_PRIVATE;
 
         $realuserid = (int)\core\session\manager::get_realuser()->id;
-        // Starts from the roles of the authorised user, without what an earlier call of this request added.
-        unset($ACCESSLIB_PRIVATE->accessdatabyuser[$realuserid]);
+        $path = \context_system::instance()->path;
+        // The access data of the authorised user is read once in a request (the check of the delegation already reads it), and
+        // what an earlier call of this request added is taken out of it, instead of reading it again.
+        $access = get_user_accessdata($realuserid);
+        unset($access['ra'][$path][self::REAL_USER_ROLE_ID]);
         if (!self::real_user_course_access_enabled() || is_siteadmin($realuserid)) {
+            $ACCESSLIB_PRIVATE->accessdatabyuser[$realuserid] = $access;
             return;
         }
 
-        $path = \context_system::instance()->path;
-        $access = get_user_accessdata($realuserid);
         $access['ra'][$path][self::REAL_USER_ROLE_ID] = self::REAL_USER_ROLE_ID;
         $ACCESSLIB_PRIVATE->cacheroledefs[self::REAL_USER_ROLE_ID] = [$path => [self::COURSE_VIEW => CAP_ALLOW]];
         $ACCESSLIB_PRIVATE->accessdatabyuser[$realuserid] = $access;
     }
 
     /**
-     * Gives the roles of the access data copies whose site definition prevents some capabilities.
+     * Gives the roles of the access data copies whose definition prevents some capabilities in every context.
      *
      * @param array $access Access data of the session.
      * @param string $path Path of the system context.
@@ -412,9 +451,18 @@ final class session_capabilities {
         $definitions = get_role_definitions($roleids);
         foreach ($roleids as $roleid) {
             $definition = $definitions[$roleid] ?? [];
+            // The definition of a role in the most specific context wins, so Prevent is set at site level and also in every
+            // course or activity where the role is overridden; a Prohibit is kept, as it is stronger.
+            $paths = array_unique(array_merge([$path], array_keys($definition)));
             foreach ($capabilities as $capability) {
-                if (($definition[$path][$capability] ?? null) !== CAP_PROHIBIT) {
-                    $definition[$path][$capability] = CAP_PREVENT;
+                foreach ($paths as $contextpath) {
+                    $defined = $definition[$contextpath][$capability] ?? null;
+                    if ($defined === null && $contextpath !== $path) {
+                        continue;
+                    }
+                    if ($defined !== CAP_PROHIBIT) {
+                        $definition[$contextpath][$capability] = CAP_PREVENT;
+                    }
                 }
             }
             $ACCESSLIB_PRIVATE->cacheroledefs[self::copy_id($roleid)] = $definition;
@@ -477,15 +525,23 @@ final class session_capabilities {
     private static function reload_if_dirty(): void {
         global $ACCESSLIB_PRIVATE, $USER;
 
-        if (CLI_SCRIPT || !isset($USER->access['time'])) {
-            return;
-        }
-        $changedsince = $USER->access['time'] - 2;
-        if (!isset($ACCESSLIB_PRIVATE->dirtycontexts)) {
-            $ACCESSLIB_PRIVATE->dirtycontexts = get_cache_flags('accesslib/dirtycontexts', $changedsince);
-        }
-        if (!isset($ACCESSLIB_PRIVATE->dirtyusers[$USER->id])) {
-            $ACCESSLIB_PRIVATE->dirtyusers[$USER->id] = get_cache_flag('accesslib/dirtyusers', $USER->id, $changedsince);
+        // The same flags Moodle reads before a capability check: from the cache in a web request, and only those set in this
+        // process from the command line.
+        if (CLI_SCRIPT) {
+            if (!isset($ACCESSLIB_PRIVATE->dirtycontexts)) {
+                $ACCESSLIB_PRIVATE->dirtycontexts = [];
+            }
+        } else {
+            if (!isset($USER->access['time'])) {
+                return;
+            }
+            $changedsince = $USER->access['time'] - 2;
+            if (!isset($ACCESSLIB_PRIVATE->dirtycontexts)) {
+                $ACCESSLIB_PRIVATE->dirtycontexts = get_cache_flags('accesslib/dirtycontexts', $changedsince);
+            }
+            if (!isset($ACCESSLIB_PRIVATE->dirtyusers[$USER->id])) {
+                $ACCESSLIB_PRIVATE->dirtyusers[$USER->id] = get_cache_flag('accesslib/dirtyusers', $USER->id, $changedsince);
+            }
         }
         if (!empty($ACCESSLIB_PRIVATE->dirtyusers[$USER->id]) || !empty($ACCESSLIB_PRIVATE->dirtycontexts)) {
             reload_all_capabilities();

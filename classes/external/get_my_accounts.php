@@ -65,7 +65,12 @@ final class get_my_accounts extends list_service {
             return ['total' => 0, 'rows' => []];
         }
 
-        $result = listing::my_accounts((int)$USER->id, trim($params['search']), $params['page'], $params['perpage']);
+        $result = listing::my_accounts(
+            (int)$USER->id,
+            trim($params['search']),
+            $params['page'],
+            self::rows_per_page($params['perpage'])
+        );
 
         return [
             'total' => $result['total'],

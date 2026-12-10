@@ -94,10 +94,11 @@ final class delegated_session_test extends \advanced_testcase {
             manager::get_delegated_access_error((int)$this->realuser->id, (int)$this->target->id)
         );
 
+        // Deleting the account also revokes its delegations.
         $DB->set_field('user', 'suspended', 0, ['id' => $this->target->id]);
         delete_user($DB->get_record('user', ['id' => $this->target->id]));
         $this->assertSame(
-            'error_targetunavailable',
+            'error_unauthorised',
             manager::get_delegated_access_error((int)$this->realuser->id, (int)$this->target->id)
         );
     }
@@ -170,14 +171,75 @@ final class delegated_session_test extends \advanced_testcase {
      * Revoking a delegation forgets the sessions that were open through it, after ending them.
      */
     public function test_revocation_ends_the_remembered_sessions(): void {
+        global $DB;
+
         $this->start_session();
         $id = manager::get_current_delegation_id((int)$this->realuser->id, (int)$this->target->id);
-        $cache = \cache::make('local_delegateaccount', 'sessions');
-        $this->assertNotEmpty($cache->get($id));
+        $this->assertTrue($DB->record_exists(manager::SESSIONS_TABLE, ['delegationid' => $id, 'sid' => session_id()]));
 
         $this->assertSame(1, manager::revoke_delegations([$id]));
 
-        $this->assertFalse($cache->get($id));
+        $this->assertFalse($DB->record_exists(manager::SESSIONS_TABLE, ['delegationid' => $id]));
+    }
+
+    /**
+     * A session that is not remembered, as one opened before the sessions were kept in a table, is remembered by its next
+     * request, once.
+     */
+    public function test_session_is_remembered_by_its_next_request(): void {
+        global $DB, $USER;
+
+        $this->start_session();
+        $DB->delete_records(manager::SESSIONS_TABLE);
+        $USER->local_delegateaccount_sid = 'an earlier session';
+
+        $this->assertFalse(manager::end_invalid_delegated_session());
+
+        $id = manager::get_current_delegation_id((int)$this->realuser->id, (int)$this->target->id);
+        $this->assertTrue($DB->record_exists(manager::SESSIONS_TABLE, ['delegationid' => $id, 'sid' => session_id()]));
+        $this->assertSame(session_id(), $USER->local_delegateaccount_sid);
+        $this->assertFalse(manager::end_invalid_delegated_session());
+        $this->assertSame(1, $DB->count_records(manager::SESSIONS_TABLE));
+    }
+
+    /**
+     * Uninstalling the plugin forgets every delegated session after ending it.
+     */
+    public function test_end_all_sessions(): void {
+        global $DB;
+
+        $this->start_session();
+        $DB->insert_record(manager::SESSIONS_TABLE, (object)['delegationid' => 1, 'sid' => 'other', 'timecreated' => time()]);
+
+        manager::end_all_sessions();
+
+        $this->assertSame(0, $DB->count_records(manager::SESSIONS_TABLE));
+    }
+
+    /**
+     * Nothing can be managed from inside a delegated session, even when the account could manage delegations.
+     */
+    public function test_management_is_refused_in_delegated_session(): void {
+        $context = \context_system::instance();
+        role_assign($this->useroleid, $this->target->id, $context->id);
+        accesslib_clear_all_caches_for_unit_testing();
+        $this->setUser($this->target);
+        $this->assertTrue(permission::has(permission::CREATE));
+
+        $this->start_session();
+
+        $this->assertTrue(has_capability('local/delegateaccount:create', $context));
+        foreach ([permission::VIEW, permission::CREATE, permission::UPDATE, permission::REVOKE] as $action) {
+            $this->assertFalse(permission::has($action));
+        }
+        try {
+            permission::require_action(permission::CREATE);
+            $this->fail('A delegated session must not manage delegations.');
+        } catch (\moodle_exception $exception) {
+            $this->assertSame('error_delegatedsession', $exception->errorcode);
+        }
+        $this->expectException(\moodle_exception::class);
+        \local_delegateaccount\external\get_delegation_list::execute([], 'account', 'asc', 0, 12);
     }
 
     /**

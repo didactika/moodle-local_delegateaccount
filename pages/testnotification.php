@@ -28,6 +28,7 @@ use local_delegateaccount\form\test_notification_form;
 use local_delegateaccount\notification_manager;
 
 require_login();
+\local_delegateaccount\permission::require_not_delegated();
 $context = context_system::instance();
 require_capability('moodle/site:config', $context);
 
