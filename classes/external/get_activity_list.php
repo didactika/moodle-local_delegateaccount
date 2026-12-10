@@ -93,7 +93,7 @@ final class get_activity_list extends list_service {
         $result = manager::get_delegation_activity_page(
             $params['delegationid'],
             $params['page'],
-            $params['perpage'],
+            self::rows_per_page($params['perpage']),
             $from ? $from->getTimestamp() : 0,
             $until ? $until->modify('+1 day')->getTimestamp() : 0,
             trim($params['component']),

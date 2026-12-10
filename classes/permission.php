@@ -24,6 +24,9 @@ namespace local_delegateaccount;
  * capability to Prevent or Prohibit. Using delegated accounts (local/delegateaccount:use)
  * is never granted through :manage.
  *
+ * No management action is allowed inside a delegated session: the person behind it would otherwise act with the permissions
+ * of the account they opened, and could give themselves other accounts or lift the restrictions of their own session.
+ *
  * @package    local_delegateaccount
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -55,8 +58,13 @@ final class permission {
      * @return bool Whether the action is allowed.
      */
     public static function has(string $action, ?int $userid = null): bool {
+        global $USER;
+
         $context = \context_system::instance();
         $capability = self::get_capability($action);
+        if (($userid === null || $userid === (int)$USER->id) && session_capabilities::is_delegated_session()) {
+            return false;
+        }
 
         if (has_capability($capability, $context, $userid)) {
             return true;
@@ -72,12 +80,25 @@ final class permission {
      * Throws when the current user may not perform a management action.
      *
      * @param string $action One of the action constants.
+     * @throws \moodle_exception When the current session is a delegated session.
      * @throws \required_capability_exception When the action is not allowed.
      */
     public static function require_action(string $action): void {
+        self::require_not_delegated();
         if (!self::has($action)) {
             // Not allowed through the specific capability or manage: let core report the missing capability.
             require_capability(self::get_capability($action), \context_system::instance());
+        }
+    }
+
+    /**
+     * Stops a management request made from inside a delegated session.
+     *
+     * @throws \moodle_exception When the current session is a delegated session.
+     */
+    public static function require_not_delegated(): void {
+        if (session_capabilities::is_delegated_session()) {
+            throw new \moodle_exception('error_delegatedsession', 'local_delegateaccount');
         }
     }
 

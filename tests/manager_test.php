@@ -575,6 +575,135 @@ final class manager_test extends \advanced_testcase {
     }
 
     /**
+     * Creating a delegation again after it expired replaces it: the old one stays as expired history, the new one is current
+     * and keeps the permissions of the old one.
+     */
+    public function test_expired_delegation_is_renewed(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $generator = $this->getDataGenerator();
+        $authoriseduser = $generator->create_user();
+        $target = $generator->create_user();
+        $this->grant_delegated_account_use($authoriseduser);
+        $now = time();
+        manager::create_delegations([(int)$authoriseduser->id], [(int)$target->id], [
+            'timestart' => $now - 7200,
+            'timeend' => $now - 3600,
+            'notificationmode' => manager::NOTIFICATION_NEVER,
+        ]);
+        $oldid = manager::get_current_delegation_id((int)$authoriseduser->id, (int)$target->id);
+        session_capabilities::update($oldid, ['moodle/user:changeownpassword' => CAP_PROHIBIT]);
+        $this->assertArrayHasKey((int)$target->id, manager::get_delegated_account_options((int)$authoriseduser->id));
+
+        $created = manager::create_delegations([(int)$authoriseduser->id], [(int)$target->id], [
+            'notificationmode' => manager::NOTIFICATION_NEVER,
+        ]);
+
+        $this->assertSame(1, $created);
+        $newid = manager::get_current_delegation_id((int)$authoriseduser->id, (int)$target->id);
+        $this->assertNotSame($oldid, $newid);
+        $this->assertTrue(manager::delegation_exists((int)$authoriseduser->id, (int)$target->id));
+        $old = $DB->get_record('local_delegateaccount', ['id' => $oldid]);
+        $this->assertSame($oldid, (int)$old->activekey);
+        $this->assertSame(0, (int)$old->timerevoked);
+        $this->assertSame(manager::STATUS_EXPIRED, manager::get_delegation_status($old));
+        $this->assertSame(['moodle/user:changeownpassword' => CAP_PROHIBIT], session_capabilities::get_overrides($newid));
+        $this->assertSame(1, manager::get_delegations_page(0, 10, (int)$authoriseduser->id, manager::STATUS_EXPIRED)['total']);
+        $this->assertSame(0, manager::get_delegations_page(0, 10, (int)$authoriseduser->id, manager::STATUS_REVOKED)['total']);
+        $this->assertSame(
+            1,
+            \local_delegateaccount\local\listing::delegations(
+                ['realuserid' => (int)$authoriseduser->id, 'status' => manager::STATUS_EXPIRED, 'search' => ''],
+                'account',
+                'asc',
+                0,
+                10
+            )['total']
+        );
+    }
+
+    /**
+     * Delegations to suspended accounts do not count towards the limit, and the ones of deleted accounts are revoked.
+     */
+    public function test_delegation_limit_ignores_suspended_and_deleted_targets(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('maxdelegationsperuser', 1, 'local_delegateaccount');
+        set_config('notificationpolicy', manager::NOTIFICATION_NEVER, 'local_delegateaccount');
+        $generator = $this->getDataGenerator();
+        $authoriseduser = $generator->create_user();
+        [$first, $second, $third] = [$generator->create_user(), $generator->create_user(), $generator->create_user()];
+        $this->grant_delegated_account_use($authoriseduser);
+
+        manager::create_delegations([(int)$authoriseduser->id], [(int)$first->id]);
+        $DB->set_field('user', 'suspended', 1, ['id' => $first->id]);
+        $this->assertSame(1, manager::create_delegations([(int)$authoriseduser->id], [(int)$second->id]));
+
+        delete_user($DB->get_record('user', ['id' => $second->id]));
+        $this->assertSame(
+            0,
+            $DB->count_records('local_delegateaccount', ['delegateduserid' => $second->id, 'activekey' => 0])
+        );
+        $this->assertSame(1, manager::create_delegations([(int)$authoriseduser->id], [(int)$third->id]));
+    }
+
+    /**
+     * Deleting an authorised user revokes their delegations, without notifying anyone.
+     */
+    public function test_deleting_authorised_user_revokes_delegations(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $generator = $this->getDataGenerator();
+        $authoriseduser = $generator->create_user();
+        $target = $generator->create_user();
+        $this->grant_delegated_account_use($authoriseduser);
+        manager::create_delegations([(int)$authoriseduser->id], [(int)$target->id], [
+            'notificationmode' => manager::NOTIFICATION_NEVER,
+        ]);
+        set_config('notificationpolicy', manager::NOTIFICATION_ALWAYS, 'local_delegateaccount');
+        $sink = $this->redirectMessages();
+
+        delete_user($DB->get_record('user', ['id' => $authoriseduser->id]));
+
+        $record = $DB->get_record('local_delegateaccount', ['realuserid' => $authoriseduser->id]);
+        $this->assertGreaterThan(0, (int)$record->timerevoked);
+        $this->assertSame(manager::STATUS_REVOKED, manager::get_delegation_status($record));
+        $this->assertSame(0, $sink->count());
+    }
+
+    /**
+     * The email address is only shown and searched when the identity fields of the site let the person see it.
+     */
+    public function test_email_follows_identity_fields(): void {
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        $target = $generator->create_user(['email' => 'hidden.person@example.com']);
+        $viewer = $generator->create_user();
+        $roleid = $generator->create_role();
+        assign_capability('local/delegateaccount:create', CAP_ALLOW, $roleid, \context_system::instance()->id);
+        role_assign($roleid, $viewer->id, \context_system::instance()->id);
+        set_config('showuseridentity', '');
+        $this->setUser($viewer);
+
+        $this->assertFalse(manager::can_view_emails());
+        $this->assertSame('', \local_delegateaccount\output\exporter::user($target)['email']);
+        $this->assertArrayNotHasKey((int)$target->id, manager::get_delegated_account_options(0, 'hidden.person', 30));
+
+        set_config('showuseridentity', 'email');
+        assign_capability('moodle/site:viewuseridentity', CAP_ALLOW, $roleid, \context_system::instance()->id);
+        accesslib_clear_all_caches_for_unit_testing();
+        $this->assertTrue(manager::can_view_emails());
+        $this->assertSame('hidden.person@example.com', \local_delegateaccount\output\exporter::user($target)['email']);
+        $this->assertArrayHasKey((int)$target->id, manager::get_delegated_account_options(0, 'hidden.person', 30));
+    }
+
+    /**
      * Grants the test user the system capability required to use delegations.
      *
      * @param \stdClass $user Test user.

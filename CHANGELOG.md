@@ -5,6 +5,33 @@ All notable changes to this plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.5-m503] - 2026-12-10
+
+### Security
+
+- Nothing can be managed from inside a delegated session: no delegation can be viewed, created, changed or revoked and no session permission can be changed, even when the delegated account could do it. Otherwise the authorised user could give themselves other accounts or lift the restrictions of their own session.
+- **Prevent** now also takes a capability away in the courses and activities where a role of the account is overridden, not only at site level.
+- The overrides of a delegated session stay for the rest of a request in which the account gets or loses a role or a permission changes, for example when it enrols itself in a course. Moodle reloaded the access data without them until the next page.
+- Uninstalling the plugin ends every delegated session that is open, so none goes on as a plain "Log in as" session without restrictions.
+
+### Added
+
+- Lifting a restriction of the site for a delegation (setting Prevent or Allow where the site prohibits, or Allow where it prevents), by saving, changing several delegations at once or copying, asks for a second confirmation in a dialog with a box to tick. The web services `local_delegateaccount_save_session_permissions` and `local_delegateaccount_update_session_permissions` refuse it with `error_weakensite` unless `confirmweaken` is set.
+- The permission editor explains that some Moodle lists (My courses, participants, graders) are built from the roles of the account and do not see the session permissions, while everything the session opens or does is checked with them. Tests cover these course flows.
+
+### Changed
+
+- A delegation that has expired can be created again: the new delegation replaces it, keeps its session permissions, and the old one stays in the history as expired. Expired accounts are offered again when choosing the accounts of a delegation.
+- Deleting an account revokes its delegations, as authorised user and as delegated account, without notifying anyone. The upgrade revokes the ones of accounts already deleted. Delegations to suspended or deleted accounts no longer count towards the limit of delegations of each authorised user.
+- Email addresses are shown, searched and sorted by only when the identity fields of the site (`showuseridentity` and `moodle/site:viewuseridentity`) let the person see them.
+- The sessions open through each delegation are kept in a table (`local_delegateaccount_sess`) instead of a cache that a purge of the caches emptied, so revoking a delegation ends them at once on every server. Sessions that have ended are forgotten.
+
+### Performance
+
+- The check that runs on every request of a delegated session reads the delegation and both people in one query, and the access data of the authorised user is read once per request.
+- Choosing the accounts or the authorised users of a delegation filters them in the database instead of checking each person.
+- "All" in a list returns at most 1,000 rows per page, so an activity report with a very long history no longer loads every event at once.
+
 ## [1.3.4-m503] - 2026-12-10
 
 ### Fixed
