@@ -54,7 +54,6 @@ if ($hassiteconfig) {
         get_string('settings_sessioncapabilities', 'local_delegateaccount')
     );
     $hideifnever = [];
-    $messagefields = [];
 
     if ($ADMIN->fulltree) {
         // Delegations: the limits every delegation keeps.
@@ -195,7 +194,7 @@ if ($hassiteconfig) {
                 );
             }
         }
-        $messages->add(new admin_setting_configselect(
+        $messages->add(new \local_delegateaccount\admin_setting_messagechooser(
             'local_delegateaccount/messagevariant',
             get_string('messagevariant', 'local_delegateaccount'),
             get_string('messagevariant_desc', 'local_delegateaccount'),
@@ -218,7 +217,6 @@ if ($hassiteconfig) {
         $hideifnever[] = 'local_delegateaccount/messagelanguage';
         $hideifnever[] = 'local_delegateaccount/messageplaceholders';
 
-        $messagefields = [];
         foreach ($languages as $languagecode => $languagename) {
             foreach ($variants as $variant => $variantname) {
                 [$action, $audience] = explode('_', $variant, 2);
@@ -252,10 +250,6 @@ if ($hassiteconfig) {
                     get_string('notificationtemplate_desc', 'local_delegateaccount'),
                     ''
                 ));
-                $messagefields[] = [$subject, $languagecode, $variant];
-                $messagefields[] = [$template, $languagecode, $variant];
-                $hideifnever[] = $subject;
-                $hideifnever[] = $template;
             }
         }
 
@@ -278,10 +272,6 @@ if ($hassiteconfig) {
             'eq',
             \local_delegateaccount\manager::NOTIFICATION_NEVER
         );
-    }
-    foreach ($messagefields as [$name, $languagecode, $variant]) {
-        $settings->hide_if($name, 'local_delegateaccount/messagelanguage', 'neq', $languagecode);
-        $settings->hide_if($name, 'local_delegateaccount/messagevariant', 'neq', $variant);
     }
 
     $ADMIN->add('localplugins', $settings);
