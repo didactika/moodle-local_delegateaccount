@@ -25,16 +25,6 @@ namespace local_delegateaccount;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class admin_setting_notificationtemplate extends \admin_setting_confightmleditor {
-    /** @var string[] Template placeholders that may be expanded. */
-    private const PLACEHOLDERS = [
-        'authoriseduser',
-        'delegateduser',
-        'actor',
-        'timestart',
-        'timeend',
-        'sitefullname',
-    ];
-
     /**
      * Validates that a template contains only the documented placeholders.
      *
@@ -48,7 +38,7 @@ class admin_setting_notificationtemplate extends \admin_setting_confightmleditor
         }
 
         preg_match_all('/\{\$a->([^}]+)\}/', $data, $matches);
-        $unsupported = array_diff($matches[1], self::PLACEHOLDERS);
+        $unsupported = array_diff($matches[1], notification_manager::PLACEHOLDERS);
         if (!empty($unsupported)) {
             return get_string(
                 'error_invalidtemplateplaceholder',

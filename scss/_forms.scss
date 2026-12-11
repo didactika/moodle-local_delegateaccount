@@ -49,9 +49,11 @@ $lda-forms: ".path-local-delegateaccount #region-main .mform, #{$lda-modal} .mfo
         line-height: 1.5;
     }
 
-    // The sections of a form: the legend is a title, and the sections are apart by a line.
+    // The sections of a form: the legend is a title, and the sections are apart by a line, with room under it before
+    // the next section or the buttons of the form.
     & fieldset {
         padding-bottom: 0.5rem;
+        margin-bottom: 1.5rem;
         border-bottom: 1px solid var(--dd-hairline);
     }
 
