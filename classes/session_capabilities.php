@@ -385,18 +385,6 @@ final class session_capabilities {
     }
 
     /**
-     * Whether the authorised user of a delegated session may enter the courses the account can enter.
-     *
-     * @return bool
-     */
-    public static function real_user_course_access_enabled(): bool {
-        $enabled = get_config('local_delegateaccount', 'realusercourseaccess');
-
-        // Enabled until the site saves the setting, as its default is.
-        return $enabled === false || !empty($enabled);
-    }
-
-    /**
      * Lets the authorised user of the session pass the check Moodle makes of the person behind a "Log in as" session.
      *
      * require_login() lets a "Log in as" session into a course only when the real person is enrolled in it, can view it or is a
@@ -413,7 +401,7 @@ final class session_capabilities {
         // what an earlier call of this request added is taken out of it, instead of reading it again.
         $access = get_user_accessdata($realuserid);
         unset($access['ra'][$path][self::REAL_USER_ROLE_ID]);
-        if (!self::real_user_course_access_enabled() || is_siteadmin($realuserid)) {
+        if (is_siteadmin($realuserid)) {
             $ACCESSLIB_PRIVATE->accessdatabyuser[$realuserid] = $access;
             return;
         }
