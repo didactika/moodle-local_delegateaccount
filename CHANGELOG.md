@@ -5,6 +5,17 @@ All notable changes to this plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.7-m503] - 2026-12-15
+
+### Changed
+
+- The **Message** and **Language** menus of the Messages tab only choose which subject and message the page shows. They were saved as settings of the site although nothing read them, and Moodle asked for their value on upgrade; now nothing is saved, and the upgrade deletes the values saved before.
+- Moodle no longer lists the empty subjects and messages of every action, recipient and language as new settings on upgrade or when a language is installed. Empty still uses the built-in text.
+
+### Removed
+
+- The setting **Let authorised users enter the courses of the account** (`realusercourseaccess`). An authorised user always enters the courses the delegated account can enter while the delegated session lasts, also on sites that had turned the setting off.
+
 ## [1.3.6-m503] - 2026-12-10
 
 ### Changed

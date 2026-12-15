@@ -220,5 +220,15 @@ function xmldb_local_delegateaccount_upgrade(int $oldversion): bool {
         upgrade_plugin_savepoint(true, 2026121004, 'local', 'delegateaccount');
     }
 
+    if ($oldversion < 2026121005) {
+        // An authorised user always enters the courses of the account, and the menus of the Messages tab only filter the page, so
+        // none of them is a setting any more.
+        unset_config('realusercourseaccess', 'local_delegateaccount');
+        unset_config('messagevariant', 'local_delegateaccount');
+        unset_config('messagelanguage', 'local_delegateaccount');
+
+        upgrade_plugin_savepoint(true, 2026121005, 'local', 'delegateaccount');
+    }
+
     return true;
 }

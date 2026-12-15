@@ -385,24 +385,6 @@ final class session_capabilities_test extends \advanced_testcase {
     }
 
     /**
-     * With the setting disabled, Moodle keeps the authorised user out of the courses they could not enter themselves.
-     */
-    public function test_real_user_course_access_can_be_disabled(): void {
-        [$target, , $real] = $this->open_session();
-        $course = $this->getDataGenerator()->create_course();
-        $this->getDataGenerator()->enrol_user($target->id, $course->id, 'student');
-        set_config('realusercourseaccess', 0, 'local_delegateaccount');
-        reload_all_capabilities();
-        session_capabilities::apply();
-
-        $this->assertFalse(session_capabilities::real_user_course_access_enabled());
-        $this->assertFalse(is_viewing(\context_course::instance($course->id), $real->id));
-        $this->expectException(\require_login_exception::class);
-        $this->expectExceptionMessage('Invalid course login-as access');
-        require_login($course, false, null, false, true);
-    }
-
-    /**
      * Nothing is stored: in a request outside a delegated session the authorised user only has their own permissions.
      */
     public function test_real_user_keeps_own_permissions_outside_the_session(): void {
