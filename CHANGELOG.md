@@ -5,6 +5,23 @@ All notable changes to this plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The screens, the dialogs and the settings of the plugin use the components of the Didactika design system: search, filter menus, tables, pager, tabs, permission choices, empty and error states and the bar of the selected rows. Every colour comes from the theme of the site, and every screen works from 360 pixels.
+- Revoking delegations and lifting restrictions are confirmed in the same dialog, which says what happens and shows the error if the action fails.
+- The React components follow the structure of Moodle: one component for each file, the requests in `repository.ts`, the language strings read with `core/stringUtils` and tests with Jest.
+
+### Removed
+
+- Language strings that nothing used.
+
+### Fixed
+
+- The pages of the site load while the files of the plugin are newer than its tables: the user menu waits for the upgrade to finish, and the controls of delegated sessions go on as soon as the plugin is installed.
+- The session permissions of a single delegation are announced in the singular.
+
 ## [1.3.7-m503] - 2026-12-15
 
 ### Changed
