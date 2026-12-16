@@ -9,6 +9,8 @@ Scheduled --> Active : start time reached
 Active --> Expired : end time reached
 Scheduled --> Revoked : revoked
 Active --> Revoked : revoked
+Expired --> Active : period extended
+Expired --> Revoked : revoked
 Expired --> [*]
 Revoked --> [*]
 
@@ -16,6 +18,11 @@ note right of Revoked
   A revoked delegation stays in the table
   as history; its activekey becomes its own id,
   so the same pair can be delegated again.
+end note
+
+note right of Expired
+  Creating it again starts a new delegation with
+  its session permissions; this one stays expired.
 end note
 
 @enduml

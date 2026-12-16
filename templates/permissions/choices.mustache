@@ -1,0 +1,49 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_delegateaccount/permissions/choices
+
+    The options of a list to choose from in the dialog of many delegations: capabilities to change, or delegations to copy from.
+
+    @copyright  2026 Didactika.org
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "empty": "No capability matches.",
+        "hasoptions": true,
+        "options": [
+            {
+                "key": "moodle/user:editownprofile",
+                "title": "Edit own user profile",
+                "detail": "moodle/user:editownprofile · System",
+                "selected": false,
+                "mark": "Add"
+            }
+        ]
+    }
+}}
+{{#options}}
+    <button type="button" class="list-group-item list-group-item-action" role="option" data-action="choose" data-key="{{key}}" aria-selected="{{#selected}}true{{/selected}}{{^selected}}false{{/selected}}">
+        <span class="d-flex flex-column">
+            <span>{{title}}</span>
+            <span class="small fw-normal text-muted">{{detail}}</span>
+        </span>
+        {{#mark}}<span class="small fw-semibold text-primary">{{mark}}</span>{{/mark}}
+    </button>
+{{/options}}
+{{^hasoptions}}<p class="text-muted text-center p-3 mb-0" role="status">{{empty}}</p>{{/hasoptions}}

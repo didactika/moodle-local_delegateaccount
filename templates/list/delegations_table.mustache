@@ -1,5 +1,5 @@
 {{!
-    This file is part of Moodle - http://moodle.org/
+    This file is part of Moodle - https://moodle.org/
 
     Moodle is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -12,7 +12,7 @@
     GNU General Public License for more details.
 
     You should have received a copy of the GNU General Public License
-    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
     @template local_delegateaccount/list/delegations_table
@@ -20,13 +20,14 @@
     One page of a list of delegations. A row is opened by the name of its account; its quick actions are at the end.
 
     @copyright  2026 Didactika.org
-    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
     Example context (json):
     {
         "showrealuser": true,
         "canselect": true,
         "canpermissions": true,
+        "skeleton": [],
         "rows": [
             {
                 "id": 3,
@@ -64,57 +65,66 @@
         ]
     }
 }}
-<table class="table">
-    <caption class="sr-only visually-hidden">{{#str}}list_caption_delegations, local_delegateaccount{{/str}}</caption>
+<table class="table table-hover">
+    <caption class="visually-hidden">{{#str}}list_caption_delegations, local_delegateaccount{{/str}}</caption>
+    <colgroup>{{#canselect}}<col data-column="select">{{/canselect}}<col>{{#showrealuser}}<col>{{/showrealuser}}<col data-column="status"><col data-column="date"><col data-column="lastused"><col data-column="count"><col data-column="actions"></colgroup>
     <thead>
         <tr>
             {{#canselect}}
-                <th scope="col" class="align-middle" data-column="select">
-                    <input type="checkbox" class="form-check-input" data-region="selectpage" data-focuskey="selectpage" aria-label="{{#str}}select_page, local_delegateaccount{{/str}}">
+                <th scope="col" class="table-select">
+                    <div class="form-check"><input type="checkbox" class="form-check-input" data-region="selectpage" data-focuskey="selectpage" aria-label="{{#str}}select_page, local_delegateaccount{{/str}}"></div>
                 </th>
             {{/canselect}}
-            <th scope="col" data-sort="account"><button type="button" class="btn btn-link" data-focuskey="sort-account">{{#str}}delegateduser, local_delegateaccount{{/str}}</button></th>
+            <th scope="col" data-sort="account"><button type="button" class="table-sort" data-action="sort" data-focuskey="sort-account">{{#str}}delegateduser, local_delegateaccount{{/str}}</button></th>
             {{#showrealuser}}
-                <th scope="col" data-sort="user"><button type="button" class="btn btn-link" data-focuskey="sort-user">{{#str}}authoriseduser, local_delegateaccount{{/str}}</button></th>
+                <th scope="col" data-sort="user"><button type="button" class="table-sort" data-action="sort" data-focuskey="sort-user">{{#str}}authoriseduser, local_delegateaccount{{/str}}</button></th>
             {{/showrealuser}}
             <th scope="col">{{#str}}delegation_status, local_delegateaccount{{/str}}</th>
-            <th scope="col" data-sort="start"><button type="button" class="btn btn-link" data-focuskey="sort-start">{{#str}}delegation_period, local_delegateaccount{{/str}}</button></th>
-            <th scope="col">{{#str}}last_access, local_delegateaccount{{/str}}</th>
-            <th scope="col">{{#str}}session_permissions, local_delegateaccount{{/str}}</th>
-            <th scope="col" class="text-end text-nowrap" data-column="actions"><span class="sr-only visually-hidden">{{#str}}actions{{/str}}</span></th>
+            <th scope="col" data-sort="start"><button type="button" class="table-sort" data-action="sort" data-focuskey="sort-start">{{#str}}delegation_period, local_delegateaccount{{/str}}</button></th>
+            <th scope="col" title="{{#str}}last_access, local_delegateaccount{{/str}}">{{#str}}last_access, local_delegateaccount{{/str}}</th>
+            <th scope="col" title="{{#str}}session_permissions, local_delegateaccount{{/str}}">{{#str}}session_permissions, local_delegateaccount{{/str}}</th>
+            <th scope="col" class="table-actions"><span class="visually-hidden">{{#str}}actions{{/str}}</span></th>
         </tr>
     </thead>
     <tbody>
+        {{#skeleton}}
+            <tr aria-hidden="true">
+                {{#canselect}}<td class="table-select"></td>{{/canselect}}
+                <th><span class="d-flex flex-column"><span class="placeholder w-75"></span><span class="placeholder w-50 small"></span></span></th>
+                {{#showrealuser}}<td><span class="d-flex flex-column"><span class="placeholder w-75"></span><span class="placeholder w-50 small"></span></span></td>{{/showrealuser}}
+                <td><span class="placeholder w-75"></span></td>
+                <td><span class="placeholder w-75"></span></td>
+                <td><span class="placeholder w-75"></span></td>
+                <td><span class="placeholder w-75"></span></td>
+                <td class="table-actions"><span class="placeholder"></span><span class="placeholder"></span><span class="placeholder"></span><span class="placeholder"></span></td>
+            </tr>
+        {{/skeleton}}
         {{#rows}}
             <tr data-id="{{id}}"{{#isselected}} class="table-active"{{/isselected}}>
                 {{#canselect}}
-                    <td class="align-middle" data-column="select">
-                        {{#selectable}}<input type="checkbox" class="form-check-input" data-region="selectrow" value="{{id}}" aria-label="{{#str}}select_row, local_delegateaccount, {{label}}{{/str}}"{{#isselected}} checked{{/isselected}}>{{/selectable}}
+                    <td class="table-select">
+                        {{#selectable}}<div class="form-check"><input type="checkbox" class="form-check-input" data-region="selectrow" value="{{id}}" aria-label="{{#str}}select_row, local_delegateaccount, {{label}}{{/str}}"{{#isselected}} checked{{/isselected}}></div>{{/selectable}}
                     </td>
                 {{/canselect}}
-                <th scope="row">
-                    {{#delegateduser}}{{> local_delegateaccount/shared/person }}{{/delegateduser}}
-                </th>
+                <th scope="row">{{#delegateduser}}{{> local_delegateaccount/shared/person }}{{/delegateduser}}</th>
                 {{#showrealuser}}
                     <td>{{#realuser}}{{> local_delegateaccount/shared/person }}{{/realuser}}</td>
                 {{/showrealuser}}
-                <td><span class="badge text-bg-{{statustone}}">{{statuslabel}}</span></td>
-                <td class="text-nowrap"><span class="d-flex flex-column">{{start}}<small class="text-muted">{{end}}</small></span></td>
-                <td class="text-nowrap"><small class="text-muted">{{lastaccess}}</small></td>
+                <td><span class="badge badge-soft rounded-pill text-bg-{{statustone}}">{{statuslabel}}</span></td>
+                <td><span class="d-flex flex-column"><span>{{start}}</span><span class="small text-muted">{{end}}</span></span></td>
+                <td><span class="small text-muted">{{lastaccess}}</span></td>
                 <td>
-                    {{#overrides}}<a class="badge border text-bg-primary" href="{{permissionsurl}}">{{overrideslabel}}</a>{{/overrides}}
-                    {{^overrides}}<span class="small text-muted text-truncate">{{#str}}overrides_none, local_delegateaccount{{/str}}</span>{{/overrides}}
+                    {{#overrides}}<a class="badge badge-soft rounded-pill text-bg-primary text-decoration-none" href="{{permissionsurl}}">{{overrideslabel}}</a>{{/overrides}}
+                    {{^overrides}}<span class="small text-muted">{{#str}}overrides_none, local_delegateaccount{{/str}}</span>{{/overrides}}
                 </td>
-                <td class="text-end text-nowrap" data-column="actions">
-                    <button type="button" class="btn btn-link btn-icon btn-sm text-primary" data-action="edit" data-id="{{id}}" title="{{#str}}edit_period_of, local_delegateaccount, {{label}}{{/str}}" aria-label="{{#str}}edit_period_of, local_delegateaccount, {{label}}{{/str}}"{{^canupdate}} disabled{{/canupdate}}>{{#pix}}t/edit, core{{/pix}}</button>
-                    <a class="btn btn-link btn-icon btn-sm text-info" href="{{permissionsurl}}" title="{{#str}}session_permissions_of, local_delegateaccount, {{label}}{{/str}}" aria-label="{{#str}}session_permissions_of, local_delegateaccount, {{label}}{{/str}}">{{#pix}}i/permissions, core{{/pix}}</a>
-                    {{#canviewactivity}}
-                        <a class="btn btn-link btn-icon btn-sm text-success" href="{{activityurl}}" title="{{#str}}view_activity_of, local_delegateaccount, {{label}}{{/str}}" aria-label="{{#str}}view_activity_of, local_delegateaccount, {{label}}{{/str}}">{{#pix}}i/log, core{{/pix}}</a>
-                    {{/canviewactivity}}
-                    {{^canviewactivity}}
-                        <span class="btn btn-link btn-icon btn-sm text-success disabled" aria-disabled="true" title="{{#str}}view_activity_of, local_delegateaccount, {{label}}{{/str}}">{{#pix}}i/log, core{{/pix}}</span>
-                    {{/canviewactivity}}
-                    <button type="button" class="btn btn-link btn-icon btn-sm text-danger" data-action="revoke" data-id="{{id}}" title="{{#str}}revoke_of, local_delegateaccount, {{label}}{{/str}}" aria-label="{{#str}}revoke_of, local_delegateaccount, {{label}}{{/str}}"{{^canrevoke}} disabled{{/canrevoke}}>{{#pix}}t/delete, core{{/pix}}</button>
+                <td class="table-actions">
+                    {{#canupdate}}<button type="button" class="btn btn-primary btn-tonal btn-icon btn-sm" data-action="edit" data-id="{{id}}" title="{{#str}}edit_period_of, local_delegateaccount, {{label}}{{/str}}" aria-label="{{#str}}edit_period_of, local_delegateaccount, {{label}}{{/str}}">{{#pix}}t/edit, core{{/pix}}</button>{{/canupdate}}
+                    {{^canupdate}}<span class="btn btn-link btn-icon btn-sm invisible" aria-hidden="true"></span>{{/canupdate}}
+                    <a class="btn btn-info btn-tonal btn-icon btn-sm" href="{{permissionsurl}}" title="{{#str}}session_permissions_of, local_delegateaccount, {{label}}{{/str}}" aria-label="{{#str}}session_permissions_of, local_delegateaccount, {{label}}{{/str}}">{{#pix}}i/permissions, core{{/pix}}</a>
+                    {{#canviewactivity}}<a class="btn btn-success btn-tonal btn-icon btn-sm" href="{{activityurl}}" title="{{#str}}view_activity_of, local_delegateaccount, {{label}}{{/str}}" aria-label="{{#str}}view_activity_of, local_delegateaccount, {{label}}{{/str}}">{{#pix}}i/log, core{{/pix}}</a>{{/canviewactivity}}
+                    {{^canviewactivity}}<span class="btn btn-link btn-icon btn-sm invisible" aria-hidden="true"></span>{{/canviewactivity}}
+                    {{#canrevoke}}<button type="button" class="btn btn-danger btn-tonal btn-icon btn-sm" data-action="revoke" data-id="{{id}}" title="{{#str}}revoke_of, local_delegateaccount, {{label}}{{/str}}" aria-label="{{#str}}revoke_of, local_delegateaccount, {{label}}{{/str}}">{{#pix}}t/delete, core{{/pix}}</button>{{/canrevoke}}
+                    {{^canrevoke}}<span class="btn btn-link btn-icon btn-sm invisible" aria-hidden="true"></span>{{/canrevoke}}
                 </td>
             </tr>
         {{/rows}}

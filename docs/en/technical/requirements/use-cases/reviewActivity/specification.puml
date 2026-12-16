@@ -9,7 +9,7 @@ state "reviewActivity" as reviewActivity {
   state " " as Results
 
   [*] --> Filters : Administrator opens the activity of a delegation
-  Filters --> Reading : Administrator sets dates, component and action
+  Filters --> Reading : Administrator types words or chooses a period
   Reading --> Filters : System explains that there is no log to read
   Reading --> Results : System reads the events of the delegation
   Results --> Filters : Administrator changes the filters

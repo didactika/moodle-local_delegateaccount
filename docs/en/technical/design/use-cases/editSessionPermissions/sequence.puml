@@ -4,7 +4,7 @@ skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
 actor "Administrator" as actor
-participant "permission_editor.js" as js
+participant "Permission editor" as js
 participant "external save_session_permissions" as service
 participant "session_capabilities" as caps
 database "local_delegateaccount_caps" as table
@@ -12,6 +12,11 @@ database "local_delegateaccount_caps" as table
 actor -> js : set capabilities and save
 js -> service : save_session_permissions(delegation, changes)
 service -> service : require managepermissions
+opt the changes lift a restriction of the site
+  service --> js : error_weakensite
+  js -> actor : ask for a second confirmation
+  js -> service : save_session_permissions(..., confirmweaken)
+end
 service -> caps : update(delegation, changes)
 caps -> caps : validate_changes
 caps -> table : write overrides

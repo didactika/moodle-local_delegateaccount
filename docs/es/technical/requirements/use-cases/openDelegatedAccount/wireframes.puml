@@ -5,10 +5,10 @@
   Mis cuentas delegadas
   --
   {
-    Marta Ruiz | "Carmen Vidal  (hasta el 11 dic 2026)" | [ Abrir la cuenta ]
-    Marta Ruiz | "Pablo Soler  (sin fecha de fin)" | [ Abrir la cuenta ]
+    Carmen Vidal | El acceso termina: 11 de diciembre de 2026 | [ Abrir la cuenta ]
+    Pablo Soler | Sin fecha de fin | [ Abrir la cuenta ]
   }
   --
-  <&info> Todo lo que haga queda registrado con los dos nombres.
+  <&info> Todo lo que haga en ellas queda registrado con su nombre y con el de la cuenta.
 }
 @endsalt

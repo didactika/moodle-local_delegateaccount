@@ -1,5 +1,5 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of Moodle - https://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -12,10 +12,11 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 namespace local_delegateaccount\hook;
 
+use local_delegateaccount\environment;
 use local_delegateaccount\manager;
 use local_delegateaccount\session_capabilities;
 
@@ -24,7 +25,7 @@ use local_delegateaccount\session_capabilities;
  *
  * @package    local_delegateaccount
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class after_config {
     /** URL parameter that asks the login page to explain why a delegated session ended. */
@@ -36,9 +37,9 @@ final class after_config {
      * @param \core\hook\after_config $hook Configuration hook.
      */
     public static function execute(\core\hook\after_config $hook): void {
-        global $CFG, $SCRIPT;
+        global $SCRIPT;
 
-        if (CLI_SCRIPT || during_initial_install() || !empty($CFG->upgraderunning)) {
+        if (CLI_SCRIPT || !environment::installed()) {
             return;
         }
 
@@ -63,6 +64,7 @@ final class after_config {
             return;
         }
 
+        // A failure here is not caught: it only reaches delegated sessions, which must not go on without their restrictions.
         session_capabilities::apply();
     }
 }

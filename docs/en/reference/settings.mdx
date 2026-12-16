@@ -1,6 +1,6 @@
 ---
 title: Settings
-summary: "The settings of the plugin: delegation controls and notifications."
+summary: "The settings of the plugin: delegation controls, notifications, messages and session permissions."
 order: 40
 ---
 
@@ -26,9 +26,19 @@ Settings are located at **Site administration > Plugins > Local plugins > Delega
 
 | Setting | Default | Description |
 |---|---|---|
-| Notification policy | Allow the person creating the delegation to choose | Or **Always notify**, or **Never notify**. **Never notify** sends nothing, also for delegations created before it was selected, and hides the other notification settings |
+| Notification policy | Allow the person creating the delegation to choose | Or **Always notify**, or **Never notify**. **Never notify** sends nothing, also for delegations created before it was selected, and hides the other settings of notifications and messages |
 | Notification recipients | Both users | The authorised user, the delegated account, or both |
 | Notify when a delegation is revoked | On | Also notify when access is revoked |
-| Subject and message when access is granted or revoked | Empty | One subject and one message per action for each installed language. Empty fields use the built-in text, which is worded for each recipient. A custom message is sent unchanged to both recipients, so write it to read well for both |
 
-The step by step is in [the notifications guide](page:guides/notifications).
+## Messages
+
+| Setting | Default | Description |
+|---|---|---|
+| Subject | Empty | The subject of each message, in plain text. Empty uses the built-in subject |
+| Message | Empty | The text of each message, in HTML. Empty uses the built-in message |
+
+There is one subject and one message for each action (access granted or revoked), each recipient (the authorised user or the delegated account) and each installed language. The **Message** and **Language** menus choose which one the page shows, and are not saved. The placeholders and the step by step are in [the notifications guide](page:guides/notifications).
+
+## Session permissions
+
+The permissions that apply to every delegated session, whichever delegation opened it. They are explained in [the concept](page:concepts/session-permissions) and [the guide](page:guides/session-permissions).

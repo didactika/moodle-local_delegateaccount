@@ -4,15 +4,15 @@ hide empty members
 skinparam linetype polyline
 top to bottom direction
 
-class "Administrator" as user <<actor>>
-class "Activity page" as screen <<boundary>>
-class "Delegation manager" as manager <<control>>
-class "Delegation" as delegation <<entity>>
-class "Moodle log" as log <<entity>>
+class "Administrador" as user <<actor>>
+class "Página de actividad" as screen <<boundary>>
+class "Gestor de delegaciones" as manager <<control>>
+class "Delegación" as delegation <<entity>>
+class "Registro de Moodle" as log <<entity>>
 
-user --> screen : 1: sets the filters
-screen --> manager : 2: activity(delegation, filters)
-manager --> delegation : 3: its period and its accounts
-manager --> log : 4: the events of the account, inside the period
+user --> screen : 1: elige los filtros
+screen --> manager : 2: actividad(delegación, filtros)
+manager --> delegation : 3: su periodo y sus cuentas
+manager --> log : 4: los eventos de la cuenta, dentro del periodo
 
 @enduml

@@ -9,6 +9,8 @@ package "Entry points" {
   class "pages (php)" as Pages
   class "hook after_config" as AfterConfig
   class "hook extend_user_menu" as UserMenuHook
+  class "hook before_top_of_body" as TopOfBody
+  class observer
 }
 
 package "Services" {
@@ -19,6 +21,7 @@ package "Services" {
     +get_delegated_access_error()
     +start_delegated_session()
     +end_invalid_delegated_session()
+    +end_sessions()
     +get_delegation_status()
   }
   class session_capabilities {
@@ -34,24 +37,41 @@ package "Services" {
   class permission {
     +has()
     +require_action()
+    +require_not_delegated()
   }
-  class listing
+  class listing {
+    +users()
+    +delegations()
+  }
+  class environment {
+    +installed()
+    +ready()
+  }
 }
 
 package "Persistence" {
   class "local_delegateaccount" as TDelegation <<table>>
   class "local_delegateaccount_caps" as TCaps <<table>>
+  class "local_delegateaccount_sess" as TSessions <<table>>
 }
 
 External --> manager
 External --> session_capabilities
+External --> listing
 Pages --> manager
 Pages --> permission
 AfterConfig --> manager
+AfterConfig --> session_capabilities
+AfterConfig --> environment
 UserMenuHook --> manager
+UserMenuHook --> environment
+TopOfBody --> manager
+observer --> manager
+observer --> session_capabilities
 manager --> permission
 manager --> notification_manager
 manager --> TDelegation
+manager --> TSessions
 manager ..> session_capabilities
 session_capabilities --> TCaps
 listing --> TDelegation

@@ -37,7 +37,7 @@ Quien permite un acceso tiene que poder ver cómo se usó. El informe lista los 
 ## Precondiciones
 
 - El administrador tiene `local/delegateaccount:viewactivity`.
-- Hay un almacén de registros SQL habilitado.
+- Hay un almacén de registros SQL activado.
 
 ## Postcondiciones
 
@@ -56,7 +56,7 @@ Quien permite un acceso tiene que poder ver cómo se usó. El informe lista los 
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 2 | No hay almacén de registros SQL habilitado. | Explica que no hay nada que leer. | Paso 1 |
+| A1 | 2 | No hay almacén de registros SQL activado. | Explica que no hay nada que leer. | Paso 1 |
 | A2 | 2 | Las fechas quedan fuera del periodo. | Las ajusta al inicio y al fin de la delegación. | Paso 3 |
 
 ## Reglas de negocio

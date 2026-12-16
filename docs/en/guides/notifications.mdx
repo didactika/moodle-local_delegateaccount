@@ -6,18 +6,36 @@ order: 35
 
 The plugin can message the people involved when a delegation is created or revoked. You decide the policy for the site and, when the site allows it, the person who creates a delegation decides each time.
 
-<Screenshot src="asset:settings-notifications.webp" alt="The Notifications tab of the plugin settings" caption="The notification policy, the recipients and the messages." url="/admin/settings.php?section=local_delegateaccount_settings" />
+<Screenshot src="asset:settings-notifications.webp" alt="The Notifications tab of the plugin settings" caption="The notification policy, the recipients and the test notification." url="/admin/settings.php?section=local_delegateaccount_settings" />
 
 <Steps>
 1. Open **Site administration > Plugins > Local plugins > Delegated account settings** and go to the **Notifications** tab.
 2. Choose the **Notification policy**: let the person creating the delegation choose, always notify or never notify.
 3. Choose who receives it: the authorised user, the delegated account, or both, and whether revoking notifies too.
-4. In the **Messages** tab, write a subject and message for each installed language, or leave them empty to use the built-in text.
+4. Optionally, write your own texts in the **Messages** tab. The **Message** and **Language** menus choose which subject and message the page shows.
 </Steps>
 
-Each recipient gets the notification in their profile language, or in the site language when theirs is not installed. A custom message is sent unchanged to both recipients, so write it to read well for both. Empty fields use the built-in text, which is worded for each recipient.
+## Your own messages
+
+There are four messages, two for each action: access granted or revoked, to the authorised user or to the delegated account. Each one has a subject and a message for every installed language, and an empty field uses the built-in text. Each recipient gets the notification in their profile language, or in the site language when theirs is not installed.
+
+<Screenshot src="asset:settings-messages.webp" alt="The Messages tab of the plugin settings, with the menus to choose the message and the language" caption="The two menus choose the message to change; they are not saved." url="/admin/settings.php?section=local_delegateaccount_settings" />
+
+Subjects and messages accept these placeholders:
+
+| Placeholder | Replaced by |
+|---|---|
+| `{$a->recipient}` | The person who receives the message |
+| `{$a->authoriseduser}` | The authorised user |
+| `{$a->delegateduser}` | The delegated account |
+| `{$a->actor}` | The person who granted or revoked the access |
+| `{$a->timestart}` | When the access starts |
+| `{$a->timeend}` | When the access ends |
+| `{$a->sitefullname}` | The full name of the site |
+| `{$a->siteurl}` | The address of the site |
+| `{$a->accountsurl}` | The address of **My delegated accounts** |
 
 > [!TIP]
-> Use **Send yourself a test notification**, below these settings, to receive the saved subject and message for a language as both recipients would see them. Save your changes first.
+> Use **Send a test notification**, in the **Notifications** tab, to receive the saved messages of an action in one language, as each of the two recipients would. Save your changes first.
 
-Messages use the **Delegated account notifications** provider, sent as web and email notifications by default; users and administrators can change that in the usual notification preferences. Every setting is described in the [settings reference](page:reference/settings).
+The notifications come from the no-reply address, under the full name of the site. They use the **Delegated account notifications** provider, sent as web and email notifications by default; users and administrators can change that in the usual notification preferences. Every setting is described in the [settings reference](page:reference/settings).

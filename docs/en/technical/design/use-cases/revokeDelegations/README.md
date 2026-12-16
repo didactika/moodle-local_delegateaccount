@@ -19,8 +19,8 @@ Analysis: [README](../../../analysis/use-cases/revokeDelegations/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `manager::revoke_delegations` | service | `classes/manager.php:516` |
-| `manager::end_sessions` | service | `classes/manager.php:354` |
+| `manager::revoke_delegations` | service | `classes/manager.php` |
+| `manager::end_sessions` | service | `classes/manager.php` |
 | `revoke_delegations` external function | service | `classes/external/revoke_delegations.php` |
 
 ## Sequence
@@ -39,4 +39,5 @@ Analysis: [README](../../../analysis/use-cases/revokeDelegations/README.md)
 | --- | --- |
 | `local_delegateaccount` | update |
 | `logstore_standard_log` | insert (one event per delegation) |
+| `local_delegateaccount_sess` | delete |
 | `sessions` | delete |
