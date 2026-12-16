@@ -32,46 +32,47 @@
 }}
 <div data-region="bulk">
     {{^copyonly}}
-        <div class="btn-group btn-group-sm" role="radiogroup" aria-label="{{#str}}bulk_mode, local_delegateaccount{{/str}}">
-            <button type="button" class="btn btn-light" role="radio" aria-checked="true" tabindex="0" data-mode="change">{{#str}}bulk_mode_change, local_delegateaccount{{/str}}</button>
-            <button type="button" class="btn btn-light" role="radio" aria-checked="false" tabindex="-1" data-mode="copy">{{#str}}bulk_mode_copy, local_delegateaccount{{/str}}</button>
+        <div class="btn-group align-self-start mb-3" role="group" aria-label="{{#str}}bulk_mode, local_delegateaccount{{/str}}">
+            <button type="button" class="btn btn-outline-secondary active" aria-pressed="true" data-mode="change">{{#str}}bulk_mode_change, local_delegateaccount{{/str}}</button>
+            <button type="button" class="btn btn-outline-secondary" aria-pressed="false" data-mode="copy">{{#str}}bulk_mode_copy, local_delegateaccount{{/str}}</button>
         </div>
         <div data-region="change">
             <div>
-                <label class="font-weight-bold fw-bold d-block mb-2" for="{{id}}-capability">{{#str}}bulk_add_capability, local_delegateaccount{{/str}}</label>
-                <div class="position-relative d-flex align-items-center mw-100 mb-2" role="search">
+                <label class="form-label" for="{{id}}-capability">{{#str}}bulk_add_capability, local_delegateaccount{{/str}}</label>
+                <div class="position-relative mw-100 mb-2" role="search">
                     {{#pix}}a/search, core{{/pix}}
                     <input class="form-control" type="search" id="{{id}}-capability" data-region="capsearch" autocomplete="off"
                         aria-controls="{{id}}-capresults" placeholder="{{#str}}perm_search_placeholder, local_delegateaccount{{/str}}">
                 </div>
-                <ul class="list-group" id="{{id}}-capresults" role="listbox" aria-multiselectable="true"
-                    aria-label="{{#str}}bulk_add_capability, local_delegateaccount{{/str}}" data-region="capresults"></ul>
+                <div class="list-group list-group-flush" id="{{id}}-capresults" role="listbox" aria-multiselectable="true"
+                    aria-label="{{#str}}bulk_add_capability, local_delegateaccount{{/str}}" data-region="capresults"></div>
             </div>
             <div>
-                <p class="font-weight-bold fw-bold d-block mb-2">{{#str}}bulk_changes, local_delegateaccount{{/str}} <span data-region="changecount"></span></p>
-                <p class="text-muted mb-0" data-region="nochanges">{{#str}}bulk_changes_empty, local_delegateaccount{{/str}}</p>
-                <ul class="list-group" data-region="changes"></ul>
+                <p class="form-label">{{#str}}bulk_changes, local_delegateaccount{{/str}} <span class="badge rounded-pill text-bg-secondary" data-region="changecount"></span></p>
+                <div data-region="changes"></div>
             </div>
         </div>
     {{/copyonly}}
     <div data-region="copy"{{^copyonly}} hidden{{/copyonly}}>
-        <div class="mb-3">
-            <label class="font-weight-bold fw-bold d-block mb-2" for="{{id}}-source">{{#str}}bulk_copy_source, local_delegateaccount{{/str}}</label>
-            <div class="position-relative d-flex align-items-center mw-100 mb-2" role="search">
+        <div>
+            <label class="form-label" for="{{id}}-source">{{#str}}bulk_copy_source, local_delegateaccount{{/str}}</label>
+            <div class="position-relative mw-100 mb-2" role="search">
                 {{#pix}}a/search, core{{/pix}}
                 <input class="form-control" type="search" id="{{id}}-source" data-region="sourcesearch" autocomplete="off"
                     aria-controls="{{id}}-sourceresults" placeholder="{{#str}}search_delegations, local_delegateaccount{{/str}}">
             </div>
-            <ul class="list-group" id="{{id}}-sourceresults" role="listbox"
-                aria-label="{{#str}}bulk_copy_source, local_delegateaccount{{/str}}" data-region="sourceresults"></ul>
+            <div class="list-group list-group-flush" id="{{id}}-sourceresults" role="listbox"
+                aria-label="{{#str}}bulk_copy_source, local_delegateaccount{{/str}}" data-region="sourceresults"></div>
         </div>
         {{^copyonly}}
-            <p class="font-weight-bold fw-bold d-block mb-2">{{#str}}bulk_copy_how, local_delegateaccount{{/str}}</p>
-            <ul class="row list-unstyled mb-0">
-                <li class="col-sm-6 mb-2"><label class="card card-body flex-row h-100 mb-0"><input type="radio" name="{{id}}-replace" value="0" checked><span class="ml-3 ms-3"><b class="d-block">{{#str}}bulk_copy_merge, local_delegateaccount{{/str}}</b><small class="text-muted">{{#str}}bulk_copy_merge_desc, local_delegateaccount{{/str}}</small></span></label></li>
-                <li class="col-sm-6 mb-2"><label class="card card-body flex-row h-100 mb-0"><input type="radio" name="{{id}}-replace" value="1"><span class="ml-3 ms-3"><b class="d-block">{{#str}}bulk_copy_replace, local_delegateaccount{{/str}}</b><small class="text-muted">{{#str}}bulk_copy_replace_desc, local_delegateaccount{{/str}}</small></span></label></li>
-            </ul>
+            <div>
+                <p class="form-label">{{#str}}bulk_copy_how, local_delegateaccount{{/str}}</p>
+                <div data-region="cards">
+                    <label class="card card-body flex-row mb-0"><input type="radio" class="form-check-input position-static m-0" name="{{id}}-replace" value="0" checked><span class="ms-3"><b class="d-block">{{#str}}bulk_copy_merge, local_delegateaccount{{/str}}</b><small class="text-muted">{{#str}}bulk_copy_merge_desc, local_delegateaccount{{/str}}</small></span></label>
+                    <label class="card card-body flex-row mb-0"><input type="radio" class="form-check-input position-static m-0" name="{{id}}-replace" value="1"><span class="ms-3"><b class="d-block">{{#str}}bulk_copy_replace, local_delegateaccount{{/str}}</b><small class="text-muted">{{#str}}bulk_copy_replace_desc, local_delegateaccount{{/str}}</small></span></label>
+                </div>
+            </div>
         {{/copyonly}}
     </div>
-    <div class="alert alert-danger mb-0" role="alert" data-region="error" hidden></div>
+    <div class="alert alert-danger mt-3" role="alert" data-region="error" hidden></div>
 </div>

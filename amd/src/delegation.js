@@ -22,10 +22,11 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import Ajax from 'core/ajax';
+import Notification from 'core/notification';
 import Pending from 'core/pending';
-import {getString} from 'core/str';
-import {confirmDanger, openForm} from 'local_delegateaccount/local/ui';
+import {confirmRevoke, openPeriod} from 'local_delegateaccount/local/delegations/actions';
+import Selectors from 'local_delegateaccount/local/delegations/selectors';
+import {eventTypes} from 'local_delegateaccount/local/permissions/events';
 
 /**
  * Draws the page again.
@@ -45,47 +46,19 @@ const reload = () => {
  */
 export const init = (selector) => {
     const root = document.querySelector(selector);
-    const id = Number(root.dataset.id);
-    root.addEventListener('click', async(event) => {
-        const button = event.target.closest('[data-action]');
-        if (button?.dataset.action === 'edit') {
-            openForm({
-                formClass: 'local_delegateaccount\\form\\bulk_edit_dynamic_form',
-                args: {realuserid: Number(root.dataset.realuserid), delegationids: String(id)},
-                title: getString('edit_period', 'local_delegateaccount'),
-                trigger: button,
-                onSubmitted: reload,
-            });
-        } else if (button?.dataset.action === 'revoke') {
-            const [title, text, label] = await Promise.all([
-                getString('revoke_confirm_title_one', 'local_delegateaccount'),
-                getString('revoke_confirm_text', 'local_delegateaccount'),
-                getString('revoke_confirm_button_one', 'local_delegateaccount'),
-            ]);
-            await confirmDanger({
-                title,
-                text,
-                button: label,
-                trigger: button,
-                action: async() => {
-                    await Ajax.call([{
-                        methodname: 'local_delegateaccount_revoke_delegations',
-                        args: {delegationids: [id], confirm: true},
-                    }])[0];
-                    reload();
-                },
-            });
+    const ids = [Number(root.dataset.id)];
+    root.addEventListener('click', (event) => {
+        const trigger = event.target.closest(Selectors.actions.any);
+        if (trigger?.dataset.action === 'edit') {
+            openPeriod({realuserid: Number(root.dataset.realuserid), ids, trigger, onDone: reload});
+        } else if (trigger?.dataset.action === 'revoke') {
+            confirmRevoke({ids, trigger, onDone: reload}).catch(Notification.exception);
         }
     });
     // Saving the session permissions changes the count of the tab.
-    root.addEventListener('local_delegateaccount:permissionssaved', async() => {
-        const badge = root.querySelector('.nav-link.active .badge');
-        if (badge) {
-            const result = await Ajax.call([{
-                methodname: 'local_delegateaccount_get_session_permissions',
-                args: {delegationid: id},
-            }])[0];
-            badge.textContent = result.overrides.length;
-        }
+    root.addEventListener(eventTypes.permissionsSaved, (event) => {
+        const badge = root.querySelector(Selectors.regions.tabCount);
+        badge.textContent = event.detail.count;
+        badge.hidden = event.detail.count === 0;
     });
 };

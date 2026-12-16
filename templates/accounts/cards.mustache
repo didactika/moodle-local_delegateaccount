@@ -24,6 +24,7 @@
 
     Example context (json):
     {
+        "skeleton": [],
         "rows": [
             {
                 "user": {
@@ -41,19 +42,18 @@
         ]
     }
 }}
-<ul class="row list-unstyled mb-0" data-region="account-cards">
+<ul data-region="account-cards">
+    {{#skeleton}}
+        <li aria-hidden="true"><div class="card h-100"><div class="card-body d-flex flex-column gap-3">
+            <span class="placeholder w-75"></span><span class="placeholder w-50"></span><span class="placeholder w-25"></span>
+        </div></div></li>
+    {{/skeleton}}
     {{#rows}}
-        <li class="col-sm-6 col-xl-4">
-            <div class="card h-100"><div class="card-body d-flex flex-column">
-            <div class="d-flex align-items-center mb-3">
-                {{#user}}{{> local_delegateaccount/shared/avatar }}{{/user}}
-                <div class="d-flex flex-column overflow-hidden">
-                    <p class="card-title mb-0 text-truncate" title="{{user.fullname}}">{{user.fullname}}</p>
-                    <span class="small text-muted text-truncate" title="{{user.email}}">{{user.email}}</span>
-                </div>
-            </div>
-            <span class="d-flex flex-column mb-3"><small class="text-muted">{{#str}}delegation_end, local_delegateaccount{{/str}}</small>{{end}}</span>
-            <a class="btn btn-outline-primary mt-auto align-self-start" href="{{loginurl}}" title="{{loginlabel}}">{{#pix}}i/switch, core{{/pix}} {{#str}}open_account, local_delegateaccount{{/str}}</a>
+        <li>
+            <div class="card card-hover h-100"><div class="card-body d-flex flex-column gap-3">
+                {{#user}}{{> local_delegateaccount/shared/person }}{{/user}}
+                <span class="d-flex flex-column"><span class="small text-muted">{{#str}}delegation_end, local_delegateaccount{{/str}}</span>{{end}}</span>
+                <a class="btn btn-outline-primary mt-auto align-self-start" href="{{loginurl}}" title="{{loginlabel}}">{{#pix}}i/switch, core{{/pix}} {{#str}}open_account, local_delegateaccount{{/str}}</a>
             </div></div>
         </li>
     {{/rows}}

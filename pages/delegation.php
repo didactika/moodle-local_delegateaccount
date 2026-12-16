@@ -102,7 +102,8 @@ foreach (['summary' => 'delegation_summary', 'permissions' => 'session_permissio
         ))
             ->out(false),
         'active' => $key === $tab,
-        'count' => $key === 'permissions' ? $overrides : 0,
+        'hascount' => $key === 'permissions',
+        'count' => $overrides,
     ];
 }
 
@@ -119,8 +120,6 @@ $tones = [
 
 $PAGE->requires->js_call_amd('local_delegateaccount/delegation', 'init', ['[data-region="delegation"]']);
 $editor = $tab === 'permissions' ? $OUTPUT->render(new permission_editor($delegationid)) : '';
-
-$PAGE->requires->js_call_amd('local_delegateaccount/tab_scroll', 'init');
 
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_delegateaccount/delegation/page', [

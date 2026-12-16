@@ -27,7 +27,7 @@
         "message": "The list did not load: the server did not answer in time."
     }
 }}
-<div class="alert alert-danger d-flex flex-wrap align-items-center justify-content-between" role="status">
-    <span>{{message}}</span>
-    <button type="button" class="btn btn-outline-danger btn-sm" data-action="retry">{{#str}}try_again, local_delegateaccount{{/str}}</button>
+<div class="d-flex flex-column align-items-center gap-3 p-3">
+    <div class="alert alert-danger" role="alert">{{message}}</div>
+    <button type="button" class="btn btn-outline-secondary btn-sm" data-action="retry">{{#pix}}i/reload, core{{/pix}} {{#str}}try_again, local_delegateaccount{{/str}}</button>
 </div>

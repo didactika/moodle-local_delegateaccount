@@ -67,7 +67,7 @@ foreach (
             ? get_string('all_delegations_description', 'local_delegateaccount')
             : get_string('manage_' . $key . '_users_description', 'local_delegateaccount'),
         'helpicon' => $key === listing::SCOPE_AUTHORISED ? manager::get_role_setup_help_icon() : '',
-        'people' => $key === 'delegations' ? null : page::people_list($key, 'lda-people', false),
+        'people' => $key === 'delegations' ? null : page::people_list($key, 'lda-people'),
         'delegations' => $key === 'delegations' ? page::delegation_list(0, 'lda-delegations', false) : null,
     ];
 }
@@ -81,9 +81,7 @@ $context = [
 ];
 page::require_create();
 
-$PAGE->requires->js_call_amd('local_delegateaccount/manage_tabs', 'init');
-
-$PAGE->requires->js_call_amd('local_delegateaccount/tab_scroll', 'init');
+$PAGE->requires->js_call_amd('local_delegateaccount/manage', 'init');
 
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_delegateaccount/manage/page', $context);

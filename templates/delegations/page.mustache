@@ -42,24 +42,24 @@
     }
 }}
 <div class="lda">
-    <header class="d-grid gap-3 pb-3 border-bottom">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <header data-region="page-header" class="d-flex flex-column gap-3 pb-3 border-bottom">
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
             <div class="d-flex align-items-center gap-3">
                 {{#user}}{{> local_delegateaccount/shared/avatar }}{{/user}}
                 <div>
-                    <p class="h5 fw-bold mb-0">{{user.fullname}}</p>
-                    <p class="text-muted mb-0">{{user.email}}</p>
+                    <h2 class="h3 fw-bold mb-0">{{user.fullname}}</h2>
+                    {{#user.email}}<p class="text-muted mb-0">{{user.email}}</p>{{/user.email}}
                 </div>
             </div>
-            <div class="d-flex flex-wrap align-items-center gap-2">
-                {{#cancreate}}
+            {{#cancreate}}
+                <div class="d-flex flex-wrap align-items-center gap-2">
                     <button type="button" class="btn btn-primary" data-action="local-delegateaccount-create" data-realuserid="{{realuserid}}">{{#pix}}t/add, core{{/pix}} {{#str}}create_delegations, local_delegateaccount{{/str}}</button>
-                {{/cancreate}}
-            </div>
+                </div>
+            {{/cancreate}}
         </div>
     </header>
     {{^authorised}}
-        <div class="alert alert-warning mb-0">{{#str}}delegations_user_not_authorised, local_delegateaccount{{/str}}</div>
+        <div class="alert alert-warning">{{#str}}delegations_user_not_authorised, local_delegateaccount{{/str}}</div>
     {{/authorised}}
     {{#list}}{{> local_delegateaccount/list/delegations }}{{/list}}
 </div>

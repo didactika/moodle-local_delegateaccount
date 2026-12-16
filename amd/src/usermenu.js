@@ -14,8 +14,8 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Enhances the native delegated-account fallback link into a Moodle carousel submenu
- * and keeps the delegated-account guided tour open until it is finished.
+ * Turns the link to the delegated accounts of the user menu into a submenu of Moodle's own carousel, and keeps the guided
+ * tour of the delegated accounts open until it is finished.
  *
  * @module     local_delegateaccount/usermenu
  * @copyright  2026 Didactika.org
@@ -23,28 +23,7 @@
  */
 
 import $ from 'jquery';
-
-const SOURCE = '[data-region="local-delegateaccount-usermenu-source"]';
-const FALLBACK_LINK = 'a[href*="/local/delegateaccount/pages/accounts.php"]';
-
-// Controls that the guided tour highlights while it waits for the person to click them. The submenu link is
-// found by the attribute that init() gives it, because its href is replaced with "#" once the submenu is built.
-const TOUR_TARGETS = [
-    '#user-menu-toggle',
-    'a[data-carousel-target-id="carousel-item-delegatedaccounts"]',
-    '#user-action-menu',
-].map(selector => `${selector}[data-flexitour="highlight"]`).join(', ');
-
-// The only places that stay clickable while the tour runs: the control of the current step, the delegated
-// accounts in the last step (the highlighted user menu also holds the back arrow and the "view all" link),
-// and the buttons of the tour popover. A click anywhere else in the popover is blocked too, because it lies outside
-// the open user menu and would make Bootstrap close the menu under the tour.
-const TOUR_CLICKABLE = [
-    '#user-menu-toggle[data-flexitour="highlight"]',
-    'a[data-carousel-target-id="carousel-item-delegatedaccounts"][data-flexitour="highlight"]',
-    `#user-action-menu[data-flexitour="highlight"] #carousel-item-delegatedaccounts .items a:not(${FALLBACK_LINK})`,
-    '[data-flexitour="container"] button[data-role]',
-].join(', ');
+import Selectors from 'local_delegateaccount/local/usermenu/selectors';
 
 /**
  * Stops the guided tour from being closed by clicking anywhere except the control the current step asks for,
@@ -58,16 +37,16 @@ const TOUR_CLICKABLE = [
  * the capture phase, before the tour and the user menu see the event.
  */
 const keepTourOpen = () => {
-    const tourIsActive = () => document.querySelector(TOUR_TARGETS) !== null &&
-        document.querySelector(`#carousel-item-delegatedaccounts, ${SOURCE}`) !== null;
+    const tourIsActive = () => document.querySelector(Selectors.tour.targets) !== null
+        && document.querySelector(`${Selectors.regions.panel}, ${Selectors.regions.source}`) !== null;
 
-    document.addEventListener('click', event => {
-        if (tourIsActive() && !event.target.closest(TOUR_CLICKABLE)) {
+    document.addEventListener('click', (event) => {
+        if (tourIsActive() && !event.target.closest(Selectors.tour.clickable)) {
             event.preventDefault();
             event.stopPropagation();
         }
     }, true);
-    document.addEventListener('keydown', event => {
+    document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && tourIsActive()) {
             event.stopPropagation();
         }
@@ -75,34 +54,33 @@ const keepTourOpen = () => {
 };
 
 /**
- * Adds the prepared submenu to Moodle's existing user-menu carousel.
+ * Adds the prepared submenu to the carousel of the user menu.
  */
 export const init = () => {
     keepTourOpen();
 
-    const source = document.querySelector(SOURCE);
-    const carousel = document.querySelector('.usermenu #usermenu-carousel .carousel-inner');
-    const main = document.querySelector('.usermenu #carousel-item-main');
-    const trigger = main?.querySelector(FALLBACK_LINK);
-    if (!source || !carousel || !trigger || carousel.querySelector('#carousel-item-delegatedaccounts')) {
+    const source = document.querySelector(Selectors.regions.source);
+    const items = document.querySelector(Selectors.regions.items);
+    const trigger = document.querySelector(Selectors.regions.main)?.querySelector(Selectors.actions.link);
+    if (!source || !items || !trigger || items.querySelector(Selectors.regions.panel)) {
         return;
     }
 
     trigger.href = '#';
     trigger.classList.add('carousel-navigation-link');
-    trigger.dataset.carouselTargetId = 'carousel-item-delegatedaccounts';
-    carousel.append(source.content.cloneNode(true));
+    trigger.dataset.carouselTargetId = Selectors.panelId;
+    items.append(source.content.cloneNode(true));
     source.remove();
 
-    const openSubmenu = event => {
+    const openSubmenu = (event) => {
         event.preventDefault();
         event.stopPropagation();
-        const panel = carousel.querySelector('#carousel-item-delegatedaccounts');
-        const index = Array.from(carousel.children).indexOf(panel);
-        $(carousel.closest('#usermenu-carousel')).carousel(index);
+        const index = Array.from(items.children).indexOf(items.querySelector(Selectors.regions.panel));
+        // The carousel of Moodle is a plugin of jQuery in every version this branch supports.
+        $(items.closest(Selectors.regions.carousel)).carousel(index);
     };
     trigger.addEventListener('click', openSubmenu);
-    trigger.addEventListener('keydown', event => {
+    trigger.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
             openSubmenu(event);
         }

@@ -33,10 +33,11 @@
         "linklabel": "Open the delegations of Jane Doe"
     }
 }}
-<span class="d-flex align-items-center">
+<span class="d-flex align-items-center gap-3">
     {{> local_delegateaccount/shared/avatar }}
     <span class="d-flex flex-column">
-        {{#url}}<a href="{{url}}"{{#linklabel}} title="{{linklabel}}"{{/linklabel}}>{{fullname}}</a>{{/url}}{{^url}}<b>{{fullname}}</b>{{/url}}
-        {{#email}}<span class="small text-muted text-truncate">{{email}}</span>{{/email}}
+        {{#url}}<a class="fw-bold text-truncate" href="{{url}}" title="{{#linklabel}}{{linklabel}}{{/linklabel}}{{^linklabel}}{{fullname}}{{/linklabel}}">{{fullname}}</a>{{/url}}
+        {{^url}}<span class="fw-bold text-truncate" title="{{fullname}}">{{fullname}}</span>{{/url}}
+        {{#email}}<span class="small text-muted text-truncate" title="{{email}}">{{email}}</span>{{/email}}
     </span>
 </span>

@@ -68,6 +68,7 @@ class permission_editor implements \renderable, \templatable {
             'id' => $id,
             'config' => json_encode($this->get_config()),
             'site' => $this->delegationid === session_capabilities::SITE,
+            'skeleton' => page::skeleton(),
         ];
     }
 }

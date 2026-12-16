@@ -17,8 +17,8 @@
 {{!
     @template local_delegateaccount/list/delegations
 
-    A list of delegations, of one person or of everyone: status chips, search, the table, the pager and the floating bar of
-    a selection. The rows are loaded by local_delegateaccount/delegations.
+    A list of delegations, of one person or of everyone: search and the menu of the statuses, the table, the pager and the floating bar of
+    a selection. The rows are loaded by local_delegateaccount/local/delegations/list.
 
     @copyright  2026 Didactika.org
     @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -34,39 +34,32 @@
         "canpermissions": true
     }
 }}
-<section id="{{id}}" data-region="list" data-config="{{config}}" data-initial="{{initial}}">
+<section id="{{id}}" data-region="list" data-config="{{config}}" data-initial="{{initial}}" class="d-grid gap-3">
+    {{> local_delegateaccount/list/toolbar }}
     <div class="card">
-        {{> local_delegateaccount/list/toolbar }}
-        <div class="table-responsive" data-region="tablewrap" aria-busy="true">
-            <table class="table">
-                <caption class="sr-only visually-hidden">{{#str}}list_caption_delegations, local_delegateaccount{{/str}}</caption>
-                <tbody>
-                    <tr aria-hidden="true"><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td></tr>
-                    <tr aria-hidden="true"><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td></tr>
-                    <tr aria-hidden="true"><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td></tr>
-                </tbody>
-            </table>
+        <div class="table-responsive" data-region="tablewrap" data-table="delegations" aria-busy="true">
+            <div data-region="table">{{> local_delegateaccount/list/delegations_table }}</div>
+            <div data-region="empty" hidden></div>
+            <div data-region="error" hidden></div>
         </div>
-        <div data-region="empty" hidden></div>
-        <div data-region="error" hidden></div>
         {{> local_delegateaccount/list/pager }}
     </div>
     {{#canbulk}}
         <div class="card" role="region" aria-label="{{#str}}bulk_region, local_delegateaccount{{/str}}" data-region="floatbar" hidden>
-            <span class="fw-bold text-nowrap" role="status" data-region="selectedcount"></span>
-            <button type="button" class="btn btn-link btn-sm fw-bold text-nowrap p-0" data-action="selectall" hidden></button>
+            <span class="fw-semibold text-nowrap" role="status" data-region="selectedcount"></span>
+            <button type="button" class="btn btn-link btn-sm" data-action="selectall" hidden></button>
             <div class="d-flex flex-wrap gap-2">
                 {{#canupdate}}
-                    <button type="button" class="btn btn-outline-secondary btn-sm" data-action="bulk-edit">{{#pix}}t/edit, core{{/pix}} {{#str}}edit_period, local_delegateaccount{{/str}}</button>
+                    <button type="button" class="btn btn-primary btn-tonal btn-sm" data-action="bulk-edit">{{#pix}}t/edit, core{{/pix}} {{#str}}edit_period, local_delegateaccount{{/str}}</button>
                 {{/canupdate}}
                 {{#canpermissions}}
-                    <button type="button" class="btn btn-outline-secondary btn-sm" data-action="bulk-permissions">{{#pix}}i/permissions, core{{/pix}} {{#str}}session_permissions, local_delegateaccount{{/str}}</button>
+                    <button type="button" class="btn btn-info btn-tonal btn-sm" data-action="bulk-permissions">{{#pix}}i/permissions, core{{/pix}} {{#str}}session_permissions, local_delegateaccount{{/str}}</button>
                 {{/canpermissions}}
                 {{#canrevoke}}
-                    <button type="button" class="btn btn-outline-danger btn-sm" data-action="bulk-revoke">{{#pix}}t/delete, core{{/pix}} {{#str}}revoke, local_delegateaccount{{/str}}</button>
+                    <button type="button" class="btn btn-danger btn-tonal btn-sm" data-action="bulk-revoke">{{#pix}}t/delete, core{{/pix}} {{#str}}revoke, local_delegateaccount{{/str}}</button>
                 {{/canrevoke}}
             </div>
-            <button type="button" class="btn btn-link btn-icon" data-action="clearselection" title="{{#str}}clear_selection, local_delegateaccount{{/str}}" aria-label="{{#str}}clear_selection, local_delegateaccount{{/str}}">{{#pix}}e/cancel, core{{/pix}}</button>
+            <button type="button" class="btn btn-link btn-icon btn-sm" data-action="clearselection" title="{{#str}}clear_selection, local_delegateaccount{{/str}}" aria-label="{{#str}}clear_selection, local_delegateaccount{{/str}}">{{#pix}}e/cancel, core{{/pix}}</button>
         </div>
     {{/canbulk}}
 </section>

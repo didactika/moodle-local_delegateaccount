@@ -27,6 +27,7 @@ require_once($CFG->libdir . '/adminlib.php');
 
 use local_delegateaccount\manager;
 use local_delegateaccount\output\exporter;
+use local_delegateaccount\output\page;
 use local_delegateaccount\permission;
 
 admin_externalpage_setup('local_delegateaccount_manage');
@@ -73,6 +74,7 @@ echo $OUTPUT->render_from_template('local_delegateaccount/activity/page', [
     ]),
     'delegateduser' => exporter::user($delegateduser) + ['size' => 50],
     'mindate' => $day((int)$delegation->timestart),
+    'skeleton' => page::skeleton(),
     'maxdate' => $day($accessend > 0 ? min($accessend, time()) : time()),
 ]);
 echo $OUTPUT->footer();
