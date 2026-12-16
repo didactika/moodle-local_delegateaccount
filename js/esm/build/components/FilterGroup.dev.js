@@ -11,8 +11,7 @@ import { jsxDEV } from "react/jsx-dev-runtime";
  *
  * @module     local_delegateaccount/components/FilterGroup
  * @copyright  2026 Didactika.org
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "./ui";
@@ -65,7 +64,7 @@ function FilterGroup({ count, text, strings, children }) {
   if (!grouped) {
     return /* @__PURE__ */ jsxDEV("div", { ref: box, "data-region": "filter-menus", children }, void 0, false, {
       fileName: "public/local/delegateaccount/js/esm/src/components/FilterGroup.tsx",
-      lineNumber: 83,
+      lineNumber: 82,
       columnNumber: 16
     }, this);
   }
@@ -84,7 +83,7 @@ function FilterGroup({ count, text, strings, children }) {
         children: [
           /* @__PURE__ */ jsxDEV(Icon, { name: "i/filter", strings }, void 0, false, {
             fileName: "public/local/delegateaccount/js/esm/src/components/FilterGroup.tsx",
-            lineNumber: 91,
+            lineNumber: 90,
             columnNumber: 17
           }, this),
           " ",
@@ -95,27 +94,27 @@ function FilterGroup({ count, text, strings, children }) {
       true,
       {
         fileName: "public/local/delegateaccount/js/esm/src/components/FilterGroup.tsx",
-        lineNumber: 88,
+        lineNumber: 87,
         columnNumber: 13
       },
       this
     ),
     /* @__PURE__ */ jsxDEV("div", { id, className: "dropdown-menu show dropdown-menu-end", role: "group", "aria-label": text("core:filters"), hidden: !open, children: /* @__PURE__ */ jsxDEV("div", { "data-region": "filter-panel", children }, void 0, false, {
       fileName: "public/local/delegateaccount/js/esm/src/components/FilterGroup.tsx",
-      lineNumber: 94,
+      lineNumber: 93,
       columnNumber: 17
     }, this) }, void 0, false, {
       fileName: "public/local/delegateaccount/js/esm/src/components/FilterGroup.tsx",
-      lineNumber: 93,
+      lineNumber: 92,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/delegateaccount/js/esm/src/components/FilterGroup.tsx",
-    lineNumber: 87,
+    lineNumber: 86,
     columnNumber: 9
   }, this) }, void 0, false, {
     fileName: "public/local/delegateaccount/js/esm/src/components/FilterGroup.tsx",
-    lineNumber: 86,
+    lineNumber: 85,
     columnNumber: 12
   }, this);
 }

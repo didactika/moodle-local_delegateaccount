@@ -12,8 +12,7 @@ import { jsxDEV } from "react/jsx-dev-runtime";
  *
  * @module     local_delegateaccount/components/StatusMenu
  * @copyright  2026 Didactika.org
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { useEffect, useId, useRef, useState } from "react";
 import { Icon } from "./ui";
@@ -70,7 +69,7 @@ function StatusMenu({ label, name = "status", options, chosen, single = false, t
       false,
       {
         fileName: "public/local/delegateaccount/js/esm/src/components/StatusMenu.tsx",
-        lineNumber: 79,
+        lineNumber: 78,
         columnNumber: 9
       },
       this
@@ -81,11 +80,11 @@ function StatusMenu({ label, name = "status", options, chosen, single = false, t
       toggle.current?.focus();
     }, children: /* @__PURE__ */ jsxDEV(Icon, { name: "e/cancel", strings }, void 0, false, {
       fileName: "public/local/delegateaccount/js/esm/src/components/StatusMenu.tsx",
-      lineNumber: 85,
+      lineNumber: 84,
       columnNumber: 12
     }, this) }, void 0, false, {
       fileName: "public/local/delegateaccount/js/esm/src/components/StatusMenu.tsx",
-      lineNumber: 81,
+      lineNumber: 80,
       columnNumber: 20
     }, this),
     open && single && /* @__PURE__ */ jsxDEV("div", { id, className: "dropdown-menu show", role: "listbox", "aria-label": label, children: options.map((option) => /* @__PURE__ */ jsxDEV(
@@ -103,12 +102,12 @@ function StatusMenu({ label, name = "status", options, chosen, single = false, t
         children: [
           /* @__PURE__ */ jsxDEV("span", { children: option.label }, void 0, false, {
             fileName: "public/local/delegateaccount/js/esm/src/components/StatusMenu.tsx",
-            lineNumber: 93,
+            lineNumber: 92,
             columnNumber: 17
           }, this),
           option.count !== void 0 && /* @__PURE__ */ jsxDEV("span", { className: "badge text-bg-secondary ms-auto", children: option.count }, void 0, false, {
             fileName: "public/local/delegateaccount/js/esm/src/components/StatusMenu.tsx",
-            lineNumber: 94,
+            lineNumber: 93,
             columnNumber: 48
           }, this)
         ]
@@ -117,13 +116,13 @@ function StatusMenu({ label, name = "status", options, chosen, single = false, t
       true,
       {
         fileName: "public/local/delegateaccount/js/esm/src/components/StatusMenu.tsx",
-        lineNumber: 87,
+        lineNumber: 86,
         columnNumber: 38
       },
       this
     )) }, void 0, false, {
       fileName: "public/local/delegateaccount/js/esm/src/components/StatusMenu.tsx",
-      lineNumber: 86,
+      lineNumber: 85,
       columnNumber: 28
     }, this),
     open && !single && /* @__PURE__ */ jsxDEV("div", { id, className: "dropdown-menu show", role: "group", "aria-label": label, children: options.map((option) => /* @__PURE__ */ jsxDEV("label", { className: "dropdown-item", htmlFor: `${id}-${option.key}`, children: [
@@ -140,33 +139,33 @@ function StatusMenu({ label, name = "status", options, chosen, single = false, t
         false,
         {
           fileName: "public/local/delegateaccount/js/esm/src/components/StatusMenu.tsx",
-          lineNumber: 99,
+          lineNumber: 98,
           columnNumber: 17
         },
         this
       ),
       /* @__PURE__ */ jsxDEV("span", { children: option.label }, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/components/StatusMenu.tsx",
-        lineNumber: 103,
+        lineNumber: 102,
         columnNumber: 17
       }, this),
       option.count !== void 0 && /* @__PURE__ */ jsxDEV("span", { className: "badge text-bg-secondary ms-auto", children: option.count }, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/components/StatusMenu.tsx",
-        lineNumber: 104,
+        lineNumber: 103,
         columnNumber: 48
       }, this)
     ] }, option.key, true, {
       fileName: "public/local/delegateaccount/js/esm/src/components/StatusMenu.tsx",
-      lineNumber: 98,
+      lineNumber: 97,
       columnNumber: 38
     }, this)) }, void 0, false, {
       fileName: "public/local/delegateaccount/js/esm/src/components/StatusMenu.tsx",
-      lineNumber: 97,
+      lineNumber: 96,
       columnNumber: 29
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/delegateaccount/js/esm/src/components/StatusMenu.tsx",
-    lineNumber: 78,
+    lineNumber: 77,
     columnNumber: 12
   }, this);
 }
