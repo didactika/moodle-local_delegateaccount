@@ -76,7 +76,7 @@ class manager {
                      WHERE u.deleted = 0 AND u.suspended = 0 AND $authorisedsql
                        AND (" . $DB->sql_like($DB->sql_fullname('u.firstname', 'u.lastname'), ':search1', false) . " OR " .
                                 $DB->sql_like('u.username', ':search2', false) . ")
-                  ORDER BY u.lastname ASC, u.firstname ASC, u.id ASC";
+                  ORDER BY " . self::get_name_order('u') . ', u.id ASC';
             $params += ['search1' => $searchvalue, 'search2' => $searchvalue];
             foreach ($DB->get_records_sql($sql, $params, 0, max(0, $limit)) as $user) {
                 $authorisedusers[(int)$user->id] = fullname($user);
@@ -90,7 +90,7 @@ class manager {
             $context,
             'local/delegateaccount:use',
             $fields,
-            'u.lastname ASC, u.firstname ASC',
+            self::get_name_order('u'),
             '',
             $limitnum
         );
@@ -192,7 +192,7 @@ class manager {
             "SELECT u.id, u.firstname, u.lastname, u.middlename, u.alternatename, u.firstnamephonetic, u.lastnamephonetic
                FROM {user} u
               WHERE $wheresql
-           ORDER BY u.lastname ASC, u.firstname ASC, u.id ASC",
+           ORDER BY " . self::get_name_order('u') . ', u.id ASC',
             $params,
             0,
             max(0, $limit)
@@ -204,6 +204,22 @@ class manager {
         }
 
         return $options;
+    }
+
+    /**
+     * The order of a list of people: by their name as the site shows it, so that the first letters on the screen are in order.
+     *
+     * @param string $alias Alias of the user table.
+     * @param string $direction ASC or DESC.
+     * @return string SQL for ORDER BY.
+     */
+    public static function get_name_order(string $alias, string $direction = 'ASC'): string {
+        $fields = order_in_string(\core_user\fields::get_name_fields(), \core_user::get_dummy_fullname());
+
+        return implode(', ', array_map(
+            static fn(string $field): string => "$alias.$field $direction",
+            $fields ?: ['firstname', 'lastname']
+        ));
     }
 
     /**
@@ -852,7 +868,7 @@ class manager {
                    AND (da.timeend = 0 OR da.timeend > :timeendnow)
                    AND u.deleted = 0
                    AND u.suspended = 0
-              ORDER BY u.lastname, u.firstname, u.id";
+              ORDER BY " . self::get_name_order('u') . ', u.id';
 
         $now = time();
         return $DB->get_records_sql($sql, [
