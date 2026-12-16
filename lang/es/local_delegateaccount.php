@@ -74,6 +74,7 @@ $string['create_delegations'] = 'Crear delegaciones';
 $string['current_accounts'] = 'Cuentas en uso';
 $string['current_accounts_more'] = '+{$a}';
 $string['current_accounts_none'] = 'Ninguna en uso';
+$string['current_accounts_viewall'] = 'Ver todas las cuentas delegadas de {$a}';
 $string['delegateaccount:create'] = 'Crear delegaciones de cuenta';
 $string['delegateaccount:manage'] = 'Gestionar las delegaciones de cuenta (todas las acciones de gestión)';
 $string['delegateaccount:managepermissions'] = 'Cambiar los permisos de las sesiones delegadas';

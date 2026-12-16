@@ -41,7 +41,8 @@
                     {"id": 8, "fullname": "John Roe", "hasimage": false, "initials": "JR", "size": 30}
                 ],
                 "moreaccounts": 0,
-                "accountnames": "John Roe",
+                "morelabel": "View all delegated accounts of Jane Doe",
+                "url": "https://moodle.example/local/delegateaccount/pages/delegations.php?realuserid=7",
                 "next": {"kind": "ends", "label": "Ends on 26 December 2026", "relative": "in 34 days", "tone": "secondary"},
                 "cancreate": true,
                 "addlabel": "Create delegations for Jane Doe"
@@ -74,10 +75,9 @@
                 <th scope="row">{{#user}}{{> local_delegateaccount/shared/person }}{{/user}}</th>
                 <td>
                     {{#accounts.0}}
-                        <span data-region="avatars" title="{{accountnames}}">
-                            {{#accounts}}{{> local_delegateaccount/shared/avatar }}{{/accounts}}
-                            {{#moreaccounts}}<span class="userinitials size-30" aria-hidden="true">{{#str}}current_accounts_more, local_delegateaccount, {{moreaccounts}}{{/str}}</span>{{/moreaccounts}}
-                            <span class="visually-hidden">{{accountnames}}</span>
+                        <span data-region="avatars">
+                            {{#accounts}}<span role="img" aria-label="{{fullname}}" title="{{fullname}}">{{> local_delegateaccount/shared/avatar }}</span>{{/accounts}}
+                            {{#moreaccounts}}<a class="userinitials size-30" href="{{user.url}}" title="{{morelabel}}">{{#str}}current_accounts_more, local_delegateaccount, {{moreaccounts}}{{/str}}<span class="visually-hidden"> {{morelabel}}</span></a>{{/moreaccounts}}
                         </span>
                     {{/accounts.0}}
                     {{^accounts.0}}<span class="text-muted">{{#str}}current_accounts_none, local_delegateaccount{{/str}}</span>{{/accounts.0}}
