@@ -35,6 +35,7 @@ import Selectors from 'local_delegateaccount/local/list/selectors';
 import {init as initControls} from 'local_delegateaccount/local/ui/controls';
 import {describeError} from 'local_delegateaccount/local/ui/feedback';
 import {closeMenu, paintMenu} from 'local_delegateaccount/local/ui/filter_menu';
+import {fitHeight} from 'local_delegateaccount/local/ui/fit_height';
 import {syncSearchFields} from 'local_delegateaccount/local/ui/search_clear';
 
 /** Milliseconds a load may take before the skeleton appears, so a fast answer does not flash. */
@@ -133,6 +134,7 @@ export default class List {
      */
     async init() {
         initControls();
+        fitHeight(this.find(Selectors.regions.wrap));
         const search = this.find(Selectors.regions.search);
         search.value = this.state.search;
         syncSearchFields(this.root);

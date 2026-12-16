@@ -49,6 +49,7 @@ import {confirmWeaken, needsWeakenConfirmation} from 'local_delegateaccount/loca
 import {init as initControls} from 'local_delegateaccount/local/ui/controls';
 import {describeError, toast} from 'local_delegateaccount/local/ui/feedback';
 import {closeMenu, paintMenu} from 'local_delegateaccount/local/ui/filter_menu';
+import {fitHeight} from 'local_delegateaccount/local/ui/fit_height';
 import {syncSearchFields} from 'local_delegateaccount/local/ui/search_clear';
 import {openSelectMenu} from 'local_delegateaccount/local/ui/select_menu';
 
@@ -104,6 +105,7 @@ export default class Editor {
      */
     async init() {
         initControls();
+        fitHeight(this.find(Selectors.regions.capabilities));
         this.bind();
         this.watchSettingsTab();
         await this.load();

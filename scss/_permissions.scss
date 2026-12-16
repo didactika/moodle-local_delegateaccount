@@ -56,6 +56,13 @@
         }
     }
 
+    // Narrow screens: the page scrolls, not the box, which is as tall as its rows.
+    @media (max-width: 767.98px) {
+        & [data-region="capabilities"] {
+            block-size: auto;
+        }
+    }
+
     // The name of a component above its capabilities, kept in sight while the box scrolls.
     & .list-group-item-light {
         position: sticky;

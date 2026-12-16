@@ -1920,6 +1920,13 @@
     place-content: center;
 }
 
+@media (max-width: 767.98px) {
+
+    :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=capabilities] {
+        block-size: auto;
+    }
+}
+
 :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .list-group-item-light {
     position: sticky;
     top: 0;
