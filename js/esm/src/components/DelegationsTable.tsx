@@ -119,7 +119,7 @@ export default function DelegationsTable(props: {
                 {showrealuser && <SortHeader column="user" label={text('authoriseduser')} sorting={sorting} />}
                 <th scope="col">{text('delegation_status')}</th>
                 <SortHeader column="start" label={text('delegation_period')} sorting={sorting} />
-                <th scope="col" title={text('last_access')}>{text('last_access')}</th>
+                <SortHeader column="lastused" label={text('last_access')} sorting={sorting} />
                 <th scope="col" title={text('session_permissions')}>{text('session_permissions')}</th>
                 <th scope="col" className="table-actions"><span className="visually-hidden">{text('core:actions')}</span></th>
             </tr>

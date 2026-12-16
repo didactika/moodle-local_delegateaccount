@@ -250,7 +250,7 @@ function DelegationsTable(props) {
         lineNumber: 121,
         columnNumber: 17
       }, this),
-      /* @__PURE__ */ jsxDEV("th", { scope: "col", title: text("last_access"), children: text("last_access") }, void 0, false, {
+      /* @__PURE__ */ jsxDEV(SortHeader, { column: "lastused", label: text("last_access"), sorting }, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/components/DelegationsTable.tsx",
         lineNumber: 122,
         columnNumber: 17

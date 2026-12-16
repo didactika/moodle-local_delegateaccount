@@ -62,7 +62,7 @@ $PAGE->navbar->add($label, $url);
 $status = manager::get_delegation_status($delegation);
 $open = $status !== manager::STATUS_REVOKED;
 $displayend = manager::get_delegation_display_end($delegation);
-$lastaccess = manager::get_last_delegated_access($delegation);
+$lastaccess = (int)$delegation->timelastused;
 $notificationkey = 'delegationnotificationmode_' . $delegation->notificationmode;
 
 // The people of the history, read at once.

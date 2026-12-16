@@ -161,7 +161,7 @@ final class listing {
      * One page of delegations, of one authorised user or of everyone.
      *
      * @param array $filters realuserid (0 for everyone), status ('' for any) and search.
-     * @param string $sort account, user, start or end.
+     * @param string $sort account, user, start, end or lastused.
      * @param string $direction asc or desc.
      * @param int $page Zero-based page.
      * @param int $perpage Rows per page, 0 for all.
@@ -186,6 +186,7 @@ final class listing {
             'user' => manager::get_name_order('u1', $direction) . ', ' . manager::get_name_order('u2'),
             'start' => "da.timestart $direction",
             'end' => "CASE WHEN da.timeend = 0 THEN 1 ELSE 0 END $direction, da.timeend $direction",
+            'lastused' => "da.timelastused $direction",
             default => manager::get_name_order('u2', $direction) . ', ' . manager::get_name_order('u1'),
         };
         $userfields = [];

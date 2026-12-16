@@ -165,6 +165,22 @@ final class listing_test extends \advanced_testcase {
     }
 
     /**
+     * The delegations can be sorted by their last use; the ones never used count as the oldest.
+     */
+    public function test_order_by_last_use(): void {
+        global $DB;
+
+        $DB->set_field('local_delegateaccount', 'timelastused', 200, ['id' => $this->delegations[manager::STATUS_ACTIVE]]);
+        $DB->set_field('local_delegateaccount', 'timelastused', 100, ['id' => $this->delegations[manager::STATUS_EXPIRED]]);
+        $rows = listing::delegations(['status' => ''], 'lastused', 'desc', 0, 2)['rows'];
+
+        $this->assertSame(
+            [$this->delegations[manager::STATUS_ACTIVE], $this->delegations[manager::STATUS_EXPIRED]],
+            array_map(fn(\stdClass $row): int => (int)$row->id, $rows)
+        );
+    }
+
+    /**
      * Every delegation that matches the filters, for an action on all of them.
      */
     public function test_delegation_ids(): void {

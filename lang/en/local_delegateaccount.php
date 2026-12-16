@@ -275,6 +275,7 @@ $string['privacy:metadata:local_delegateaccount:notificationmode'] = 'The notifi
 $string['privacy:metadata:local_delegateaccount:realuserid'] = 'The user who may access a delegated account.';
 $string['privacy:metadata:local_delegateaccount:timecreated'] = 'The time when the delegation was created.';
 $string['privacy:metadata:local_delegateaccount:timeend'] = 'The time when the delegation expires.';
+$string['privacy:metadata:local_delegateaccount:timelastused'] = 'The time when the account was last used through the delegation.';
 $string['privacy:metadata:local_delegateaccount:timemodified'] = 'The time when the delegation was last changed.';
 $string['privacy:metadata:local_delegateaccount:timerevoked'] = 'The time when the delegation was revoked.';
 $string['privacy:metadata:local_delegateaccount:timestart'] = 'The time when the delegation becomes active.';

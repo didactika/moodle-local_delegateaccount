@@ -382,6 +382,25 @@ class manager {
         // Load the permissions of the delegated account now, so that the very first page is already restricted.
         load_all_capabilities();
         session_capabilities::apply();
+        self::record_use();
+    }
+
+    /**
+     * Keeps when the account of the current delegated session was last used, at most once a minute.
+     */
+    public static function record_use(): void {
+        global $DB, $USER;
+
+        $now = time();
+        if (empty($USER->local_delegateaccount_delegated) || $now - ($USER->local_delegateaccount_used ?? 0) < MINSECS) {
+            return;
+        }
+        $delegationid = session_capabilities::get_session_delegation_id();
+        // While an upgrade of the plugin is pending the table may not have the field yet.
+        if ($delegationid > 0 && environment::ready()) {
+            $DB->set_field('local_delegateaccount', 'timelastused', $now, ['id' => $delegationid]);
+            $USER->local_delegateaccount_used = $now;
+        }
     }
 
     /**
@@ -1181,25 +1200,6 @@ class manager {
         }
 
         return [implode(' AND ', $where), $params];
-    }
-
-    /**
-     * Returns when an authorised user last acted through a delegation period.
-     *
-     * @param \stdClass $delegation Delegation database record.
-     * @return int Timestamp of the latest logged event, or zero when there is none.
-     */
-    public static function get_last_delegated_access(\stdClass $delegation): int {
-        $reader = self::get_log_reader();
-        if (!$reader) {
-            return 0;
-        }
-
-        [$where, $params] = self::get_delegation_log_selector($delegation);
-        $events = $reader->get_events_select($where, $params, 'timecreated DESC, id DESC', 0, 1);
-        $event = reset($events);
-
-        return $event ? (int)$event->timecreated : 0;
     }
 
     /**
