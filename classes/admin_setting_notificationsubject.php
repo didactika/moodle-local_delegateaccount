@@ -38,6 +38,18 @@ class admin_setting_notificationsubject extends \admin_setting_configtext {
     }
 
     /**
+     * Returns the saved value, or empty when there is none.
+     *
+     * Empty means the built-in text, so Moodle does not need to ask for a value as it does for new settings. It would show the
+     * fields of every message and language at once, without the menus that choose one.
+     *
+     * @return string
+     */
+    public function get_setting() {
+        return parent::get_setting() ?? '';
+    }
+
+    /**
      * Validates that a subject contains only the documented placeholders.
      *
      * @param string $data Proposed subject.
