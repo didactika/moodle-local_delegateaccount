@@ -33,9 +33,9 @@ Cada lista (los usuarios autorizados, las delegaciones, las cuentas de una perso
 
 | Qué | Cómo | Código |
 | --- | --- | --- |
-| Altura | La caja de la tabla toma la altura que le deja la ventana bajo la búsqueda y los filtros, menos el paginador, y al menos 18rem; se mide de nuevo cuando cambia la ventana o lo que hay encima de la caja. | `amd/src/fit_tables.js` |
+| Altura | La caja de todas las tablas tiene la misma altura, de modo que una búsqueda, un filtro u otra página nunca mueven lo que hay debajo; las filas se desplazan dentro, bajo una cabecera siempre visible. | `scss/_tables.scss` |
 | Líneas | No se reserva espacio para una barra de desplazamiento que no está, de modo que la línea de cada fila llega al final de la caja, y la última fila conserva su línea. | `styles.css` |
-| Columnas | El ancho de cada columna se mide la primera vez que la tabla tiene filas y se conserva, de modo que una búsqueda, un filtro u otra página nunca las mueven. | `amd/src/local/list.js` |
+| Columnas | Cada columna indica qué contiene (un nombre, un estado, una fecha, las acciones) y toma el ancho de ese tipo, desde el primer momento y mientras cargan las filas. | `scss/_tables.scss` |
 | Paginador | Filas por página ofrece los tamaños menores que la lista, y Todos. | `templates/list/pager.mustache` |
 
 ## Modelo de datos

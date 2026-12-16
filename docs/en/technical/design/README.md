@@ -33,9 +33,9 @@ Every list (the authorised users, the delegations, the accounts of a person and 
 
 | What | How | Code |
 | --- | --- | --- |
-| Height | The box of the table takes the height the window leaves it under the search and the filters, less the pager, and at least 18rem; it is measured again when the window or what is above the box changes. | `amd/src/fit_tables.js` |
+| Height | The box of every table has the same height, so a search, a filter or another page never moves what is under it; the rows scroll inside, under a header that stays in view. | `scss/_tables.scss` |
 | Lines | No room is kept for a scrollbar that is not there, so the line of every row reaches the end of the box, and the last row keeps its line. | `styles.css` |
-| Columns | The width of each column is measured the first time the table has rows and kept, so a search, a filter or another page never moves them. | `amd/src/local/list.js` |
+| Columns | Each column says what it holds (a name, a status, a date, the actions) and takes the width of that kind, from the first paint and while the rows load. | `scss/_tables.scss` |
 | Pager | Rows per page offers the sizes smaller than the list, and All. | `templates/list/pager.mustache` |
 
 ## Data model
