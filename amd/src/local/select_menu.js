@@ -28,7 +28,7 @@
  *
  * @module     local_delegateaccount/local/select_menu
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 /** The selects that open the menu: single selects of the screens and dialogs of the plugin. */

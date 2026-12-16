@@ -31,7 +31,7 @@ use local_delegateaccount\session_capabilities;
  * @package    local_delegateaccount
  * @category   external
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class list_service extends delegation_service {
     /** Capability that lets a person change the permission overrides of delegated sessions. */

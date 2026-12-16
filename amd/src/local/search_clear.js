@@ -20,7 +20,7 @@
  *
  * @module     local_delegateaccount/local/search_clear
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 import {get_string as getString} from 'core/str';

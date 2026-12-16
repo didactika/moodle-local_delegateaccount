@@ -19,7 +19,7 @@
  *
  * @module     local_delegateaccount/local/ui
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 import ModalForm from 'core_form/modalform';
