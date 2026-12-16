@@ -208,7 +208,7 @@ export const openSelectMenu = (anchor, {options, onChoose, search = null}) => {
     if (open) {
         return;
     }
-    const menu = build('div', 'dropdown-menu show', {'data-region': 'select-menu', role: 'listbox', tabindex: '-1'});
+    const menu = build('div', '', {'data-region': 'select-menu', role: 'listbox', tabindex: '-1'});
     const buttons = options.map(({label, selected}) => build('button', 'dropdown-item', {
         type: 'button',
         role: 'option',

@@ -48,7 +48,7 @@
                 <button type="button" class="btn btn-link" data-action="clear-menu" data-menu-clear hidden
                     title="{{#str}}clear{{/str}}: {{#str}}status{{/str}}"
                     aria-label="{{#str}}clear{{/str}}: {{#str}}status{{/str}}">{{#pix}}e/cancel, core{{/pix}}</button>
-                <span class="dropdown-menu show" data-region="menu" role="group" aria-label="{{#str}}status{{/str}}" hidden>
+                <span data-region="menu" role="group" aria-label="{{#str}}status{{/str}}" hidden>
                     {{#statuses}}
                         <label class="dropdown-item" for="{{id}}-status-{{key}}">
                             <input type="checkbox" class="form-check-input" id="{{id}}-status-{{key}}" data-status="{{key}}">
