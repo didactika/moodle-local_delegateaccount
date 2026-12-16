@@ -122,18 +122,34 @@
 
     // The people of a cell, overlapped, each one ringed in the colour of the surface.
     & [data-region="avatars"] {
+        position: relative;
         display: inline-flex;
         align-items: center;
 
-        & > :is(.userinitials, .userpicture) {
+        & > * {
+            display: flex;
             flex: none;
-            margin: 0;
             border-radius: 50%;
             box-shadow: 0 0 0 2px var(--dd-surface);
         }
 
-        & > * + :is(.userinitials, .userpicture) {
+        & > * + * {
             margin-inline-start: -0.5rem;
+        }
+
+        & :is(.userinitials, .userpicture) {
+            margin: 0;
+            border-radius: 50%;
+        }
+
+        & > a {
+            text-decoration: none;
+
+            &:is(:hover, :focus-visible) {
+                z-index: 1;
+                background-color: var(--dd-primary-soft-2);
+                color: var(--dd-primary-ink);
+            }
         }
     }
 

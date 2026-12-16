@@ -94,7 +94,7 @@ final class exporter {
                 array_slice($row->accounts ?? [], 0, self::STACK)
             ),
             'moreaccounts' => max(0, count($row->accounts ?? []) - self::STACK),
-            'accountnames' => implode(', ', array_map(fn(\stdClass $account): string => fullname($account), $row->accounts ?? [])),
+            'morelabel' => get_string('current_accounts_viewall', 'local_delegateaccount', $user['fullname']),
             'next' => self::next_change($row),
             'url' => (new \moodle_url('/local/delegateaccount/pages/delegations.php', ['realuserid' => $user['id']]))->out(false),
             'cancreate' => $cancreate,

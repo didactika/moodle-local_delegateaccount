@@ -278,6 +278,35 @@ final class delegation_api_test extends \advanced_testcase {
     }
 
     /**
+     * The list of people names the first three accounts in use, and links to all of them when there are more.
+     */
+    public function test_user_list_links_to_every_account(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('notificationpolicy', manager::NOTIFICATION_NEVER, 'local_delegateaccount');
+        $generator = $this->getDataGenerator();
+        $authoriseduser = $generator->create_user(['firstname' => 'Jane', 'lastname' => 'Doe']);
+        $this->grant_capability($authoriseduser, 'local/delegateaccount:use');
+        $targets = [];
+        for ($i = 0; $i < 5; $i++) {
+            $targets[] = (int)$generator->create_user()->id;
+        }
+        create_delegations::execute([(int)$authoriseduser->id], $targets, time() - HOURSECS, 0, manager::NOTIFICATION_NEVER);
+
+        $result = external_api::clean_returnvalue(
+            get_user_list::execute_returns(),
+            get_user_list::execute('authorised', 'Jane')
+        );
+
+        $this->assertCount(1, $result['rows']);
+        $row = $result['rows'][0];
+        $this->assertCount(3, $row['accounts']);
+        $this->assertSame(2, $row['moreaccounts']);
+        $this->assertSame(get_string('current_accounts_viewall', 'local_delegateaccount', 'Jane Doe'), $row['morelabel']);
+        $this->assertStringEndsWith('/pages/delegations.php?realuserid=' . $authoriseduser->id, $row['url']);
+    }
+
+    /**
      * Rejects pages larger than the public contract permits.
      */
     public function test_service_rejects_oversized_pages(): void {
