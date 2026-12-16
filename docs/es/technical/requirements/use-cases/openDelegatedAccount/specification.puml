@@ -10,17 +10,17 @@ state "openDelegatedAccount" as openDelegatedAccount {
   state " " as Ended
 
   [*] --> Menu
-  Menu --> Checking : Authorised user chooses an account
-  Checking --> Menu : System refuses and says why
-  Checking --> Working : System starts login-as and applies the session permissions
-  Working --> Working : System verifies the delegation on every request
-  Working --> Ended : Authorised user returns to their account
-  Working --> Ended : System ends a session that is no longer valid
+  Menu --> Checking : El usuario autorizado elige una cuenta
+  Checking --> Menu : El sistema lo rechaza y dice por qué
+  Checking --> Working : El sistema abre la cuenta con Entrar como y aplica los permisos de sesión
+  Working --> Working : El sistema verifica la delegación en cada petición
+  Working --> Ended : El usuario autorizado cierra sesión
+  Working --> Ended : El sistema cierra una sesión que ya no es válida
   Ended --> [*]
 
   note on link
-    Authorised user: chooses an account
-    System: checks use right, delegation, state of the account
+    Usuario autorizado: elige una cuenta
+    Sistema: comprueba el derecho de uso, la delegación y el estado de la cuenta
   end note
 }
 

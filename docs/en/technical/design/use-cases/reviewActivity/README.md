@@ -19,9 +19,10 @@ Analysis: [README](../../../analysis/use-cases/reviewActivity/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `manager::get_delegation_activity_page` | service | `classes/manager.php:961` |
-| `manager::get_delegation_log_selector` | service | `classes/manager.php:907` |
-| `get_delegation_activity` external function | service | `classes/external/get_delegation_activity.php` |
+| `manager::get_delegation_activity_page` | service | `classes/manager.php` |
+| `manager::get_delegation_log_selector` | service | `classes/manager.php` |
+| `get_activity_list` external function | service | `classes/external/get_activity_list.php` |
+| `get_delegation_activity` external function, for integrations | service | `classes/external/get_delegation_activity.php` |
 
 ## Sequence
 
@@ -31,7 +32,7 @@ Analysis: [README](../../../analysis/use-cases/reviewActivity/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `get_delegation_activity(delegation, filters, page)` | the delegation, the dates, the component, the action and the page | a page of events | delegation not found, no log |
+| `get_activity_list(delegation, filters, page)` | the delegation, the dates, the words of the search and the page | a page of events | delegation not found, no log |
 
 ## Data touched
 

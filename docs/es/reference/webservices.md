@@ -4,7 +4,7 @@ summary: Las funciones del servicio web, la capacidad que necesita cada una, sus
 order: 42
 ---
 
-`local_delegateaccount` registra el servicio externo **Gestión de cuentas delegadas**. Está desactivado por defecto, restringido a usuarios autorizados explícitamente y no permite subir ni descargar archivos. Actívelo solo después de crear una cuenta de integración dedicada y de asignarle las capacidades mínimas que necesite esa integración.
+`local_delegateaccount` registra el servicio externo **Delegated account management**. Está desactivado por defecto, restringido a usuarios autorizados explícitamente y no permite subir ni descargar archivos. Actívelo solo después de crear una cuenta de integración dedicada y de asignarle las capacidades mínimas que necesite esa integración.
 
 ## Matriz de funciones y capacidades
 
@@ -17,14 +17,14 @@ order: 42
 | `local_delegateaccount_create_delegations` | `local/delegateaccount:create` | Crear de forma idempotente una matriz de usuarios por destinos. |
 | `local_delegateaccount_update_delegations` | `local/delegateaccount:update` | Aplicar un periodo de validez y una decisión de notificación a los registros seleccionados. |
 | `local_delegateaccount_revoke_delegations` | `local/delegateaccount:revoke` | Revocar lógicamente los registros seleccionados tras una confirmación explícita. |
-| `local_delegateaccount_get_delegation_activity` | `local/delegateaccount:viewactivity` | Leer la actividad del log estándar dentro del periodo inmutable de una delegación. |
-| `local_delegateaccount_get_session_permissions` | `local/delegateaccount:view` (`moodle/site:config` para el sitio) | Leer las capacidades del sitio y las sobrescrituras de permisos del sitio (`delegationid` 0) o de una delegación. |
-| `local_delegateaccount_save_session_permissions` | `local/delegateaccount:managepermissions` (y `moodle/site:config` para el sitio) | Cambiar algunas sobrescrituras del sitio o de una delegación; `permission` 0 quita una. |
-| `local_delegateaccount_update_session_permissions` | `local/delegateaccount:managepermissions` | Cambiar, o copiar de una delegación, las sobrescrituras de muchas delegaciones: los identificadores dados, o `all` con los filtros de una lista. |
+| `local_delegateaccount_get_delegation_activity` | `local/delegateaccount:viewactivity` | Leer la actividad del registro estándar dentro del periodo inmutable de una delegación. |
+| `local_delegateaccount_get_session_permissions` | `local/delegateaccount:view` (`moodle/site:config` para el sitio) | Leer las capacidades del sitio y las excepciones de permisos del sitio (`delegationid` 0) o de una delegación. |
+| `local_delegateaccount_save_session_permissions` | `local/delegateaccount:managepermissions` (y `moodle/site:config` para el sitio) | Cambiar algunas excepciones del sitio o de una delegación; `permission` 0 quita una. |
+| `local_delegateaccount_update_session_permissions` | `local/delegateaccount:managepermissions` | Cambiar, o copiar de una delegación, las excepciones de muchas delegaciones: los identificadores dados, o `all` con los filtros de una lista. |
 
 Las páginas del plugin llaman además a `local_delegateaccount_get_user_list`, `local_delegateaccount_get_delegation_list`, `local_delegateaccount_get_delegation_ids`, `local_delegateaccount_get_activity_list` y `local_delegateaccount_get_my_accounts`. Devuelven lo que dibujan las pantallas (textos en el idioma del usuario, direcciones, indicadores de lo que se puede hacer) y pueden cambiar con ellas; las integraciones deberían preferir las funciones anteriores.
 
-Una sobrescritura solo puede establecer `1` (Permitir), `-1` (Impedir) o `-1000` (Prohibir), los valores propios de Moodle. Permitir se rechaza salvo que el usuario que llama sea administrador del sitio, también cuando se copia de otra delegación. Los cambios en bloque se escriben en lotes de 500 delegaciones y no los limita **Máximo de registros por acción en bloque**, que sigue aplicándose a crear, editar y revocar.
+Una excepción solo puede establecer `1` (Permitir), `-1` (Impedir) o `-1000` (Prohibir), los valores propios de Moodle. Permitir se rechaza salvo que el usuario que llama sea administrador del sitio, también cuando se copia de otra delegación. Levantar una restricción del sitio para una delegación se rechaza con `error_weakensite` salvo que la llamada envíe `confirmweaken=1`. Los cambios masivos se escriben en lotes de 500 delegaciones y no los limita **Máximo de registros por acción masiva**, que sigue aplicándose a crear, editar y revocar.
 
 `local/delegateaccount:manage` concede todas las funciones anteriores salvo las de permisos de sesión, exactamente como hace en las páginas de gestión. Establecer una capacidad específica en **Impedir** o **Prohibir** en uno de los roles de sistema del usuario de la integración sigue denegando esa función, aunque el rol permita `local/delegateaccount:manage`. Para una integración de solo consulta, conceda `local/delegateaccount:view` en lugar de `local/delegateaccount:manage`.
 
@@ -33,9 +33,11 @@ Cada función registrada se corresponde con una clase dedicada en `classes/exter
 ## Seguridad y límites
 
 - Las páginas empiezan en cero y aceptan entre 1 y 100 registros.
-- La creación en bloque es el producto cartesiano de los usuarios autorizados y las cuentas de destino suministrados. Los ajustes del sitio **Máximo de registros por acción en bloque** y **Máximo de cuentas delegadas por usuario** se aplican antes de crear ninguna fila.
+- La creación masiva es el producto cartesiano de los usuarios autorizados y las cuentas de destino suministrados. Los ajustes del sitio **Máximo de registros por acción masiva** y **Máximo de cuentas delegadas por usuario** se aplican antes de crear ninguna fila.
 - La creación singular y la de lote comparten la misma implementación de dominio. Use la función singular para un par exacto de usuario y destino, y la de lote cuando cada usuario suministrado deba recibir cada cuenta de destino.
 - Un par usuario-destino existente que no esté revocado devuelve `unchanged`; la operación no crea un duplicado.
+- Una delegación caducada se puede crear otra vez: un registro nuevo la sustituye, conserva sus permisos de sesión, y la caducada se queda en el historial.
+- Desde una sesión delegada no se puede gestionar nada: las llamadas fallan con `error_delegatedsession`.
 - El mismo usuario no puede ser a la vez el usuario autorizado y la cuenta de destino.
 - Las cuentas suspendidas, eliminadas, de invitado, no autorizadas y de administrador del sitio protegido se rechazan con las mismas reglas que la interfaz web.
 - La revocación requiere `confirm=true`, sigue siendo lógica y conserva el historial. Impide nuevas sesiones delegadas y termina al instante las sesiones delegadas que ya estén abiertas.
@@ -48,7 +50,7 @@ Cada función registrada se corresponde con una clase dedicada en `classes/exter
 
 | Política de notificaciones | `always` | `never` | `site` u omitido |
 | --- | --- | --- | --- |
-| Permitir que la persona que crea la delegación elija (por defecto) | Notificar | No notificar | Notificar, como hace por defecto el formulario de creación |
+| Permitir que quien crea la delegación elija (por defecto) | Notificar | No notificar | Notificar, como hace por defecto el formulario de creación |
 | Notificar siempre | Notificar | Notificar | Notificar |
 | No notificar nunca | No notificar | No notificar | No notificar |
 

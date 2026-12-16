@@ -4,18 +4,18 @@ hide empty members
 skinparam linetype polyline
 top to bottom direction
 
-class "Authorised user" as user <<actor>>
-class "My accounts page" as screen <<boundary>>
-class "Delegation manager" as manager <<control>>
-class "Session guard" as guard <<control>>
-class "Session permissions" as permissions <<control>>
-class "Delegation" as delegation <<entity>>
+class "Usuario autorizado" as user <<actor>>
+class "Página de mis cuentas" as screen <<boundary>>
+class "Gestor de delegaciones" as manager <<control>>
+class "Guardián de la sesión" as guard <<control>>
+class "Permisos de sesión" as permissions <<control>>
+class "Delegación" as delegation <<entity>>
 
-user --> screen : 1: chooses an account
-screen --> manager : 2: open(account)
-manager --> delegation : 3: checks right, delegation and account
-manager --> permissions : 4: applies the overrides
-guard --> manager : 5: verifies on every request
-guard --> permissions : 6: re-applies the overrides
+user --> screen : 1: elige una cuenta
+screen --> manager : 2: abrir(cuenta)
+manager --> delegation : 3: comprueba el derecho, la delegación y la cuenta
+manager --> permissions : 4: aplica las excepciones
+guard --> manager : 5: verifica en cada petición
+guard --> permissions : 6: vuelve a aplicar las excepciones
 
 @enduml

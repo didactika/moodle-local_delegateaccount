@@ -43,7 +43,7 @@ Each delegation has a lifecycle:
 | Expired | The end date has passed |
 | Revoked | An administrator ended it. Revoked delegations are kept for the record |
 
-Access is checked when the account is opened and again on every page while the delegated session lasts. The session ends on the next page if the delegation is revoked or expires, if the person loses the permission, or if the account is suspended, deleted or becomes a site administrator while that is protected.
+Access is checked when the account is opened and again on every page while the delegated session lasts. Revoking a delegation ends its open sessions at once. The session ends on the next page if the delegation expires, if the person loses the permission, or if the account is suspended or becomes a site administrator while that is protected. Deleting an account revokes its delegations.
 
 ### Features
 
@@ -53,7 +53,7 @@ Access is checked when the account is opened and again on every page while the d
 - **Activity report:** for each delegation, every event recorded while the account was being used through it, with date, component and action filters.
 - **User menu entry:** people with delegations open them from **Delegated accounts** in their user menu.
 - **Site limits:** maximum delegations per person, maximum duration, maximum records per bulk action, and protection of administrator accounts.
-- **Notifications:** optional messages to the people involved when access is granted or revoked, in each recipient's language and customisable per language.
+- **Notifications:** optional messages to the people involved when access is granted or revoked, in each recipient's language, with a subject and a message that can be changed for each recipient and language.
 - **Integration:** events for every change, a restricted web service and Privacy API support.
 
 ## Installation
@@ -93,20 +93,20 @@ Until a role grants the capability, the management page shows a reminder with li
 
 ### 2. Create delegations
 
-Go to **Site administration > Users > Accounts > Delegated accounts**. The **Authorised users** tab lists everyone who holds the permission, with their active and scheduled delegations. Search by name, username, email or ID number, and use the chips to see the people who have delegations in a status, or none.
+Go to **Site administration > Users > Accounts > Delegated accounts**. The **Authorised users** tab lists everyone who holds the permission, with the accounts they are using and the next change of their delegations. Search by name, or by the identity fields that the site shows, and use the **Status** menu to see the people who have delegations in one or several statuses, or none.
 
 - Select **Create delegations** at the top of the page to choose several authorised users and several accounts at once, or the add icon on a user's row to create delegations for that user only.
 - Choose when access starts and, optionally, when it ends.
 - When the site allows it, choose whether to notify the people involved.
 
-The account picker only offers active accounts. It leaves out the authorised user themselves, accounts they already have a delegation for that has not been revoked, the guest account and, while they are protected, site administrators. To give access again after a delegation expires, edit the expired delegation instead of creating a new one.
+The account picker only offers active accounts. It leaves out the authorised user themselves, accounts they already have an active or scheduled delegation for, the guest account and, while they are protected, site administrators. To give access again after a delegation expires, create it again, which keeps its session permissions, or edit its period.
 
 ### 3. Manage delegations
 
-Select a person's name to open their delegations, or use the **All delegations** tab to work with the delegations of everyone. The chips show the **Active**, **Scheduled**, **Expired** and **Revoked** ones with their counts, and each row shows the period, the last time it was used and its session permissions.
+Select a person's name to open their delegations, or use the **All delegations** tab to work with the delegations of everyone. The **Status** menu narrows the list to the **Active**, **Scheduled**, **Expired** or **Revoked** ones and shows how many there are of each, and each row shows the period, the last time it was used and its session permissions.
 
 - The icons at the end of a row edit the period, open the session permissions, open the activity report and revoke the delegation (in red: it ends access at once, also in a session that is open).
-- Select rows to act on several at once from the bar that appears at the foot of the window: **Edit period**, **Session permissions** and **Revoke**. When a whole page is selected, **Select all** extends the selection to every delegation that matches the search and the chip.
+- Select rows to act on several at once from the bar that appears at the foot of the window: **Edit period**, **Session permissions** and **Revoke**. When a whole page is selected, a button with the total extends the selection to every delegation that matches the search and the status.
 - Select the name of an account to open the page of its delegation, with its details, its history and its **Session permissions** tab.
 
 The **Users without permission** tab lists people who still have delegations but no longer hold the permission, for example because their role was removed or their account was suspended. Their history and activity stay available, but they cannot use their delegations and cannot receive new ones.
@@ -150,15 +150,18 @@ Settings are located at **Site administration > Plugins > Local plugins > Delega
 
 | Setting | Default | Description |
 |---|---|---|
-| Notification policy | Allow the person creating the delegation to choose | Or **Always notify**, or **Never notify**. **Never notify** sends nothing, also for delegations created before it was selected, and hides the other notification settings |
+| Notification policy | Allow the person creating the delegation to choose | Or **Always notify**, or **Never notify**. **Never notify** sends nothing, also for delegations created before it was selected, and hides the other settings of notifications and messages |
 | Notification recipients | Both users | The authorised user, the delegated account, or both |
 | Notify when a delegation is revoked | On | Also notify when access is revoked |
-| Subject and message when access is granted or revoked | Empty | One subject and one message per action for each installed language. Empty fields use the built-in text, which is worded for each recipient. A custom message is sent unchanged to both recipients, so write it to read well for both |
 
 > [!TIP]
-> Use **Send yourself a test notification**, below these settings, to receive the saved subject and message for a language as both recipients would see them. Save your changes first.
+> Use **Send a test notification**, in the same tab, to receive the saved messages of an action in one language, as each of the two recipients would. Save your changes first.
 
 Each recipient gets the notification in their profile language, or in the site language when theirs is not installed. Messages use the **Delegated account notifications** provider, sent as web and email notifications by default; users and administrators can change that in the usual notification preferences.
+
+### Messages
+
+The **Messages** tab has one subject and one message for each action (access granted or revoked), each recipient (the authorised user or the delegated account) and each installed language. The **Message** and **Language** menus choose which one the page shows, and are not saved. Empty fields use the built-in text, and the page lists the placeholders that both accept.
 
 ### Session permissions
 
@@ -168,17 +171,17 @@ The **Session permissions** tab of the settings, and the **Session permissions**
 |---|---|
 | Not set | Nothing changes: the account keeps what its roles give it. Every capability starts here |
 | Allow | The capability is granted everywhere in the session, unless a role prohibits it |
-| Prevent | The capability is taken from the roles of the account on the whole site, as Prevent does in **Define roles**. An override of a role in a course or an activity still applies |
+| Prevent | The capability is taken from every role of the account, on the whole site and also in the courses and activities where a role is overridden |
 | Prohibit | The capability is refused everywhere in the session, and nothing can grant it back |
 
-The setting of a delegation wins over the one of the site; a delegation set to Not set follows the site. Find capabilities by name, technical name or component, narrow them with the chips (overridden, each permission, with risks), and save the changes from the bar at the foot of the window. **Copy from another delegation** loads the overrides of another delegation to review before saving.
+The setting of a delegation wins over the one of the site; a delegation set to Not set follows the site. Find capabilities by name, technical name or component, narrow them with the menus of the component and the permission, and save the changes from the bar at the foot of the window. **Copy from another delegation** loads the overrides of another delegation to review before saving. Lifting a restriction of the site for a delegation asks for a second confirmation.
 
 To change many delegations at once, select them in a list and choose **Session permissions** in the bar: pick the capabilities and the permission each gets (or **Remove the override**), or copy the overrides of one delegation, adding them to the ones there or replacing them. The selection can be every delegation that matches the list, and the change is written in batches, so it scales to any number of delegations.
 
-The overrides apply only to sessions opened through a delegation. No role is created or changed: the access data of the session is rewritten on every request, so a change reaches open sessions from their next page, and the owner of the account keeps every permission when logging in normally. Site administrator accounts have every capability whatever is set, which is another reason to keep **Protect site administrator accounts** enabled. Capabilities that Moodle checks with database queries instead of the session (for instance some lists of users or courses) are not affected.
+The overrides apply only to sessions opened through a delegation. No role is created or changed: the access data of the session is rewritten on every request, so a change reaches open sessions from their next page, and the owner of the account keeps every permission when logging in normally. Site administrator accounts have every capability whatever is set, which is another reason to keep **Protect site administrator accounts** enabled. Some Moodle lists, such as **My courses** or the participants of a course, are built from the roles of the account and do not take these permissions into account; whatever the session opens or does is always checked with them.
 
 > [!WARNING]
-> Allow gives a capability to a session even when the account does not have it. Changing session permissions needs `local/delegateaccount:managepermissions`, which no role has by default, and a person can only allow capabilities they hold themselves.
+> Allow gives a capability to a session even when the account does not have it. Changing session permissions needs `local/delegateaccount:managepermissions`, which no role has by default, and only site administrators can allow a capability.
 
 ### Capabilities
 
@@ -217,9 +220,9 @@ None. Start and end dates are checked each time an account is opened and on ever
 | Problem | Possible cause |
 |---|---|
 | A person does not appear under **Authorised users** | They do not hold `local/delegateaccount:use` in the system context, or their account is suspended |
-| An account cannot be chosen as a target | It is suspended, the guest account, a protected site administrator or the authorised user themselves, or that user already has a delegation to it that has not been revoked, including an expired one. Edit that delegation instead |
+| An account cannot be chosen as a target | It is suspended, the guest account, a protected site administrator or the authorised user themselves, or that user already has an active or scheduled delegation to it. Edit that delegation instead |
 | **Delegated accounts** is missing from the user menu | The person has no active delegation, does not hold the permission, or is already logged in as someone else |
-| "Delegated session ended" appears | The delegation was revoked or expired, the person lost the permission, or the account became unavailable while it was in use |
+| The login page says that the delegated session has ended | The delegation was revoked or expired, the person lost the permission, or the account became unavailable while it was in use |
 | The activity report is empty | Nothing was done through that delegation yet, no SQL log store is enabled, or the events are anonymous and you cannot view anonymous events |
 | The site does not load after the files of the plugin are updated | Finish the upgrade from the server with `php admin/cli/upgrade.php`. If a page still fails, turn off the hook that fails with `$CFG->hooks_callback_overrides` in `config.php`, as [Moodle explains](https://moodledev.io/docs/apis/core/hooks#overriding-callbacks), and report it |
 | Nobody receives notifications | The notification policy is **Never notify**, **Do not send a notification** was chosen, or the recipients disabled these notifications in their preferences |

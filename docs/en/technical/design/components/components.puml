@@ -4,7 +4,7 @@ skinparam linetype polyline
 top to bottom direction
 
 package "Moodle core" {
-  component "Hooks (after_config, extend_user_menu)" as hooks
+  component "Hooks (after_config, extend_user_menu, before_top_of_body)" as hooks
   component "Login-as and sessions" as loginas
   component "Capabilities and roles" as caps
   component "Event log" as log
@@ -13,7 +13,7 @@ package "Moodle core" {
 }
 
 package "local_delegateaccount" {
-  component "Pages and AMD screens" as screens
+  component "Pages and screens" as screens
   component "Web services" as services
   component "manager" as manager
   component "session_capabilities" as sessioncaps
@@ -28,7 +28,7 @@ manager --> permission
 manager --> notifier
 manager --> loginas : starts and ends sessions
 manager --> log : triggers events
-manager --> db : local_delegateaccount
+manager --> db : local_delegateaccount, local_delegateaccount_sess
 sessioncaps --> db : local_delegateaccount_caps
 sessioncaps --> caps : edits the access data of the session
 notifier --> messaging

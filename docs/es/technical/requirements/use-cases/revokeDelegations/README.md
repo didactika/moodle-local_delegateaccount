@@ -36,7 +36,7 @@ El acceso que se dio debe poder terminar en el momento en que deja de ser correc
 
 ## Precondiciones
 
-- El administrador tiene `local/delegateaccount:revoke` (una administradora del sitio siempre la tiene).
+- El administrador tiene `local/delegateaccount:revoke` (una administrador del sitio siempre la tiene).
 - Las delegaciones están activas o programadas.
 
 ## Postcondiciones

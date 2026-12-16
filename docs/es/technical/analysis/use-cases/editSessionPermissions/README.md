@@ -19,10 +19,10 @@ Requisitos: [README](../../../requirements/use-cases/editSessionPermissions/READ
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Editor de permisos | frontera | Muestra y edita las sobrescrituras. |
+| Editor de permisos | frontera | Muestra y edita las excepciones. |
 | Política de permisos | control | Comprueba `managepermissions`. |
-| Permisos de sesión | control | Valida, guarda y aplica las sobrescrituras. |
-| Permiso de sesión | entidad | Una sobrescritura de una capacidad. |
+| Permisos de sesión | control | Valida, guarda y aplica las excepciones. |
+| Permiso de sesión | entidad | Una excepción de una capacidad. |
 
 ## Colaboración
 
@@ -30,4 +30,4 @@ Requisitos: [README](../../../requirements/use-cases/editSessionPermissions/READ
 
 ## Notas
 
-Las sobrescrituras se aplican a los datos de acceso de la sesión en cada petición, no se incorporan a un rol, así que un cambio llega a las sesiones abiertas desde su página siguiente.
+Las excepciones se aplican a los datos de acceso de la sesión en cada petición, no se incorporan a un rol, así que un cambio llega a las sesiones abiertas desde su página siguiente.

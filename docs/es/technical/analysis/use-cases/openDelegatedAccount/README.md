@@ -22,7 +22,7 @@ Requisitos: [README](../../../requirements/use-cases/openDelegatedAccount/README
 | Página Mis cuentas | frontera | Lista las cuentas e inicia la sesión. |
 | Gestor de delegaciones | control | Decide el acceso e inicia el acceso como otro usuario. |
 | Vigilante de sesión | control | Verifica la sesión en cada petición. |
-| Permisos de sesión | control | Aplica las sobrescrituras a la sesión. |
+| Permisos de sesión | control | Aplica las excepciones a la sesión. |
 | Delegación | entidad | El registro que permite la sesión. |
 
 ## Colaboración

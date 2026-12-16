@@ -3,19 +3,31 @@
 skinparam linetype polyline
 hide empty description
 
-[*] --> Scheduled : created with a start in the future
-[*] --> Active : created, start reached
-Scheduled --> Active : start time reached
-Active --> Expired : end time reached
-Scheduled --> Revoked : revoked
-Active --> Revoked : revoked
+state "Programada" as Scheduled
+state "Activa" as Active
+state "Caducada" as Expired
+state "Revocada" as Revoked
+
+[*] --> Scheduled : creada con un inicio futuro
+[*] --> Active : creada, inicio alcanzado
+Scheduled --> Active : llega el inicio
+Active --> Expired : llega el fin
+Scheduled --> Revoked : revocada
+Active --> Revoked : revocada
+Expired --> Active : se amplía el periodo
+Expired --> Revoked : revocada
 Expired --> [*]
 Revoked --> [*]
 
 note right of Revoked
-  A revoked delegation stays in the table
-  as history; its activekey becomes its own id,
-  so the same pair can be delegated again.
+  Una delegación revocada se queda en la tabla
+  como historial; su activekey pasa a ser su propio id,
+  así que el mismo par se puede delegar otra vez.
+end note
+
+note right of Expired
+  Crearla otra vez inicia una delegación nueva con
+  sus permisos de sesión; esta se queda caducada.
 end note
 
 @enduml

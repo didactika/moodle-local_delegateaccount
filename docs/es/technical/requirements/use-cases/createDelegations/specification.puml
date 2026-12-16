@@ -11,17 +11,17 @@ state "createDelegations" as createDelegations {
   state " " as Saved
 
   [*] --> Start
-  Start --> Dialog : Administrator chooses Create delegations
-  Dialog --> Checking : Administrator confirms users, period and notification mode
-  Checking --> Dialog : System reports a period or user error
-  Checking --> Limits : System accepts them and skips existing pairs
-  Limits --> Dialog : System reports a limit that would be exceeded
-  Limits --> Saved : System inserts the records in one transaction and notifies
+  Start --> Dialog : El administrador elige Crear delegaciones
+  Dialog --> Checking : El administrador confirma usuarios, periodo y modo de notificación
+  Checking --> Dialog : El sistema avisa de un error en el periodo o en los usuarios
+  Checking --> Limits : El sistema los acepta y omite los pares que ya existen
+  Limits --> Dialog : El sistema avisa del límite que se superaría
+  Limits --> Saved : El sistema inserta los registros en una transacción y notifica
   Saved --> [*]
 
   note on link
-    Administrator: submits the dialog
-    System: validates, limits, saves, notifies
+    Administrador: envía el diálogo
+    Sistema: valida, limita, guarda, notifica
   end note
 }
 

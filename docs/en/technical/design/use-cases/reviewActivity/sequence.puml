@@ -4,13 +4,13 @@ skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
 actor "Administrator" as actor
-participant "activity.js" as js
-participant "get_delegation_activity" as service
+participant "Activity screen" as js
+participant "get_activity_list" as service
 participant "manager" as manager
 participant "Moodle log reader" as log
 
-actor -> js : filters
-js -> service : delegation, dates, component, action, page
+actor -> js : words or a period
+js -> service : delegation, dates, words, page
 service -> manager : get_delegation_activity_page(...)
 manager -> manager : get_log_reader()
 alt no SQL log store

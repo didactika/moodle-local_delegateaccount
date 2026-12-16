@@ -26,7 +26,7 @@ Each delegation moves through four statuses, and the status is calculated from i
 | <Badge text="Expired" variant="caution" /> | The end date has passed |
 | <Badge text="Revoked" variant="danger" /> | An administrator ended it. Revoked delegations are kept for the record |
 
-To give access again after a delegation expires, [edit the expired delegation](page:guides/manage-delegations) instead of creating a new one.
+To give access again after a delegation expires, [create it again](page:guides/create-delegations) or edit the period of the expired one. A new delegation keeps the session permissions of the one it replaces, and the old one stays in the history as expired.
 
 ## When a delegated session ends
 
@@ -34,7 +34,13 @@ Access is checked when the account is opened and again on every page while the d
 
 - the delegation expires;
 - the person loses the permission;
-- the account is suspended or deleted;
+- the account is suspended;
 - the account becomes a site administrator while that is protected (see [the security model](page:concepts/security-model)).
 
 Nothing depends on cron: start and end dates are checked each time, so delegations start and stop on time.
+
+Deleting an account revokes its delegations, whether it was the authorised user or the delegated account, and notifies nobody.
+
+## Which courses the session enters
+
+The delegated account decides it: the authorised user enters the courses that the account can enter, even if they are not enrolled in them themselves.

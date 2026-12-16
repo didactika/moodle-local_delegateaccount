@@ -6,17 +6,21 @@ hide empty description
 state "editSessionPermissions" as editSessionPermissions {
   state " " as Editor
   state " " as Validating
+  state " " as Confirming
   state " " as Saved
 
-  [*] --> Editor : Administrator opens the permissions
-  Editor --> Validating : Administrator sets capabilities and saves
-  Validating --> Editor : System rejects an unknown capability or permission
-  Validating --> Saved : System writes the overrides and triggers the event
+  [*] --> Editor : El administrador abre los permisos
+  Editor --> Validating : El administrador establece capacidades y guarda
+  Validating --> Editor : El sistema rechaza una capacidad o un permiso desconocidos
+  Validating --> Confirming : El sistema ve que se levanta una restricción del sitio
+  Confirming --> Saved : El administrador confirma
+  Confirming --> Editor : El administrador cancela
+  Validating --> Saved : El sistema escribe las excepciones y lanza el evento
   Saved --> [*]
 
   note on link
-    Administrator: saves the overrides
-    System: validates, writes, triggers session_permissions_updated
+    Administrador: guarda las excepciones
+    Sistema: valida, escribe, lanza session_permissions_updated
   end note
 }
 

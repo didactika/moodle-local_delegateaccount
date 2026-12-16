@@ -7,7 +7,7 @@ skinparam nodesep 60
 skinparam ranksep 70
 top to bottom direction
 
-package "Level 1 - Core" <<level1>> {
+package "Nivel 1 - Núcleo" <<level1>> {
   class Delegation {
     realuserid
     delegateduserid
@@ -18,7 +18,7 @@ package "Level 1 - Core" <<level1>> {
   }
 }
 
-package "Level 2 - Structural" <<level2>> {
+package "Nivel 2 - Estructural" <<level2>> {
   class AuthorisedUser
   class DelegatedAccount
   class SessionPermission {
@@ -27,22 +27,22 @@ package "Level 2 - Structural" <<level2>> {
   }
 }
 
-package "Level 3 - Detail" <<level3>> {
+package "Nivel 3 - Detalle" <<level3>> {
   class DelegatedSession
   class Notification
 }
 
-package "Level 4 - Support" <<level4>> {
+package "Nivel 4 - Soporte" <<level4>> {
   class SiteLimits
   class ActivityRecord
 }
 
-AuthorisedUser "1" -down- "0..*" Delegation : holds
-DelegatedAccount "1" -down- "0..*" Delegation : is opened through
-Delegation "1" o-down- "0..*" SessionPermission : narrows or widens
-Delegation "1" o-down- "0..*" DelegatedSession : is used in
-Delegation "1" o-down- "0..*" Notification : announces
-DelegatedSession "1" -down- "0..*" ActivityRecord : leaves
-SiteLimits ..> Delegation : bounds
+AuthorisedUser "1" -down- "0..*" Delegation : tiene
+DelegatedAccount "1" -down- "0..*" Delegation : se abre por
+Delegation "1" o-down- "0..*" SessionPermission : restringe o amplía
+Delegation "1" o-down- "0..*" DelegatedSession : se usa en
+Delegation "1" o-down- "0..*" Notification : anuncia
+DelegatedSession "1" -down- "0..*" ActivityRecord : deja
+SiteLimits ..> Delegation : acota
 
 @enduml
