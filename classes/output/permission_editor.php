@@ -36,9 +36,8 @@ class permission_editor extends component {
      */
     public function __construct(int $delegationid) {
         parent::__construct('PermissionEditor', [
-            'id' => \html_writer::random_id('lda-permissions'),
             'delegationid' => $delegationid,
             'site' => $delegationid === session_capabilities::SITE,
-        ]);
+        ], true);
     }
 }

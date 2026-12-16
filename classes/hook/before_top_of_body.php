@@ -16,7 +16,9 @@
 
 namespace local_delegateaccount\hook;
 
+use local_delegateaccount\environment;
 use local_delegateaccount\manager;
+use local_delegateaccount\output\component;
 
 /**
  * Prepares the delegated-account user-menu submenu before body output.
@@ -37,11 +39,10 @@ final class before_top_of_body {
         global $USER;
 
         if (
+            !environment::ready() ||
             !isloggedin() ||
             isguestuser() ||
             \core\session\manager::is_loggedinas() ||
-            // Moodle runs the hooks of a plugin that is on disk but not installed yet, when the capability does not exist.
-            !get_capability_info('local/delegateaccount:use') ||
             !has_capability('local/delegateaccount:use', \context_system::instance())
         ) {
             return;
@@ -50,7 +51,13 @@ final class before_top_of_body {
         $configuredlimit = get_config('local_delegateaccount', 'usermenulimit');
         $limit = $configuredlimit === false ? 10 : max(0, (int)$configuredlimit);
         $querylimit = $limit > 0 ? $limit + 1 : 0;
-        $accounts = array_values(manager::get_delegated_accounts_for_user((int)$USER->id, $querylimit));
+        try {
+            $accounts = array_values(manager::get_delegated_accounts_for_user((int)$USER->id, $querylimit));
+        } catch (\dml_exception $exception) {
+            // The menu never takes the page down.
+            debugging('Delegated accounts of the user menu not read: ' . $exception->getMessage(), DEBUG_DEVELOPER);
+            return;
+        }
         if (!$accounts) {
             return;
         }
@@ -81,8 +88,7 @@ final class before_top_of_body {
             'viewallurl' => (new \moodle_url('/local/delegateaccount/pages/accounts.php'))->out(false),
             'viewalllabel' => get_string('view_all_delegated_accounts', 'local_delegateaccount'),
         ]);
-        $hook->add_html('<template data-region="local-delegateaccount-usermenu-source">' . $html . '</template>');
         // The React component local_delegateaccount/UserMenu moves the submenu into the carousel of the user menu.
-        $hook->add_html($hook->renderer->render(new \local_delegateaccount\output\component('UserMenu', ['html' => $html], false)));
+        $hook->add_html($hook->renderer->render(new component('UserMenu', ['html' => $html])));
     }
 }

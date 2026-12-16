@@ -82,80 +82,11 @@ class admin_setting_messagechooser extends \admin_setting_configselect {
      * @return string HTML of the setting.
      */
     public function output_html($data, $query = '') {
-        global $PAGE;
+        global $OUTPUT;
 
-        // One script serves both menus.
-        if ($this->name === 'messagevariant') {
-            $PAGE->requires->js_amd_inline(self::get_script());
-        }
+        // One React component, local_delegateaccount/MessageChooser, serves both menus.
+        $chooser = $this->name === 'messagevariant' ? $OUTPUT->render(new output\component('MessageChooser')) : '';
 
-        return parent::output_html($data, $query);
-    }
-
-    /**
-     * Returns the script that shows the chosen subject and message and hides the others.
-     *
-     * The messages are hidden too when the site never notifies, as the menus are. The browser tab remembers the choice, so the
-     * page shows the same message after it is saved, and choosing is not an unsaved change of the form.
-     *
-     * @return string JavaScript.
-     */
-    private static function get_script(): string {
-        return <<<'JS'
-(function() {
-    var form = document.getElementById('adminsettings');
-    if (!form) {
-        return;
-    }
-    var field = function(name) {
-        return form.querySelector('[name="s_local_delegateaccount_' + name + '"]');
-    };
-    var variant = field('messagevariant');
-    var language = field('messagelanguage');
-    var policy = field('notificationpolicy');
-    var pattern = /^admin-notification(?:subject|template)_(granted|revoked)_(authorised|target)_([a-z0-9_]+)$/;
-    var rows = Array.prototype.filter.call(form.querySelectorAll('[id^="admin-notification"]'), function(row) {
-        return pattern.test(row.id);
-    });
-    var update = function() {
-        rows.forEach(function(row) {
-            var match = row.id.match(pattern);
-            var show = (!policy || policy.value !== 'never') && variant !== null && language !== null &&
-                variant.value === match[1] + '_' + match[2] && language.value === match[3];
-            row.classList.toggle('d-none', !show);
-        });
-    };
-    [variant, language].forEach(function(menu) {
-        if (!menu) {
-            return;
-        }
-        menu.classList.add('ignoredirty');
-        // The storage of the browser may be disabled.
-        try {
-            var chosen = window.sessionStorage.getItem(menu.name);
-            if (Array.prototype.some.call(menu.options, function(option) {
-                return option.value === chosen;
-            })) {
-                menu.value = chosen;
-            }
-        } catch (error) {
-            // The page starts with the first choice.
-        }
-        menu.addEventListener('change', function() {
-            try {
-                window.sessionStorage.setItem(menu.name, menu.value);
-            } catch (error) {
-                // The choice is not remembered.
-            }
-        });
-    });
-    [variant, language, policy].forEach(function(element) {
-        if (element) {
-            element.addEventListener('change', update);
-        }
-    });
-    update();
-})();
-JS;
+        return parent::output_html($data, $query) . $chooser;
     }
 }

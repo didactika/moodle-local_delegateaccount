@@ -47,15 +47,13 @@ $PAGE->navbar->add(fullname($realuser), $url);
 
 $authorised = manager::can_use_delegated_accounts($realuserid);
 // The list runs its web service for its first rows, which sets up the page, so it comes before the header.
-$list = page::delegation_list($realuserid, 'lda-delegations');
+$list = page::render('DelegationList', page::delegation_list($realuserid));
 
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_delegateaccount/delegations/page', [
     'user' => exporter::user($realuser) + ['size' => 50],
     'authorised' => $authorised,
-    'cancreate' => $authorised && permission::has(permission::CREATE),
     'create' => $authorised && permission::has(permission::CREATE) ? page::create_button($realuserid) : '',
-    'realuserid' => $realuserid,
     'list' => $list,
 ]);
 echo $OUTPUT->footer();

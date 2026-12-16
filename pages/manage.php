@@ -67,7 +67,8 @@ foreach (
             ? get_string('all_delegations_description', 'local_delegateaccount')
             : get_string('manage_' . $key . '_users_description', 'local_delegateaccount'),
         'helpicon' => $key === listing::SCOPE_AUTHORISED ? manager::get_role_setup_help_icon() : '',
-        'list' => $key === 'delegations' ? page::delegation_list(0, 'lda-delegations') : page::people_list($key, 'lda-people'),
+        'people' => $key === 'delegations' ? null : page::people_list($key),
+        'delegations' => $key === 'delegations' ? page::delegation_list(0) : null,
     ];
 }
 
@@ -76,11 +77,9 @@ $context = [
     'settingsurl' => has_capability('moodle/site:config', context_system::instance())
         ? (new moodle_url('/admin/settings.php', ['section' => 'local_delegateaccount_settings']))->out(false)
         : '',
-    'tabs' => $tabs,
+    'lists' => page::render('ManageTabs', ['label' => get_string('manage_accounts', 'local_delegateaccount'), 'tabs' => $tabs]),
 ];
-
 
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_delegateaccount/manage/page', $context);
-echo page::tab_scroll();
 echo $OUTPUT->footer();

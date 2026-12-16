@@ -1,0 +1,10 @@
+import{useId as N}from"react";import w from"./Icon";import _ from"./SelectMenu";import{fitPageSizes as h,pageRange as S}from"../common/paging";import y from"../hooks/useText";import{jsx as n,jsxs as i}from"react/jsx-runtime";/**
+ * This file is part of Moodle - https://moodle.org/
+ * Moodle is free software under the GNU General Public License, version 3 or later.
+ *
+ * The foot of a list: the rows per page, which rows are shown and the arrows.
+ *
+ * @module     local_delegateaccount/components/Pager
+ * @copyright  2026 Didactika.org
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */function k({page:t,perpage:l,total:r,onChange:s}){const e=y(),g=N(),{from:c,to:d,lastpage:o}=S(t,l,r),{sizes:m,shown:b}=h(l,r),u=[{action:"first",icon:"t/angles-left",label:e("core:firstpage"),target:0,disabled:t===0},{action:"prev",icon:"i/previous",label:e("previous_page"),target:t-1,disabled:t===0},{action:"next",icon:"i/next",label:e("next_page"),target:t+1,disabled:t>=o},{action:"last",icon:"t/angles-right",label:e("core:lastpage"),target:o,disabled:t>=o}];return n("div",{className:"table-foot","data-region":"foot",children:i("div",{"data-region":"pager",className:"d-flex flex-wrap align-items-center justify-content-between gap-3",children:[i("div",{className:"d-flex align-items-center gap-2",children:[n("label",{htmlFor:g,children:e("rows_per_page")}),n(_,{id:g,className:"form-select-sm",region:"perpage",label:e("rows_per_page"),value:String(b),options:m.map(a=>({value:String(a),label:a?String(a):e("core:all")})),onChange:a=>s({perpage:Number(a),page:0})})]}),i("div",{className:"d-flex flex-wrap align-items-center gap-3",children:[n("span",{className:"text-nowrap",role:"status","data-region":"range",children:e("pager_range",{from:c,to:d,total:r})}),n("div",{className:"btn-group",role:"group","aria-label":e("core:pagedcontentnavigation"),children:u.map(({action:a,icon:f,label:p,target:v,disabled:x})=>n("button",{type:"button",className:"btn btn-outline-secondary btn-sm btn-icon","data-action":a,title:p,"aria-label":p,disabled:x,onClick:()=>s({page:v}),children:n(w,{name:f})},a))})]})]})})}export{k as default};
