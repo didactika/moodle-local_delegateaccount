@@ -18,7 +18,7 @@
     @template local_delegateaccount/accounts/page
 
     The accounts a person may open now. The React component local_delegateaccount/MyAccounts draws them as cards, with their
-    search.
+    search. The guided tour of the page points at the cards by the id of the list.
 
     @copyright  2026 Didactika.org
     @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -35,5 +35,5 @@
             <p class="text-muted mb-0">{{#str}}my_accounts_subtitle, local_delegateaccount{{/str}}</p>
         </div>
     </header>
-    {{{list}}}
+    <div id="lda-accounts">{{{list}}}</div>
 </div>
