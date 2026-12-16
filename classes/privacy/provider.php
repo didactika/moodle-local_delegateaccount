@@ -49,6 +49,7 @@ class provider implements
             'timecreated' => 'privacy:metadata:local_delegateaccount:timecreated',
             'timestart' => 'privacy:metadata:local_delegateaccount:timestart',
             'timeend' => 'privacy:metadata:local_delegateaccount:timeend',
+            'timelastused' => 'privacy:metadata:local_delegateaccount:timelastused',
             'timemodified' => 'privacy:metadata:local_delegateaccount:timemodified',
             'usermodified' => 'privacy:metadata:local_delegateaccount:usermodified',
             'timerevoked' => 'privacy:metadata:local_delegateaccount:timerevoked',
@@ -213,6 +214,8 @@ class provider implements
                     'timecreated' => transform::datetime((int) $record->timecreated),
                     'timestart' => transform::datetime((int) $record->timestart),
                     'timeend' => (int) $record->timeend > 0 ? transform::datetime((int) $record->timeend) : null,
+                    'timelastused' => (int) $record->timelastused > 0 ?
+                        transform::datetime((int) $record->timelastused) : null,
                     'timemodified' => transform::datetime((int) $record->timemodified),
                     'timerevoked' => (int) $record->timerevoked > 0 ?
                         transform::datetime((int) $record->timerevoked) : null,

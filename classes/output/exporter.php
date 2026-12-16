@@ -148,7 +148,7 @@ final class exporter {
         $status = manager::get_delegation_status($row);
         $open = $status !== manager::STATUS_REVOKED;
         $end = manager::get_delegation_display_end($row);
-        $lastaccess = manager::get_last_delegated_access($row);
+        $lastaccess = (int)$row->timelastused;
         $params = ['realuserid' => (int)$row->realuserid, 'delegationid' => (int)$row->id];
         $pair = (object)['authoriseduser' => $real['fullname'], 'delegateduser' => $delegated['fullname']];
         // The account opens the delegation; the authorised user opens the list of their delegations.

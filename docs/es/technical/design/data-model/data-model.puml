@@ -24,6 +24,7 @@ entity "local_delegateaccount" as delegation {
   activekey : int
   notificationmode : char(10)
   timenotified : int
+  timelastused : int
 }
 
 entity "local_delegateaccount_caps" as caps {

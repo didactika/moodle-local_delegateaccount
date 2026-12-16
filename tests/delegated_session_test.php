@@ -361,6 +361,29 @@ final class delegated_session_test extends \advanced_testcase {
     }
 
     /**
+     * Using the account keeps when it was, at most once a minute.
+     */
+    public function test_record_use(): void {
+        global $DB, $USER;
+
+        $id = manager::get_current_delegation_id((int)$this->realuser->id, (int)$this->target->id);
+        $used = fn(): int => (int)$DB->get_field('local_delegateaccount', 'timelastused', ['id' => $id]);
+        manager::record_use();
+        $this->assertSame(0, $used());
+
+        $this->start_session();
+        $this->assertGreaterThan(0, $used());
+
+        $DB->set_field('local_delegateaccount', 'timelastused', 1, ['id' => $id]);
+        manager::record_use();
+        $this->assertSame(1, $used());
+
+        $USER->local_delegateaccount_used -= MINSECS;
+        manager::record_use();
+        $this->assertGreaterThan(1, $used());
+    }
+
+    /**
      * Opens the delegated account as the authorised user.
      */
     private function start_session(): void {

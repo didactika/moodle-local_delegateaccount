@@ -275,6 +275,7 @@ $string['privacy:metadata:local_delegateaccount:notificationmode'] = 'La decisio
 $string['privacy:metadata:local_delegateaccount:realuserid'] = 'L\'utente che può accedere a un account delegato.';
 $string['privacy:metadata:local_delegateaccount:timecreated'] = 'Il momento in cui la delega è stata creata.';
 $string['privacy:metadata:local_delegateaccount:timeend'] = 'Il momento in cui la delega scade.';
+$string['privacy:metadata:local_delegateaccount:timelastused'] = 'Il momento in cui l\'account è stato usato l\'ultima volta tramite la delega.';
 $string['privacy:metadata:local_delegateaccount:timemodified'] = 'Il momento in cui la delega è stata modificata l\'ultima volta.';
 $string['privacy:metadata:local_delegateaccount:timerevoked'] = 'Il momento in cui la delega è stata revocata.';
 $string['privacy:metadata:local_delegateaccount:timestart'] = 'Il momento in cui la delega diventa attiva.';
