@@ -2044,7 +2044,7 @@ a[data-carousel-target-id=carousel-item-delegatedaccounts][data-flexitour=highli
 }
 
 body:has(#carousel-item-delegatedaccounts, template[data-region=local-delegateaccount-usermenu-source]):has(#user-menu-toggle[data-flexitour=highlight],
-a[data-carousel-target-id=carousel-item-delegatedaccounts][data-flexitour=highlight]) span[data-flexitour=container] .modal-footer {
+a[data-carousel-target-id=carousel-item-delegatedaccounts][data-flexitour=highlight]) span[data-flexitour=container] [data-role=next] {
     display: none;
 }
 
