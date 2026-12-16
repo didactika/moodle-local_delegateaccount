@@ -1404,6 +1404,42 @@
     margin-inline-start: 0.25rem;
 }
 
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table :is(th, td):first-child,
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table :is(th, td).table-select + :is(th, td) {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background-color: var(--dd-surface);
+}
+
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table :is(th, td).table-select + :is(th, td) {
+    inset-inline-start: 2.75rem;
+}
+
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table thead th:first-child,
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table thead th.table-select + th {
+    z-index: 2;
+}
+
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table tbody tr.table-active > :is(th, td) {
+    background-color: var(--dd-primary-soft);
+}
+
+@media (max-width: 1199.98px) {
+
+    :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table :is(th, td):first-child:not(.table-select),
+    :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table :is(th, td).table-select + :is(th, td) {
+        box-shadow: inset -1px 0 0 var(--dd-hairline);
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+
+    :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-table=delegations] {
+        --dd-table-min: 68rem;
+    }
+}
+
 @media (max-width: 767.98px) {
 
     :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=tablewrap] {
@@ -1420,32 +1456,13 @@
 
     :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table :is(th, td):first-child,
     :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table :is(th, td).table-select + :is(th, td) {
-        position: sticky;
-        inset-inline-start: 0;
-        z-index: 1;
         max-width: 12rem;
         overflow: hidden;
-        background-color: var(--dd-surface);
-        box-shadow: inset -1px 0 0 var(--dd-hairline);
         text-overflow: ellipsis;
     }
 
-    :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table :is(th, td).table-select {
-        box-shadow: none;
-    }
-
     :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table :is(th, td).table-select + :is(th, td) {
-        inset-inline-start: 2.75rem;
         padding-inline-start: 0.5rem;
-    }
-
-    :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table thead th:first-child,
-    :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table thead th.table-select + th {
-        z-index: 2;
-    }
-
-    :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table tbody tr.table-active > :is(th, td) {
-        background-color: var(--dd-primary-soft);
     }
 
     :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=tablewrap] .table col[data-column=name] {
