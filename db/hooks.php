@@ -28,6 +28,8 @@ $callbacks = [
     [
         'hook' => \core\hook\after_config::class,
         'callback' => [\local_delegateaccount\hook\after_config::class, 'execute'],
+        // Before the other plugins, so that what they check here already has the permissions of a delegated session.
+        'priority' => 1000,
     ],
     [
         'hook' => \core_user\hook\extend_user_menu::class,
