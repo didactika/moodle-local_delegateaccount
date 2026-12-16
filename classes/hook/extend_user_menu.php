@@ -16,6 +16,9 @@
 
 namespace local_delegateaccount\hook;
 
+use local_delegateaccount\environment;
+use local_delegateaccount\manager;
+
 /**
  * Adds active delegated accounts through Moodle's supported user-menu hook.
  *
@@ -32,19 +35,23 @@ final class extend_user_menu {
     public static function execute(\core_user\hook\extend_user_menu $hook): void {
         global $USER;
 
-        if (!isloggedin() || isguestuser() || \core\session\manager::is_loggedinas()) {
-            return;
-        }
-
-        // Moodle runs the hooks of a plugin that is on disk but not installed yet, when the capability does not exist.
         if (
-            !get_capability_info('local/delegateaccount:use') ||
+            !environment::ready() ||
+            !isloggedin() ||
+            isguestuser() ||
+            \core\session\manager::is_loggedinas() ||
             !has_capability('local/delegateaccount:use', \context_system::instance())
         ) {
             return;
         }
 
-        if (!\local_delegateaccount\manager::get_delegated_accounts_for_user((int)$USER->id, 1)) {
+        try {
+            if (!manager::get_delegated_accounts_for_user((int)$USER->id, 1)) {
+                return;
+            }
+        } catch (\dml_exception $exception) {
+            // The menu never takes the page down.
+            debugging('Delegated accounts of the user menu not read: ' . $exception->getMessage(), DEBUG_DEVELOPER);
             return;
         }
 

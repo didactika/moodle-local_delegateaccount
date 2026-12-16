@@ -30,7 +30,9 @@ final class observer {
      * @param \core\event\base $event A role assignment, unassignment or permission change.
      */
     public static function access_changed(\core\event\base $event): void {
-        session_capabilities::refresh();
+        if (environment::installed()) {
+            session_capabilities::refresh();
+        }
     }
 
     /**
@@ -39,6 +41,8 @@ final class observer {
      * @param \core\event\user_deleted $event The deletion.
      */
     public static function user_deleted(\core\event\user_deleted $event): void {
-        manager::revoke_delegations_of_user((int)$event->objectid);
+        if (environment::installed()) {
+            manager::revoke_delegations_of_user((int)$event->objectid);
+        }
     }
 }

@@ -16,6 +16,7 @@
 
 namespace local_delegateaccount\hook;
 
+use local_delegateaccount\environment;
 use local_delegateaccount\manager;
 use local_delegateaccount\session_capabilities;
 
@@ -36,9 +37,9 @@ final class after_config {
      * @param \core\hook\after_config $hook Configuration hook.
      */
     public static function execute(\core\hook\after_config $hook): void {
-        global $CFG, $SCRIPT;
+        global $SCRIPT;
 
-        if (CLI_SCRIPT || during_initial_install() || !empty($CFG->upgraderunning)) {
+        if (CLI_SCRIPT || !environment::installed()) {
             return;
         }
 
@@ -63,6 +64,7 @@ final class after_config {
             return;
         }
 
+        // A failure here is not caught: it only reaches delegated sessions, which must not go on without their restrictions.
         session_capabilities::apply();
     }
 }

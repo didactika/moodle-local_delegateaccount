@@ -132,7 +132,8 @@ The screens are React 19 components written in TypeScript, mounted by Moodle's o
 in `js/esm/build`; rebuild it with `npx grunt esm` from the root of Moodle and check the types with
 `npx tsc --project public/local/delegateaccount/tsconfig.json`. The styles are nested SCSS (`styles.scss` and `scss/`),
 compiled into `styles.css` by `node tools/build-styles.mjs /path/to/moodle`. Each component can be overridden with the
-swizzle mechanism of Moodle 5.3 (`js/esm/src/swizzle.json`). The forms that create and edit delegations stay Moodle forms.
+swizzle mechanism of Moodle 5.3 (`js/esm/src/swizzle.json`). The Jest tests are in `js/esm/tests`; run them with
+`npx jest public/local/delegateaccount`. The forms that create and edit delegations stay Moodle forms.
 
 ## Configuration
 
@@ -227,6 +228,7 @@ None. Start and end dates are checked each time an account is opened and on ever
 | **Delegated accounts** is missing from the user menu | The person has no active delegation, does not hold the permission, or is already logged in as someone else |
 | "Delegated session ended" appears | The delegation was revoked or expired, the person lost the permission, or the account became unavailable while it was in use |
 | The activity report is empty | Nothing was done through that delegation yet, no SQL log store is enabled, or the events are anonymous and you cannot view anonymous events |
+| The site does not load after the files of the plugin are updated | Finish the upgrade from the server with `php admin/cli/upgrade.php`. If a page still fails, turn off the hook that fails with `$CFG->hooks_callback_overrides` in `config.php`, as [Moodle explains](https://moodledev.io/docs/apis/core/hooks#overriding-callbacks), and report it |
 | Nobody receives notifications | The notification policy is **Never notify**, **Do not send a notification** was chosen, or the recipients disabled these notifications in their preferences |
 
 ## Getting help
