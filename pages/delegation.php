@@ -18,18 +18,18 @@
  * One delegation in depth: its details and history, and the permission overrides of the sessions it opens.
  *
  * @package    local_delegateaccount
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require_once(__DIR__ . '/../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
 use local_delegateaccount\manager;
+use local_delegateaccount\output\component;
 use local_delegateaccount\output\exporter;
-use local_delegateaccount\output\permission_editor;
 use local_delegateaccount\output\page;
+use local_delegateaccount\output\permission_editor;
 use local_delegateaccount\permission;
 use local_delegateaccount\session_capabilities;
 
@@ -104,7 +104,7 @@ foreach (['summary' => 'delegation_summary', 'permissions' => 'session_permissio
         ))
             ->out(false),
         'active' => $key === $tab,
-        'count' => $key === 'permissions' ? $overrides : 0,
+        'badge' => $key === 'permissions' ? $OUTPUT->render(new component('OverridesBadge', ['count' => $overrides])) : '',
     ];
 }
 
@@ -119,26 +119,17 @@ $tones = [
     manager::STATUS_REVOKED => 'secondary',
 ];
 
-
 $editor = $tab === 'permissions' ? $OUTPUT->render(new permission_editor($delegationid)) : '';
-
 
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_delegateaccount/delegation/page', [
-    'id' => $delegationid,
-    'realuserid' => $realuserid,
     'label' => $label,
     'statuslabel' => get_string('delegation_status_' . $status, 'local_delegateaccount'),
     'statustone' => $tones[$status],
     'realuser' => $real,
     'headuser' => $delegated + ['size' => 50],
     'delegateduser' => $delegated,
-    'canupdate' => $open && permission::has(permission::UPDATE),
-    'canrevoke' => $open && permission::has(permission::REVOKE),
-    'activityurl' => permission::has(permission::VIEWACTIVITY)
-        ? (new moodle_url('/local/delegateaccount/pages/activity.php', $params))->out(false)
-        : '',
-    'actions' => \local_delegateaccount\output\page::render('DelegationActions', [
+    'actions' => page::render('DelegationActions', [
         'delegationid' => $delegationid,
         'realuserid' => $realuserid,
         'canupdate' => $open && permission::has(permission::UPDATE),
@@ -169,5 +160,4 @@ echo $OUTPUT->render_from_template('local_delegateaccount/delegation/page', [
     'history' => $history,
     'editor' => $editor,
 ]);
-echo page::tab_scroll();
 echo $OUTPUT->footer();

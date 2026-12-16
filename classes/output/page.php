@@ -23,42 +23,38 @@ use local_delegateaccount\external\list_service;
 use local_delegateaccount\permission;
 
 /**
- * The parts the pages of the plugin are made of: each list, drawn by its React component with what it may do.
+ * The parts the pages of the plugin are made of: what each list starts from and may do, and the components that draw them.
  *
  * @package    local_delegateaccount
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class page {
     /**
-     * The list of people of the management page.
+     * What the list of people of the management page starts from.
      *
      * @param string $scope authorised or historical.
-     * @param string $id Identifier of the element of the list.
-     * @return string HTML.
+     * @return array Properties of local_delegateaccount/PeopleList.
      */
-    public static function people_list(string $scope, string $id): string {
-        return self::render('PeopleList', [
-            'id' => $id,
+    public static function people_list(string $scope): array {
+        return [
             'scope' => $scope,
             'initial' => self::first(get_user_list::class, ['scope' => $scope]),
-        ]);
+        ];
     }
 
     /**
-     * A list of delegations, of one person or of everyone.
+     * What a list of delegations, of one person or of everyone, starts from and may do.
      *
      * @param int $realuserid The authorised user, or zero for everyone.
-     * @param string $id Identifier of the element of the list.
-     * @return string HTML.
+     * @return array Properties of local_delegateaccount/DelegationList.
      */
-    public static function delegation_list(int $realuserid, string $id): string {
+    public static function delegation_list(int $realuserid): array {
         $canupdate = permission::has(permission::UPDATE);
         $canrevoke = permission::has(permission::REVOKE);
         $canpermissions = has_capability(list_service::MANAGE_PERMISSIONS, \context_system::instance());
 
-        return self::render('DelegationList', [
-            'id' => $id,
+        return [
             'realuserid' => $realuserid,
             // On the page of one person the list opens with every status, so nothing of theirs is hidden at first.
             'status' => $realuserid > 0 ? '' : 'active',
@@ -71,7 +67,7 @@ final class page {
                 'status' => $realuserid > 0 ? '' : 'active',
                 'search' => '',
             ]]),
-        ]);
+        ];
     }
 
     /**
@@ -100,18 +96,7 @@ final class page {
     }
 
     /**
-     * Brings the open tab of a row of tabs to the middle of the row when the row scrolls sideways, on a narrow screen.
-     *
-     * @return string HTML.
-     */
-    public static function tab_scroll(): string {
-        global $OUTPUT;
-
-        return $OUTPUT->render(new component('TabScroll', [], false));
-    }
-
-    /**
-     * Draws one React component of the plugin.
+     * Draws one React component of the plugin, with the icons it needs.
      *
      * @param string $name Name of the component.
      * @param array $props Its properties.
@@ -120,6 +105,6 @@ final class page {
     public static function render(string $name, array $props): string {
         global $OUTPUT;
 
-        return $OUTPUT->render(new component($name, $props));
+        return $OUTPUT->render(new component($name, $props, true));
     }
 }

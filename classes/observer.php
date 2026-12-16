@@ -1,5 +1,5 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of Moodle - https://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -12,7 +12,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 namespace local_delegateaccount;
 
@@ -21,7 +21,7 @@ namespace local_delegateaccount;
  *
  * @package    local_delegateaccount
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class observer {
     /**
@@ -30,7 +30,9 @@ final class observer {
      * @param \core\event\base $event A role assignment, unassignment or permission change.
      */
     public static function access_changed(\core\event\base $event): void {
-        session_capabilities::refresh();
+        if (environment::installed()) {
+            session_capabilities::refresh();
+        }
     }
 
     /**
@@ -39,6 +41,8 @@ final class observer {
      * @param \core\event\user_deleted $event The deletion.
      */
     public static function user_deleted(\core\event\user_deleted $event): void {
-        manager::revoke_delegations_of_user((int)$event->objectid);
+        if (environment::installed()) {
+            manager::revoke_delegations_of_user((int)$event->objectid);
+        }
     }
 }

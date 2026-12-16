@@ -18,12 +18,15 @@
  * The accounts the current person may open now.
  *
  * @package    local_delegateaccount
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require_once(__DIR__ . '/../../../config.php');
+
+use local_delegateaccount\local\listing;
+use local_delegateaccount\output\exporter;
+use local_delegateaccount\output\page;
 
 require_login();
 require_capability('local/delegateaccount:use', context_system::instance());
@@ -35,19 +38,17 @@ $PAGE->set_url($url);
 $PAGE->set_title($title);
 $PAGE->set_heading($title);
 
-
 // The first page is drawn here, so the cards are there when the page opens; the script takes over from it.
-$first = \local_delegateaccount\local\listing::my_accounts((int)$USER->id, '', 0, 12);
+$first = listing::my_accounts((int)$USER->id, '', 0, 12);
 $rows = \core\session\manager::is_loggedinas() ? [] : array_map(
-    fn(\stdClass $row): array => \local_delegateaccount\output\exporter::account_row($row),
+    fn(\stdClass $row): array => exporter::account_row($row),
     $first['rows']
 );
 $total = \core\session\manager::is_loggedinas() ? 0 : $first['total'];
 
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_delegateaccount/accounts/page', [
-    'list' => \local_delegateaccount\output\page::render('MyAccounts', [
-        'id' => 'lda-accounts',
+    'list' => page::render('MyAccounts', [
         'initial' => ['total' => $total, 'rows' => $rows],
     ]),
 ]);
