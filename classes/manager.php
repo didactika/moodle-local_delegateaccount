@@ -1267,7 +1267,7 @@ class manager {
      * @return array|null The string identifier and its parameter, or null when the period is allowed.
      */
     private static function get_period_problem(int $timestart, int $timeend): ?array {
-        if ($timeend > 0 && $timeend <= $timestart) {
+        if ($timeend !== 0 && $timeend <= $timestart) {
             return ['error_invalidperiod', null];
         }
         if ($timeend === 0 && !self::get_config_bool('allowopenended', true)) {
