@@ -13,6 +13,13 @@ import type {RenderResult} from '@testing-library/react';
 import type {ReactElement} from 'react';
 import type {Capability, DelegationRow, Person} from '../src/types';
 
+// The browser of the tests draws nothing, so it has no observer of sizes.
+globalThis.ResizeObserver = class {
+    observe(): void {}
+    unobserve(): void {}
+    disconnect(): void {}
+};
+
 /**
  * The text the components get for a string of the plugin, which no test resolves.
  *

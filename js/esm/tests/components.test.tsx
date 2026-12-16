@@ -13,6 +13,7 @@ import OverridesBadge from '../src/OverridesBadge';
 import {isShown} from '../src/MessageChooser';
 import {notifyPermissionsSaved} from '../src/common/events';
 import Icon, {Icons} from '../src/components/Icon';
+import ListBox from '../src/components/ListBox';
 import {narrow} from '../src/components/OptionList';
 import Pager from '../src/components/Pager';
 import PermissionOptions from '../src/components/PermissionOptions';
@@ -64,6 +65,33 @@ describe('PermissionOptions', () => {
         expect(onChange).toHaveBeenLastCalledWith(-1);
         expect(screen.getByRole('radio', {name: 'Prevent'})).toHaveFocus();
         expect(screen.getByRole('radio', {name: 'Not set'})).toHaveAttribute('aria-checked', 'true');
+    });
+});
+
+describe('ListBox', () => {
+    const measure = async(top: number, bottom: number, card: number): Promise<string> => {
+        jest.spyOn(HTMLElement.prototype, 'offsetParent', 'get').mockReturnValue(document.body);
+        jest.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function(this: Element) {
+            return {top, bottom: this.classList.contains('card') ? card : bottom} as DOMRect;
+        });
+        await mount(<Screen icons={{}}><div className="card">
+            <ListBox busy={false} error={null} onRetry={jest.fn()} isEmpty={false} empty={{icon: '', title: '', message: ''}}>
+                <p>Rows</p>
+            </ListBox>
+        </div></Screen>);
+        const height = (document.querySelector('[data-region="tablewrap"]') as HTMLElement).style.getPropertyValue('--dd-table-h');
+        jest.restoreAllMocks();
+        return height;
+    };
+
+    it('takes what the window leaves it, less the pager', async() => {
+        window.innerHeight = 900;
+        expect(await measure(300, 700, 750)).toBe('526px');
+    });
+
+    it('is never shorter than 18rem', async() => {
+        window.innerHeight = 500;
+        expect(await measure(300, 700, 750)).toBe('288px');
     });
 });
 
