@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The pages of the site load while the files of the plugin are newer than its tables: the user menu waits for the upgrade to finish, and the controls of delegated sessions go on as soon as the plugin is installed.
+- The session permissions of a single delegation are announced in the singular, and the menus of the lists answer the keyboard without errors on Moodle 5.0 and later.
 
 ## [1.3.7-m405] - 2026-12-15
 

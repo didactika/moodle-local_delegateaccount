@@ -260,7 +260,7 @@ class BulkDialog {
             const {count} = await updatePermissions(args, confirmweaken);
             this.modal.destroy();
             await this.onApplied();
-            await toast(await getString('bulk_applied', 'local_delegateaccount', count));
+            await toast(await getString(count === 1 ? 'bulk_applied_one' : 'bulk_applied', 'local_delegateaccount', count));
         };
         this.save.disabled = true;
         alert.hidden = true;
@@ -289,10 +289,12 @@ class BulkDialog {
  * @returns {Promise<void>}
  */
 export const openBulkPermissions = async({selection, count, trigger, onApplied}) => {
+    const one = count === 1;
+    const component = 'local_delegateaccount';
     const [[title, save], body] = await Promise.all([
         getStrings([
-            {key: 'bulk_permissions_title', component: 'local_delegateaccount', param: count},
-            {key: 'apply_to_count', component: 'local_delegateaccount', param: count},
+            {key: one ? 'bulk_permissions_title_one' : 'bulk_permissions_title', component, param: count},
+            {key: one ? 'apply_to_one' : 'apply_to_count', component, param: count},
         ]),
         Templates.render('local_delegateaccount/permissions/bulk', {id: ID, copyonly: false}),
     ]);
