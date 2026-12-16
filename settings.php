@@ -88,12 +88,6 @@ if ($hassiteconfig) {
             get_string('protectprivilegedtargets_desc', 'local_delegateaccount'),
             1
         ));
-        $delegations->add(new admin_setting_configcheckbox(
-            'local_delegateaccount/realusercourseaccess',
-            get_string('realusercourseaccess', 'local_delegateaccount'),
-            get_string('realusercourseaccess_desc', 'local_delegateaccount'),
-            1
-        ));
         $delegations->add(new admin_setting_configtext(
             'local_delegateaccount/maxbulkoperations',
             get_string('maxbulkoperations', 'local_delegateaccount'),
@@ -166,8 +160,9 @@ if ($hassiteconfig) {
             'local_delegateaccount/testnotification',
         ];
 
-        // Messages: a subject and a message for each action, recipient and installed language. Two menus choose which of them
-        // the page shows, so that the page does not list them all at once. Empty fields use the built-in text.
+        // Messages: a subject and a message for each action, recipient and installed language. Two menus, which are not
+        // saved, choose which of them the page shows, so that it does not list them all at once. Empty fields use the built-in
+        // text.
         $messages->add(new admin_setting_heading(
             'local_delegateaccount/messagesheading',
             get_string('settings_messages', 'local_delegateaccount'),
@@ -201,7 +196,7 @@ if ($hassiteconfig) {
             'granted_authorised',
             $variants
         ));
-        $messages->add(new admin_setting_configselect(
+        $messages->add(new \local_delegateaccount\admin_setting_messagechooser(
             'local_delegateaccount/messagelanguage',
             get_string('messagelanguage', 'local_delegateaccount'),
             get_string('messagelanguage_desc', 'local_delegateaccount'),

@@ -110,7 +110,7 @@ The **Users without permission** tab lists people who still have delegations but
 
 ### 4. Use a delegated account
 
-People with active delegations see **Delegated accounts** in their user menu. Choosing an account opens it through Moodle's **Log in as** and goes to that account's Dashboard. When someone has more accounts than the menu shows, **View all delegated accounts** opens the **My delegated accounts** page.
+People with active delegations see **Delegated accounts** in their user menu. Choosing an account opens it through Moodle's **Log in as** and goes to that account's Dashboard. In it they enter the courses the account can enter, even if they are not enrolled in them themselves. When someone has more accounts than the menu shows, **View all delegated accounts** opens the **My delegated accounts** page.
 
 To stop working as the other account, log out. A delegated account cannot open another delegated account: log out first.
 
@@ -146,7 +146,6 @@ Settings are located at **Site administration > Plugins > Local plugins > Delega
 | Allow delegations with no end date | On | When off, every delegation needs an end date |
 | Maximum delegation duration | 0 | The longest a delegation can last, in days. Only shown and applied when **Allow delegations with no end date** is off. `0` means no limit |
 | Protect site administrator accounts | On | Site administrators cannot be delegated, and an existing delegation stops working if its account becomes an administrator |
-| Let authorised users enter the courses of the account | On | Moodle lets the person behind a "Log in as" session into a course only when that person is enrolled in it, can view it or is a site administrator, and otherwise shows *Sorry, but you can not enter this course as ...*. When on, an authorised user enters the same courses as the delegated account while the delegated session lasts. Nothing is stored, and outside the session they keep their own permissions |
 | Maximum records per bulk action | 100 | How many delegations one bulk action can create, edit or revoke. Enter `0` for no limit |
 | Delegated accounts shown in the user menu | 10 | Accounts listed in the user menu before **View all delegated accounts**. Enter `0` to list them all |
 
