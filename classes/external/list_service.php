@@ -73,7 +73,7 @@ abstract class list_service extends delegation_service {
         return new external_single_structure([
             'id' => new external_value(PARAM_INT, 'User identifier.'),
             'fullname' => new external_value(PARAM_TEXT, 'Full name.'),
-            'email' => new external_value(PARAM_RAW, 'Email address, when it may be shown.'),
+            'email' => new external_value(PARAM_TEXT, 'Email address, when it may be shown.'),
             'hasimage' => new external_value(PARAM_BOOL, 'Whether the person has a picture.'),
             'imageurl' => new external_value(PARAM_URL, 'Address of the picture, or empty.'),
             'initials' => new external_value(PARAM_TEXT, 'Initials shown when there is no picture.'),
