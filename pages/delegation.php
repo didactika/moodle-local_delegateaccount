@@ -108,7 +108,7 @@ foreach (['summary' => 'delegation_summary', 'permissions' => 'session_permissio
 }
 
 $real = exporter::user($realuser);
-$real['url'] = (new moodle_url('/local/delegateaccount/pages/delegations.php', ['realuserid' => $realuserid]))->out(false);
+$real['url'] = $real['profileurl'];
 $delegated = exporter::user($delegateduser);
 $delegated['url'] = $delegated['profileurl'];
 $tones = [
