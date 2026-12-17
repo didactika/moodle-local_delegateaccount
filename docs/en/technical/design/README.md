@@ -37,6 +37,9 @@ Every list (the authorised users, the delegations, the accounts of a person and 
 | Lines | The box always keeps the room of its scrollbar, so the columns do not move when the rows outgrow it, and the last row keeps its line. | `scss/_tables.scss` |
 | Columns | Each column says what it holds (a name, a status, a date, the actions) and takes the width of that kind, from the first paint and while the rows load. | `scss/_tables.scss` |
 | Pager | Rows per page offers the sizes smaller than the list, and All. | `js/esm/src/components/Pager.tsx` |
+| Sideways scroll | When the columns do not fit, the checkbox and the first column stay in view while the others scroll. | `scss/_tables.scss` |
+| Row actions | Every row draws the same buttons. The ones that cannot be used, because of the status of the delegation or the permissions of the person, are disabled, in grey and without a tooltip. | `js/esm/src/components/DelegationsTable.tsx` |
+| Tooltips | One listener shows the titles of the page in the tooltip of the theme. A text that is read whole has none. | `js/esm/src/common/tips.ts` |
 
 ## Data model
 
