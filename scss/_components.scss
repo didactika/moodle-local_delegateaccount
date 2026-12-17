@@ -120,21 +120,39 @@
         }
     }
 
-    // The people of a cell, overlapped, each one ringed in the colour of the surface.
+    // The people of a cell, overlapped, each one ringed in the colour of the surface. The one under the pointer rises over the rest.
     & [data-region="avatars"] {
         position: relative;
         display: inline-flex;
         align-items: center;
 
         & > * {
+            position: relative;
             display: flex;
             flex: none;
             border-radius: 50%;
             box-shadow: 0 0 0 2px var(--dd-surface);
+            transition: transform var(--dd-ease);
+
+            &:is(:hover, :focus-visible) {
+                z-index: 1;
+                transform: translateY(-0.25rem);
+            }
+
+            // The room it leaves under it still counts as the picture, so it does not shake with the pointer on its lower edge.
+            &:hover::after {
+                content: "";
+                position: absolute;
+                inset: 0 0 -0.25rem;
+            }
         }
 
         & > * + * {
             margin-inline-start: -0.5rem;
+        }
+
+        & > span {
+            cursor: default;
         }
 
         & :is(.userinitials, .userpicture) {
@@ -146,7 +164,6 @@
             text-decoration: none;
 
             &:is(:hover, :focus-visible) {
-                z-index: 1;
                 background-color: var(--dd-primary-soft-2);
                 color: var(--dd-primary-ink);
             }
@@ -232,5 +249,13 @@
 @media (prefers-reduced-motion: reduce) {
     #{$lda} :is([data-region="floatbar"], [data-region="savebar"]) {
         animation: none;
+    }
+
+    #{$lda} [data-region="avatars"] > * {
+        transition: none;
+
+        &:is(:hover, :focus-visible) {
+            transform: none;
+        }
     }
 }
