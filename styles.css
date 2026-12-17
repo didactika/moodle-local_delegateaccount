@@ -781,6 +781,9 @@
 
 :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=pager] :is(.form-select, .custom-select):not([type=file]) {
     min-width: 4.75rem;
+    min-height: var(--dd-h-sm);
+    padding-block: 0.25rem;
+    font-size: 0.8125rem;
 }
 
 :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=select-filter] > button:is(.form-select, .custom-select) {
@@ -1374,8 +1377,15 @@
     font-variant-numeric: tabular-nums;
 }
 
-:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=pager] .btn-group > .btn.btn {
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=pager] .btn-group {
+    gap: 0.25rem;
+}
+
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=pager] .btn-group > .btn.btn.btn.btn {
+    margin: 0;
     border-color: var(--dd-line);
+    border-radius: var(--dd-radius-icon-sm);
+    font-size: 0.8125rem;
 }
 
 :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .placeholder {
