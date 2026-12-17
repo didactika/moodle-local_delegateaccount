@@ -34,28 +34,36 @@ const iso = (date) => [
 ].join('-');
 
 /**
- * The usual periods, counted from today and kept inside the bounds of the delegation.
+ * The usual periods, counted back from today. They keep their own days when the delegation is shorter: there is nothing to list
+ * outside it, and the periods of a short one would all be the same otherwise.
  *
- * @param {string} min The first day that can be chosen, or empty.
- * @param {string} max The last day that can be chosen, or empty.
+ * @param {Date} today The day they are counted from.
  * @returns {Object<string, string[]>} The first and the last day of each period.
  */
-export const periods = (min, max) => {
-    const today = new Date();
-    const back = (days) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - days);
-    const clamp = (day) => {
-        if (min && day < min) {
-            return min;
-        }
-        return max && day > max ? max : day;
+export const periods = (today = new Date()) => {
+    const back = (days) => iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() - days));
+    const until = iso(today);
+    return {
+        today: [until, until],
+        week: [back(6), until],
+        month: [iso(new Date(today.getFullYear(), today.getMonth(), 1)), until],
+        last30: [back(29), until],
     };
-    const starts = {
-        today,
-        week: back(6),
-        month: new Date(today.getFullYear(), today.getMonth(), 1),
-        last30: back(29),
-    };
-    return Object.fromEntries(Object.entries(starts).map(([key, start]) => [key, [clamp(iso(start)), clamp(iso(today))]]));
+};
+
+/**
+ * The usual period that two days are. Some days two periods are the same, as today and this month on the first of the month: the
+ * one that was chosen is then the one.
+ *
+ * @param {string} from The first day, or empty.
+ * @param {string} to The last day, or empty.
+ * @param {string} chosen The period chosen last, or empty.
+ * @param {Date} today The day they are counted from.
+ * @returns {string|undefined} The period, if they are one.
+ */
+export const periodOf = (from, to, chosen, today = new Date()) => {
+    const same = Object.entries(periods(today)).filter(([, days]) => days[0] === from && days[1] === to).map(([key]) => key);
+    return same.includes(chosen) ? chosen : same[0];
 };
 
 /**

@@ -24,7 +24,7 @@
 
 import {prefetchTemplates} from 'core/prefetch';
 import {getStrings} from 'core/str';
-import {orderedDays, periods} from 'local_delegateaccount/local/activity/period';
+import {orderedDays, periodOf, periods} from 'local_delegateaccount/local/activity/period';
 import {getActivity} from 'local_delegateaccount/local/activity/repository';
 import Selectors from 'local_delegateaccount/local/activity/selectors';
 import List from 'local_delegateaccount/local/list/list';
@@ -45,27 +45,14 @@ const bindDateMenu = (menu, list, texts) => {
     const from = menu.querySelector(Selectors.regions.dateFrom);
     const to = menu.querySelector(Selectors.regions.dateTo);
     const narrow = ([datefrom, dateto]) => list.update({datefrom, dateto, page: 0});
-    const bounds = () => periods(menu.dataset.min, menu.dataset.max);
+    let chosen = '';
 
-    menu.addEventListener('click', (event) => {
-        const preset = event.target.closest(Selectors.actions.preset);
-        if (preset) {
-            closeMenu(menu);
-            narrow(bounds()[preset.dataset.preset]);
-        } else if (event.target.closest(Selectors.actions.clearMenu)) {
-            closeMenu(menu);
-            narrow(['', '']);
-        }
-    });
-    from.addEventListener('change', () => narrow(orderedDays(from.value, list.state.dateto, 'from')));
-    to.addEventListener('change', () => narrow(orderedDays(list.state.datefrom, to.value, 'to')));
-
-    return () => {
+    const write = () => {
         const {datefrom, dateto} = list.state;
-        const preset = Object.entries(bounds()).find(([, days]) => days[0] === datefrom && days[1] === dateto);
+        const preset = periodOf(datefrom, dateto, chosen);
         let value = '';
         if (preset) {
-            value = menu.querySelector(`[data-preset="${preset[0]}"]`).textContent.trim();
+            value = menu.querySelector(`[data-preset="${preset}"]`).textContent.trim();
         } else if (datefrom && dateto) {
             value = texts.range.replace('{from}', datefrom).replace('{to}', dateto);
         } else if (datefrom || dateto) {
@@ -75,6 +62,24 @@ const bindDateMenu = (menu, list, texts) => {
         to.value = dateto;
         paintMenu(menu, value);
     };
+
+    menu.addEventListener('click', (event) => {
+        const preset = event.target.closest(Selectors.actions.preset);
+        if (preset) {
+            closeMenu(menu);
+            chosen = preset.dataset.preset;
+            narrow(periods()[chosen]);
+            // The list is not drawn again when the period chosen has the same days as the one before.
+            write();
+        } else if (event.target.closest(Selectors.actions.clearMenu)) {
+            closeMenu(menu);
+            narrow(['', '']);
+        }
+    });
+    from.addEventListener('change', () => narrow(orderedDays(from.value, list.state.dateto, 'from')));
+    to.addEventListener('change', () => narrow(orderedDays(list.state.datefrom, to.value, 'to')));
+
+    return write;
 };
 
 /**
