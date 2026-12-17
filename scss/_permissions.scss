@@ -106,7 +106,7 @@
         margin-top: 1.25rem;
     }
 
-    & .list-group[role="listbox"] {
+    & :is([data-region="capresults"], [data-region="sourceresults"]) {
         height: 12.5rem;
         overflow-y: auto;
         overscroll-behavior: contain;
@@ -134,7 +134,7 @@
         }
     }
 
-    & [data-region="copy"] .list-group[role="listbox"] {
+    & [data-region="copy"] [data-region="sourceresults"] {
         flex: 1 1 0;
         height: auto;
         min-height: 12.5rem;

@@ -44,8 +44,8 @@
                     <input class="form-control" type="search" id="{{id}}-capability" data-region="capsearch" autocomplete="off"
                         aria-controls="{{id}}-capresults" placeholder="{{#str}}perm_search_placeholder, local_delegateaccount{{/str}}">
                 </div>
-                <div class="list-group list-group-flush" id="{{id}}-capresults" role="listbox" aria-multiselectable="true"
-                    aria-label="{{#str}}bulk_add_capability, local_delegateaccount{{/str}}" data-region="capresults"></div>
+                <div id="{{id}}-capresults" data-region="capresults" data-multiple
+                    data-label="{{#str}}bulk_add_capability, local_delegateaccount{{/str}}"></div>
             </div>
             <div>
                 <p class="form-label">{{#str}}bulk_changes, local_delegateaccount{{/str}} <span class="badge rounded-pill text-bg-secondary" data-region="changecount"></span></p>
@@ -61,8 +61,8 @@
                 <input class="form-control" type="search" id="{{id}}-source" data-region="sourcesearch" autocomplete="off"
                     aria-controls="{{id}}-sourceresults" placeholder="{{#str}}search_delegations, local_delegateaccount{{/str}}">
             </div>
-            <div class="list-group list-group-flush" id="{{id}}-sourceresults" role="listbox"
-                aria-label="{{#str}}bulk_copy_source, local_delegateaccount{{/str}}" data-region="sourceresults"></div>
+            <div id="{{id}}-sourceresults" data-region="sourceresults"
+                data-label="{{#str}}bulk_copy_source, local_delegateaccount{{/str}}"></div>
         </div>
         {{^copyonly}}
             <div>

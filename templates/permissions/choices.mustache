@@ -24,6 +24,8 @@
 
     Example context (json):
     {
+        "label": "Capabilities to change",
+        "multiple": true,
         "empty": "No capability matches.",
         "hasoptions": true,
         "options": [
@@ -37,6 +39,8 @@
         ]
     }
 }}
+{{#hasoptions}}
+<div class="list-group list-group-flush" role="listbox" aria-label="{{label}}"{{#multiple}} aria-multiselectable="true"{{/multiple}}>
 {{#options}}
     <button type="button" class="list-group-item list-group-item-action" role="option" data-action="choose" data-key="{{key}}" aria-selected="{{#selected}}true{{/selected}}{{^selected}}false{{/selected}}">
         <span class="d-flex flex-column">
@@ -46,4 +50,6 @@
         {{#mark}}<span class="small fw-semibold text-primary">{{mark}}</span>{{/mark}}
     </button>
 {{/options}}
+</div>
+{{/hasoptions}}
 {{^hasoptions}}<p class="text-muted text-center p-3 mb-0" role="status">{{empty}}</p>{{/hasoptions}}

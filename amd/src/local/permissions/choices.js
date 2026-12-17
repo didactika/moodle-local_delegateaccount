@@ -38,13 +38,15 @@ const SOURCES = 30;
 /**
  * Draws the options of a list. The option that had the focus keeps it.
  *
- * @param {HTMLElement} list The list.
+ * @param {HTMLElement} list The box of the list, with its label, and whether several can be chosen, in its data.
  * @param {Array<{key: string, title: string, detail: string, selected: boolean, mark: string}>} options The options.
  * @param {string} empty Text when there are none.
  * @returns {Promise<void>}
  */
 export const drawChoices = async(list, options, empty) => {
     const {html, js} = await Templates.renderForPromise('local_delegateaccount/permissions/choices', {
+        label: list.dataset.label,
+        multiple: 'multiple' in list.dataset,
         options,
         hasoptions: options.length > 0,
         empty,

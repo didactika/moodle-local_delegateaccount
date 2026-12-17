@@ -2044,13 +2044,13 @@
     margin-top: 1.25rem;
 }
 
-:where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) .modal .list-group[role=listbox] {
+:where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) .modal :is([data-region=capresults], [data-region=sourceresults]) {
     height: 12.5rem;
     overflow-y: auto;
     overscroll-behavior: contain;
 }
 
-:where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) .modal .list-group[role=listbox] .list-group-item-action {
+:where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) .modal :is([data-region=capresults], [data-region=sourceresults]) .list-group-item-action {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -2061,18 +2061,18 @@
     text-align: left;
 }
 
-:where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) .modal .list-group[role=listbox] .list-group-item-action:is(:hover, :focus-visible) {
+:where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) .modal :is([data-region=capresults], [data-region=sourceresults]) .list-group-item-action:is(:hover, :focus-visible) {
     outline: 0;
     background-color: var(--dd-primary-soft);
     color: var(--dd-ink);
 }
 
-:where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) .modal .list-group[role=listbox] .list-group-item-action[aria-selected=true] {
+:where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) .modal :is([data-region=capresults], [data-region=sourceresults]) .list-group-item-action[aria-selected=true] {
     background-color: var(--dd-primary-soft);
     box-shadow: inset 3px 0 0 var(--dd-primary);
 }
 
-:where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) .modal [data-region=copy] .list-group[role=listbox] {
+:where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) .modal [data-region=copy] [data-region=sourceresults] {
     flex: 1 1 0;
     height: auto;
     min-height: 12.5rem;
