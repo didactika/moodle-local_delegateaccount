@@ -1726,14 +1726,31 @@
 }
 
 :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=avatars] > * {
+    position: relative;
     display: flex;
     flex: none;
     border-radius: 50%;
     box-shadow: 0 0 0 2px var(--dd-surface);
+    transition: transform var(--dd-ease);
+}
+
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=avatars] > *:is(:hover, :focus-visible) {
+    z-index: 1;
+    transform: translateY(-0.25rem);
+}
+
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=avatars] > *:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 -0.25rem;
 }
 
 :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=avatars] > * + * {
     margin-inline-start: -0.5rem;
+}
+
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=avatars] > span {
+    cursor: default;
 }
 
 :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=avatars] :is(.userinitials, .userpicture) {
@@ -1746,7 +1763,6 @@
 }
 
 :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=avatars] > a:is(:hover, :focus-visible) {
-    z-index: 1;
     background-color: var(--dd-primary-soft-2);
     color: var(--dd-primary-ink);
 }
@@ -1827,6 +1843,14 @@
 
     :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) :is([data-region=floatbar], [data-region=savebar]) {
         animation: none;
+    }
+
+    :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=avatars] > * {
+        transition: none;
+    }
+
+    :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=avatars] > *:is(:hover, :focus-visible) {
+        transform: none;
     }
 }
 
