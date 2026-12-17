@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.7-m405] - 2026-12-17
+
 ### Added
 
 - The delegations can be sorted by when they were last used.
@@ -27,10 +29,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The JavaScript follows the structure of Moodle: one entry module for each screen, and the requests, the selectors and the events of each feature in `amd/src/local/`.
 - The texts follow the writing guide of the Didactika design system in English, Spanish, French, Italian and Portuguese, with the words and the form of address of Moodle's own language packs. The notifications in Italian address the person as Moodle does.
 - The documentation describes the current screens, with new screenshots: the messages of each recipient, the session permissions of the site and of each delegation, and what cannot be done from a delegated session.
+- The **Message** and **Language** menus of the Messages tab only choose which subject and message the page shows. They were saved as settings of the site although nothing read them, and Moodle asked for their value on upgrade; now nothing is saved, and the upgrade deletes the values saved before.
+- Moodle no longer lists the empty subjects and messages of every action, recipient and language as new settings on upgrade or when a language is installed. Empty still uses the built-in text.
 
 ### Removed
 
 - Language strings that nothing used.
+- The setting **Let authorised users enter the courses of the account** (`realusercourseaccess`). An authorised user always enters the courses the delegated account can enter while the delegated session lasts, also on sites that had turned the setting off.
 
 ### Fixed
 
@@ -44,17 +49,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The **Date** menu of the delegated activity shows the period that was chosen. In a delegation shorter than the period, such as one that started today, it said **Today** whatever the choice.
 - The chosen permission of a row no longer shows over the name of its component while the list of capabilities scrolls, nor a picture under the pointer over the header of its table.
 - The icons that are wider than they are tall, such as the group of people of an empty list, are centred in their box.
-
-## [1.3.7-m405] - 2026-12-15
-
-### Changed
-
-- The **Message** and **Language** menus of the Messages tab only choose which subject and message the page shows. They were saved as settings of the site although nothing read them, and Moodle asked for their value on upgrade; now nothing is saved, and the upgrade deletes the values saved before.
-- Moodle no longer lists the empty subjects and messages of every action, recipient and language as new settings on upgrade or when a language is installed. Empty still uses the built-in text.
-
-### Removed
-
-- The setting **Let authorised users enter the courses of the account** (`realusercourseaccess`). An authorised user always enters the courses the delegated account can enter while the delegated session lasts, also on sites that had turned the setting off.
 
 ## [1.3.6-m405] - 2026-12-10
 
