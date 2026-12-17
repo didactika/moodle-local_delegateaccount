@@ -27,6 +27,7 @@ import Pending from 'core/pending';
 import {confirmRevoke, openPeriod} from 'local_delegateaccount/local/delegations/actions';
 import Selectors from 'local_delegateaccount/local/delegations/selectors';
 import {eventTypes} from 'local_delegateaccount/local/permissions/events';
+import {init as initTips} from 'local_delegateaccount/local/ui/tips';
 
 /**
  * Draws the page again.
@@ -45,6 +46,7 @@ const reload = () => {
  * @param {string} selector Selector of the element of the page.
  */
 export const init = (selector) => {
+    initTips();
     const root = document.querySelector(selector);
     const ids = [Number(root.dataset.id)];
     root.addEventListener('click', (event) => {

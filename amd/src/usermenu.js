@@ -23,6 +23,7 @@
  */
 
 import $ from 'jquery';
+import {init as initTips} from 'local_delegateaccount/local/ui/tips';
 import Selectors from 'local_delegateaccount/local/usermenu/selectors';
 
 /**
@@ -71,6 +72,7 @@ export const init = () => {
     trigger.dataset.carouselTargetId = Selectors.panelId;
     items.append(source.content.cloneNode(true));
     source.remove();
+    initTips();
 
     const openSubmenu = (event) => {
         event.preventDefault();
