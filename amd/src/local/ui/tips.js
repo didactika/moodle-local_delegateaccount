@@ -14,8 +14,8 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * The tooltip of a title. What has a title in the screens, the dialogs and the submenu of the plugin shows it in the tooltip of the
- * theme, as the buttons of Moodle do, instead of in the box the browser draws.
+ * The tooltip of a title. What has a title in the screens and the dialogs of the plugin shows it in the tooltip of the theme,
+ * as the buttons of Moodle do, instead of in the box the browser draws.
  *
  * One listener serves the whole page, so the rows a list draws later have their tooltip too. The tooltip has the markup of
  * Bootstrap 4 and 5 but not its script, which takes the titles away for good and leaves the tooltip open when its element goes.

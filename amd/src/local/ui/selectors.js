@@ -41,8 +41,8 @@ export default {
         save: '[data-action="save"]',
     },
     tips: {
-        // The screens of the plugin, the dialogs of its pages and its submenu of the user menu.
-        own: '.lda, #carousel-item-delegatedaccounts, :is(.path-local-delegateaccount, .path-admin-local-delegateaccount, '
+        // The screens of the plugin and the dialogs of its pages.
+        own: '.lda, :is(.path-local-delegateaccount, .path-admin-local-delegateaccount, '
             + '#page-admin-setting-local_delegateaccount_settings) .modal',
         titled: '[title]:not([title=""])',
         // What keeps its title: a frame needs it as its name, and Bootstrap reads the one of a popover.
