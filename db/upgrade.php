@@ -229,5 +229,37 @@ function xmldb_local_delegateaccount_upgrade(int $oldversion): bool {
         upgrade_plugin_savepoint(true, 2026120906, 'local', 'delegateaccount');
     }
 
+    if ($oldversion < 2026120908) {
+        // When each delegation was last used is now kept with it, so that the lists can be sorted by it.
+        $table = new xmldb_table('local_delegateaccount');
+        $field = new xmldb_field('timelastused', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0', 'timenotified');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        $index = new xmldb_index('timelastused', XMLDB_INDEX_NOTUNIQUE, ['timelastused']);
+        if (!$dbman->index_exists($table, $index)) {
+            $dbman->add_index($table, $index);
+        }
+
+        // Until now it was read from the standard log of the site, which still knows the last use of each one.
+        if ($dbman->table_exists('logstore_standard_log')) {
+            $DB->execute(
+                "UPDATE {local_delegateaccount}
+                    SET timelastused = COALESCE((
+                        SELECT MAX(l.timecreated)
+                          FROM {logstore_standard_log} l
+                         WHERE l.userid = {local_delegateaccount}.delegateduserid
+                           AND l.realuserid = {local_delegateaccount}.realuserid
+                           AND l.anonymous = 0
+                           AND l.timecreated >= {local_delegateaccount}.timestart
+                           AND ({local_delegateaccount}.timeend = 0 OR l.timecreated < {local_delegateaccount}.timeend)
+                           AND ({local_delegateaccount}.timerevoked = 0 OR l.timecreated < {local_delegateaccount}.timerevoked)
+                    ), 0)"
+            );
+        }
+
+        upgrade_plugin_savepoint(true, 2026120908, 'local', 'delegateaccount');
+    }
+
     return true;
 }

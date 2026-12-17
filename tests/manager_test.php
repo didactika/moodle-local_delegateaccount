@@ -475,6 +475,20 @@ final class manager_test extends \advanced_testcase {
     }
 
     /**
+     * The end date must be later than the start date, even when it is before 1970 and its timestamp is negative.
+     */
+    public function test_end_date_is_later_than_the_start_date(): void {
+        $this->resetAfterTest();
+        $start = time();
+        $error = get_string('error_invalidperiod', 'local_delegateaccount');
+
+        $this->assertNull(manager::get_period_error($start, $start + 1));
+        $this->assertSame($error, manager::get_period_error($start, $start));
+        $this->assertSame($error, manager::get_period_error($start, $start - DAYSECS));
+        $this->assertSame($error, manager::get_period_error($start, -DAYSECS));
+    }
+
+    /**
      * The maximum duration only applies while every delegation must have an end date.
      */
     public function test_maximum_duration_applies_only_when_end_date_is_required(): void {

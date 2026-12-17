@@ -66,5 +66,10 @@ final class after_config {
 
         // A failure here is not caught: it only reaches delegated sessions, which must not go on without their restrictions.
         session_capabilities::apply();
+
+        // What an open page asks for by itself is not a use of the account.
+        if (!AJAX_SCRIPT) {
+            manager::record_use();
+        }
     }
 }

@@ -144,6 +144,43 @@ final class listing_test extends \advanced_testcase {
     }
 
     /**
+     * People are in the order of their names as the site shows them, in both directions.
+     */
+    public function test_order_by_name(): void {
+        global $CFG, $DB;
+
+        // The last names are in the opposite order of the first names.
+        foreach (['Zeta', 'Yago', 'Xara', 'Wert'] as $index => $lastname) {
+            $DB->set_field('user', 'lastname', $lastname, ['id' => $this->accounts[$index]->id]);
+        }
+        $names = fn(string $direction): array => array_map(
+            fn(\stdClass $row): string => $row->delegated_firstname,
+            listing::delegations(['status' => ''], 'account', $direction, 0, 20)['rows']
+        );
+        $this->assertSame(['Carla', 'Dario', 'Elena', 'Fabio'], $names('asc'));
+        $this->assertSame(['Fabio', 'Elena', 'Dario', 'Carla'], $names('desc'));
+
+        $CFG->fullnamedisplay = 'lastname, firstname';
+        $this->assertSame(['Fabio', 'Elena', 'Dario', 'Carla'], $names('asc'));
+    }
+
+    /**
+     * The delegations can be sorted by their last use; the ones never used count as the oldest.
+     */
+    public function test_order_by_last_use(): void {
+        global $DB;
+
+        $DB->set_field('local_delegateaccount', 'timelastused', 200, ['id' => $this->delegations[manager::STATUS_ACTIVE]]);
+        $DB->set_field('local_delegateaccount', 'timelastused', 100, ['id' => $this->delegations[manager::STATUS_EXPIRED]]);
+        $rows = listing::delegations(['status' => ''], 'lastused', 'desc', 0, 2)['rows'];
+
+        $this->assertSame(
+            [$this->delegations[manager::STATUS_ACTIVE], $this->delegations[manager::STATUS_EXPIRED]],
+            array_map(fn(\stdClass $row): int => (int)$row->id, $rows)
+        );
+    }
+
+    /**
      * Every delegation that matches the filters, for an action on all of them.
      */
     public function test_delegation_ids(): void {

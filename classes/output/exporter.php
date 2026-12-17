@@ -94,7 +94,7 @@ final class exporter {
                 array_slice($row->accounts ?? [], 0, self::STACK)
             ),
             'moreaccounts' => max(0, count($row->accounts ?? []) - self::STACK),
-            'accountnames' => implode(', ', array_map(fn(\stdClass $account): string => fullname($account), $row->accounts ?? [])),
+            'morelabel' => get_string('current_accounts_viewall', 'local_delegateaccount', $user['fullname']),
             'next' => self::next_change($row),
             'url' => (new \moodle_url('/local/delegateaccount/pages/delegations.php', ['realuserid' => $user['id']]))->out(false),
             'cancreate' => $cancreate,
@@ -148,7 +148,7 @@ final class exporter {
         $status = manager::get_delegation_status($row);
         $open = $status !== manager::STATUS_REVOKED;
         $end = manager::get_delegation_display_end($row);
-        $lastaccess = manager::get_last_delegated_access($row);
+        $lastaccess = (int)$row->timelastused;
         $params = ['realuserid' => (int)$row->realuserid, 'delegationid' => (int)$row->id];
         $pair = (object)['authoriseduser' => $real['fullname'], 'delegateduser' => $delegated['fullname']];
         // The account opens the delegation; the authorised user opens the list of their delegations.

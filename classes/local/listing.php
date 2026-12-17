@@ -103,10 +103,10 @@ final class listing {
             'active', 'accounts' => 'activecount',
             'scheduled' => 'scheduledcount',
             'next' => 'nexttime',
-            default => 'u.lastname %1$s, u.firstname',
+            default => null,
         };
         $direction = $direction === 'desc' ? 'DESC' : 'ASC';
-        $order = sprintf($order, $direction) . " $direction, u.id ASC";
+        $order = ($order === null ? manager::get_name_order('u', $direction) : "$order $direction") . ', u.id ASC';
         $fields = 'u.' . implode(', u.', self::USER_FIELDS);
         $rows = $DB->get_records_sql(
             "SELECT $fields,
@@ -146,7 +146,7 @@ final class listing {
                    JOIN {user} du ON du.id = da.delegateduserid AND du.deleted = 0
                   WHERE da.realuserid $insql AND da.activekey = 0 AND da.timestart <= :accountsfrom
                     AND (da.timeend = 0 OR da.timeend > :accountsto)
-               ORDER BY du.lastname, du.firstname, da.id",
+               ORDER BY " . manager::get_name_order('du') . ', da.id',
                 $inparams + ['accountsfrom' => $now, 'accountsto' => $now]
             );
             foreach ($accounts as $account) {
@@ -161,7 +161,7 @@ final class listing {
      * One page of delegations, of one authorised user or of everyone.
      *
      * @param array $filters realuserid (0 for everyone), status ('' for any) and search.
-     * @param string $sort account, user, start or end.
+     * @param string $sort account, user, start, end or lastused.
      * @param string $direction asc or desc.
      * @param int $page Zero-based page.
      * @param int $perpage Rows per page, 0 for all.
@@ -183,10 +183,11 @@ final class listing {
         $total = $DB->count_records_sql("SELECT COUNT(1) FROM $from WHERE $where", $params);
         $direction = $direction === 'desc' ? 'DESC' : 'ASC';
         $order = match ($sort) {
-            'user' => "u1.lastname $direction, u1.firstname $direction, u2.lastname, u2.firstname",
+            'user' => manager::get_name_order('u1', $direction) . ', ' . manager::get_name_order('u2'),
             'start' => "da.timestart $direction",
             'end' => "CASE WHEN da.timeend = 0 THEN 1 ELSE 0 END $direction, da.timeend $direction",
-            default => "u2.lastname $direction, u2.firstname $direction, u1.lastname, u1.firstname",
+            'lastused' => "da.timelastused $direction",
+            default => manager::get_name_order('u2', $direction) . ', ' . manager::get_name_order('u1'),
         };
         $userfields = [];
         foreach (['u1' => 'real', 'u2' => 'delegated'] as $alias => $prefix) {
@@ -278,7 +279,7 @@ final class listing {
             "SELECT da.id, da.delegateduserid, da.timestart, da.timeend, $fields, u.id AS userid
                FROM $from
               WHERE $where
-           ORDER BY u.lastname, u.firstname, u.id",
+           ORDER BY " . manager::get_name_order('u') . ', u.id',
             $params,
             $page * $perpage,
             $perpage

@@ -21,9 +21,60 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import ModalEvents from 'core/modal_events';
 import ModalForm from 'core_form/modalform';
 import {getString} from 'core/str';
-import {normalise} from 'local_delegateaccount/local/forms/layout';
+
+/** @var {string[]} YUI modules that the scripts of a Moodle form with dates load once the form is in the page. */
+const FORM_MODULES = ['mform', 'moodle-form-dateselector'];
+
+/** @var {number} Milliseconds given to the scripts of the form to start, once their modules are loaded. */
+const SETTLE_DELAY = 500;
+
+/** @var {boolean} Whether a dialog is on its way, so that a double click opens only one. */
+let opening = false;
+
+/**
+ * Keeps a dialog that is closed early in the page, hidden, until the scripts of its form have run: Moodle runs them when the
+ * form arrives even if the dialog is gone, and they fail without it.
+ *
+ * @param {ModalForm} form The form, with its dialog already created.
+ */
+const removeWhenSettled = (form) => {
+    const modal = form.modal;
+    const root = modal.getRoot();
+    const destroy = modal.destroy.bind(modal);
+    let settled = false;
+    let closed = false;
+    let timer = 0;
+
+    const settle = () => {
+        settled = true;
+        if (closed) {
+            root.remove();
+        }
+    };
+
+    modal.destroy = () => {
+        if (settled && !closed) {
+            destroy();
+        } else if (!closed) {
+            closed = true;
+            modal.hide();
+        }
+    };
+
+    root.on(ModalEvents.bodyRendered, () => window.Y.use(...FORM_MODULES, () => {
+        timer = setTimeout(settle, SETTLE_DELAY);
+    }));
+    form.addEventListener(form.events.SUBMIT_BUTTON_PRESSED, () => {
+        clearTimeout(timer);
+        settled = false;
+    });
+    [form.events.CLIENT_VALIDATION_ERROR, form.events.FORM_SUBMITTED, form.events.ERROR].forEach((name) => {
+        form.addEventListener(name, settle);
+    });
+};
 
 /**
  * Opens one of the Moodle forms of the plugin in a dialog.
@@ -35,15 +86,23 @@ import {normalise} from 'local_delegateaccount/local/forms/layout';
  * @param {HTMLElement} options.trigger Element that gets the focus back.
  * @param {Function} options.onSubmitted Called with the result of the form.
  */
-export const openForm = ({formClass, args, title, trigger, onSubmitted}) => {
-    const form = new ModalForm({
-        modalConfig: {title, large: true},
-        formClass,
-        args,
-        saveButtonText: getString('savechanges'),
-        returnFocus: trigger,
-    });
-    form.addEventListener(form.events.LOADED, () => normalise(form.modal.getRoot()[0]));
-    form.addEventListener(form.events.FORM_SUBMITTED, (event) => onSubmitted(event.detail || {}));
-    form.show();
+export const openForm = async({formClass, args, title, trigger, onSubmitted}) => {
+    if (opening) {
+        return;
+    }
+    opening = true;
+    try {
+        const form = new ModalForm({
+            modalConfig: {title, large: true},
+            formClass,
+            args,
+            saveButtonText: getString('savechanges'),
+            returnFocus: trigger,
+        });
+        form.addEventListener(form.events.LOADED, () => removeWhenSettled(form));
+        form.addEventListener(form.events.FORM_SUBMITTED, (event) => onSubmitted(event.detail || {}));
+        await form.show();
+    } finally {
+        opening = false;
+    }
 };
