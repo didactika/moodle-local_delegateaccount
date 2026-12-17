@@ -135,6 +135,18 @@ final class listing_test extends \advanced_testcase {
     }
 
     /**
+     * The list opens with the active delegations, unless the person has none.
+     */
+    public function test_initial_status(): void {
+        $this->assertSame(manager::STATUS_ACTIVE, listing::initial_status(0));
+        $this->assertSame(manager::STATUS_ACTIVE, listing::initial_status((int)$this->authorised[0]->id));
+        $this->assertSame('', listing::initial_status((int)$this->authorised[1]->id));
+
+        manager::revoke_delegations([$this->delegations[manager::STATUS_ACTIVE]]);
+        $this->assertSame('', listing::initial_status((int)$this->authorised[0]->id));
+    }
+
+    /**
      * Searching the list of everyone also finds the authorised person.
      */
     public function test_delegations_of_everyone(): void {

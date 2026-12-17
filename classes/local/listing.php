@@ -312,6 +312,27 @@ final class listing {
     }
 
     /**
+     * The status the list of delegations opens with: the active ones, or every status for a person who has none active, whose
+     * list would look empty.
+     *
+     * @param int $realuserid The authorised user, or zero for everyone.
+     * @return string A status of self::STATUSES, or '' for any.
+     */
+    public static function initial_status(int $realuserid): string {
+        global $DB;
+
+        if ($realuserid === 0) {
+            return manager::STATUS_ACTIVE;
+        }
+        [$from, $where, $params] = self::delegation_sql([
+            'realuserid' => $realuserid,
+            'status' => manager::STATUS_ACTIVE,
+        ], time());
+
+        return $DB->record_exists_sql("SELECT da.id FROM $from WHERE $where", $params) ? manager::STATUS_ACTIVE : '';
+    }
+
+    /**
      * The people of one scope of the management page.
      *
      * @param string $scope self::SCOPE_AUTHORISED or self::SCOPE_HISTORICAL.
