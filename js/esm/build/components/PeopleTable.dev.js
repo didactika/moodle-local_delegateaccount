@@ -213,18 +213,19 @@ function PeopleTable({ rows, perpage, sorting, onCreate }) {
           lineNumber: 81,
           columnNumber: 17
         }, this),
-        /* @__PURE__ */ jsxDEV("td", { className: "table-actions", children: row.cancreate && /* @__PURE__ */ jsxDEV(
+        /* @__PURE__ */ jsxDEV("td", { className: "table-actions", children: /* @__PURE__ */ jsxDEV(
           "button",
           {
             type: "button",
             className: "btn btn-primary btn-tonal btn-icon btn-sm",
             "data-action": "create",
-            title: row.addlabel,
+            title: row.cancreate ? row.addlabel : void 0,
             "aria-label": row.addlabel,
+            disabled: !row.cancreate,
             onClick: (event) => onCreate(row.user.id, event.currentTarget),
             children: /* @__PURE__ */ jsxDEV(Icon, { name: "t/add" }, void 0, false, {
               fileName: "public/local/delegateaccount/js/esm/src/components/PeopleTable.tsx",
-              lineNumber: 93,
+              lineNumber: 92,
               columnNumber: 89
             }, this)
           },
@@ -233,7 +234,7 @@ function PeopleTable({ rows, perpage, sorting, onCreate }) {
           {
             fileName: "public/local/delegateaccount/js/esm/src/components/PeopleTable.tsx",
             lineNumber: 90,
-            columnNumber: 39
+            columnNumber: 21
           },
           this
         ) }, void 0, false, {

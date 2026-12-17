@@ -87,10 +87,9 @@ export default function PeopleTable({rows, perpage, sorting, onCreate}: {
                         : <span className="text-muted">{row.next.label}</span>}
                 </td>
                 <td className="table-actions">
-                    {row.cancreate && <button type="button" className="btn btn-primary btn-tonal btn-icon btn-sm"
-                        data-action="create"
-                        title={row.addlabel} aria-label={row.addlabel}
-                        onClick={(event) => onCreate(row.user.id, event.currentTarget)}><Icon name="t/add" /></button>}
+                    <button type="button" className="btn btn-primary btn-tonal btn-icon btn-sm" data-action="create"
+                        title={row.cancreate ? row.addlabel : undefined} aria-label={row.addlabel} disabled={!row.cancreate}
+                        onClick={(event) => onCreate(row.user.id, event.currentTarget)}><Icon name="t/add" /></button>
                 </td>
             </tr>)}
         </tbody>
