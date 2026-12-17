@@ -1738,6 +1738,7 @@
 
 :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=avatars] {
     position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
 }
@@ -2004,6 +2005,10 @@
     :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=capabilities] {
         block-size: auto;
     }
+}
+
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .list-group-item .btn-group {
+    isolation: isolate;
 }
 
 :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .list-group-item-light {

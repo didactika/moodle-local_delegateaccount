@@ -42,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The pages of the site load while the files of the plugin are newer than its tables: the user menu waits for the upgrade to finish, and the controls of delegated sessions go on as soon as the plugin is installed.
 - The session permissions of a single delegation are announced in the singular, and the menus of the lists answer the keyboard without errors on Moodle 5.0 and later.
 - The **Date** menu of the delegated activity shows the period that was chosen. In a delegation shorter than the period, such as one that started today, it said **Today** whatever the choice.
+- The chosen permission of a row no longer shows over the name of its component while the list of capabilities scrolls, nor a picture under the pointer over the header of its table.
 - The icons that are wider than they are tall, such as the group of people of an empty list, are centred in their box.
 
 ## [1.3.7-m405] - 2026-12-15
