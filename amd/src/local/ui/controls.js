@@ -24,12 +24,14 @@
 import {init as initFilterMenus} from 'local_delegateaccount/local/ui/filter_menu';
 import {init as initSearchClear} from 'local_delegateaccount/local/ui/search_clear';
 import {init as initSelectMenus} from 'local_delegateaccount/local/ui/select_menu';
+import {init as initTips} from 'local_delegateaccount/local/ui/tips';
 
 /**
- * Starts the menus that filter, the lists of the selects and the button that empties a search field.
+ * Starts the menus that filter, the lists of the selects, the button that empties a search field and the tooltips.
  */
 export const init = () => {
     initFilterMenus();
     initSearchClear();
     initSelectMenus();
+    initTips();
 };

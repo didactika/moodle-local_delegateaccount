@@ -57,14 +57,14 @@ Whoever allows access has to be able to see how it was used. The report lists th
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
 | A1 | 2 | No SQL log store is enabled. | Explains that there is nothing to read. | Step 1 |
-| A2 | 2 | The dates are outside the period. | Clamps them to the start and the end of the delegation. | Step 3 |
+| A2 | 2 | The period chosen goes beyond the delegation. | Reads only the days inside the delegation; the report is empty when there are none. | Step 3 |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
 | RN-012 | The results are limited to the start and the end of the delegation. |
-| RN-013 | The periods of the menu of the date stay inside the delegation, and its two days never go the wrong way round: a day that passes the other moves the other one to it. |
+| RN-013 | The periods of the menu of the date count back from today, whatever the delegation lasted, and the menu shows the one that was chosen. Its two days never go the wrong way round: a day that passes the other moves the other one to it. |
 
 ## Specification
 

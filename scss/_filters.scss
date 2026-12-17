@@ -122,8 +122,12 @@
         text-align: left;
     }
 
+    // As small as the arrows beside it.
     & [data-region="pager"] :is(.form-select, .custom-select):not([type="file"]) {
         min-width: 4.75rem;
+        min-height: var(--dd-h-sm);
+        padding-block: 0.25rem;
+        font-size: 0.8125rem;
     }
 
     // A block, not a flex box: only a block cuts a long value with an ellipsis where its text ends, so it never runs under the cross.

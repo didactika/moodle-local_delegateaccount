@@ -63,6 +63,11 @@
         }
     }
 
+    // Bootstrap raises the chosen button of a group: inside its own layer it stays under the name of the component as the box scrolls.
+    & .list-group-item .btn-group {
+        isolation: isolate;
+    }
+
     // The name of a component above its capabilities, kept in sight while the box scrolls.
     & .list-group-item-light {
         position: sticky;

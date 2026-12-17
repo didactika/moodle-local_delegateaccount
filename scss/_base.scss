@@ -27,9 +27,17 @@
         vertical-align: 0;
     }
 
-    & :is(.btn-icon, .icon-box) .icon::before {
-        display: block;
-        line-height: 1;
+    // A glyph wider than its box, such as the group of people, is centred on it instead of spilling to the right.
+    & :is(.btn-icon, .icon-box) .icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        &::before {
+            display: block;
+            flex: none;
+            line-height: 1;
+        }
     }
 
     & :is(p, td, th) > .icon {

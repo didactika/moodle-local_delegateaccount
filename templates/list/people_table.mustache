@@ -92,9 +92,7 @@
                     {{^next.kind}}<span class="text-muted">{{next.label}}</span>{{/next.kind}}
                 </td>
                 <td class="table-actions">
-                    {{#cancreate}}
-                        <button type="button" class="btn btn-primary btn-tonal btn-icon btn-sm" data-action="create" data-id="{{user.id}}" title="{{addlabel}}" aria-label="{{addlabel}}">{{#pix}}t/add, core{{/pix}}</button>
-                    {{/cancreate}}
+                    <button type="button" class="btn btn-primary btn-tonal btn-icon btn-sm" data-action="create" data-id="{{user.id}}"{{#cancreate}} title="{{addlabel}}"{{/cancreate}} aria-label="{{addlabel}}"{{^cancreate}} disabled{{/cancreate}}>{{#pix}}t/add, core{{/pix}}</button>
                 </td>
             </tr>
         {{/rows}}
