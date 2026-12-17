@@ -9,9 +9,10 @@
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+import {useState} from 'react';
 import FilterMenu from './FilterMenu';
-import {PRESETS, orderedDays, periods} from '../common/period';
-import type {Days} from '../common/period';
+import {PRESETS, orderedDays, periodOf, periods} from '../common/period';
+import type {Days, Preset} from '../common/period';
 import useText from '../hooks/useText';
 
 /**
@@ -35,8 +36,8 @@ export default function DateMenu({label, from, to, min, max, onChange}: {
     onChange: (days: Days) => void;
 }) {
     const text = useText();
-    const usual = periods(min, max);
-    const preset = PRESETS.find((key) => usual[key][0] === from && usual[key][1] === to);
+    const [chosen, setChosen] = useState<Preset | ''>('');
+    const preset = periodOf(from, to, chosen);
     let value = '';
     if (preset) {
         value = text(`filter_date_${preset}`);
@@ -49,7 +50,8 @@ export default function DateMenu({label, from, to, min, max, onChange}: {
         {({id, close}) => <div id={id} data-region="menu" role="group" aria-label={label}>
             {PRESETS.map((key) => <button key={key} type="button" className="dropdown-item" data-preset={key} onClick={() => {
                 close();
-                onChange(usual[key]);
+                setChosen(key);
+                onChange(periods()[key]);
             }}>{text(`filter_date_${key}`)}</button>)}
             <hr />
             <div className="d-flex flex-wrap gap-2 px-3 pt-2 pb-3">
