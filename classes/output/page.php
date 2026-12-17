@@ -61,6 +61,7 @@ final class page {
     public static function delegation_list(int $realuserid, string $id, bool $start = true): array {
         global $PAGE;
 
+        $status = listing::initial_status($realuserid);
         $canupdate = permission::has(permission::UPDATE);
         $canrevoke = permission::has(permission::REVOKE);
         $canpermissions = has_capability(list_service::MANAGE_PERMISSIONS, \context_system::instance());
@@ -74,12 +75,11 @@ final class page {
             'config' => json_encode([
                 'realuserid' => $realuserid,
                 'canbulk' => $canbulk,
-                // On the page of one person the list opens with every status, so nothing of theirs is hidden at first.
-                'status' => $realuserid > 0 ? '' : 'active',
+                'status' => $status,
             ]),
             'initial' => self::first(get_delegation_list::class, ['filters' => [
                 'realuserid' => $realuserid,
-                'status' => $realuserid > 0 ? '' : 'active',
+                'status' => $status,
                 'search' => '',
             ]]),
             'searchlabel' => get_string($realuserid > 0 ? 'search_accounts' : 'search_delegations', 'local_delegateaccount'),
