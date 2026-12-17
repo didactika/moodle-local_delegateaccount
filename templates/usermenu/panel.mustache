@@ -28,7 +28,6 @@
         "items": [
             {
                 "url": "https://moodle.example/local/delegateaccount/pages/loginas.php?id=8",
-                "title": "Use delegated account: Example user",
                 "text": "Example user"
             }
         ],
@@ -52,7 +51,7 @@
         <div class="items h-100 overflow-auto" role="menu"
             aria-labelledby="carousel-item-title-delegatedaccounts">
             {{#items}}
-                <a href="{{{url}}}" class="dropdown-item ps-5" role="menuitem" tabindex="-1" title="{{title}}">
+                <a href="{{{url}}}" class="dropdown-item ps-5" role="menuitem" tabindex="-1">
                     {{text}}
                 </a>
             {{/items}}

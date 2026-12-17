@@ -15,7 +15,6 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { useEffect } from "react";
-import { installTips } from "./common/tips";
 const FALLBACK_LINK = 'a[href*="/local/delegateaccount/pages/accounts.php"]';
 const PANEL = "#carousel-item-delegatedaccounts";
 const TOUR_TARGETS = [
@@ -38,7 +37,6 @@ function UserMenu({ html }) {
       return void 0;
     }
     carousel.append(document.createRange().createContextualFragment(html));
-    installTips();
     trigger.href = "#";
     trigger.classList.add("carousel-navigation-link");
     trigger.dataset.carouselTargetId = "carousel-item-delegatedaccounts";

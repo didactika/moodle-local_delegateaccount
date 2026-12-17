@@ -2,8 +2,8 @@
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * The tooltip of a title. What has a title in the screens, the dialogs and the submenu of the plugin shows it in the tooltip of the
- * theme, as the buttons of Moodle do, instead of in the box the browser draws.
+ * The tooltip of a title. What has a title in the screens and the dialogs of the plugin shows it in the tooltip of the theme,
+ * as the buttons of Moodle do, instead of in the box the browser draws.
  *
  * One listener serves the whole page, so the rows a list draws later have their tooltip too. The tooltip has the markup of
  * Bootstrap but not its script, which takes the titles away for good and leaves the tooltip open when its element goes. It opens
@@ -14,8 +14,8 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-/** The screens of the plugin, the dialogs of its pages and its submenu of the user menu. */
-const OWN = '.lda, #carousel-item-delegatedaccounts, :is(.path-local-delegateaccount, .path-admin-local-delegateaccount, '
+/** The screens of the plugin and the dialogs of its pages. */
+const OWN = '.lda, :is(.path-local-delegateaccount, .path-admin-local-delegateaccount, '
     + '#page-admin-setting-local_delegateaccount_settings) .modal';
 
 /** What keeps its title: a frame needs it as its name, and Bootstrap reads the one of a popover. */
