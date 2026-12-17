@@ -20,7 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The page of a person opens with their active delegations, or with all of them when none is active. The **Status** menu shows the rest.
 - The buttons of a row that cannot be used, such as the ones to edit or revoke a delegation that is already revoked, are shown disabled, in grey, instead of disappearing.
 - In the details of a delegation, the name of the authorised user opens their profile, as the name of the delegated account does.
-- The names of the buttons, the pictures and the cut texts are shown in the tooltip of the theme, at once, instead of in the grey box of the browser. A text that is read whole has no tooltip.
+- The names of the buttons, the pictures and the cut texts are shown in the tooltip of the theme, at once, instead of in the grey box of the browser. A text that is read whole has no tooltip, and neither have the accounts of the user menu.
+- The four arrows of the pager are separate rounded squares, and the menu of the rows per page is as small as they are, as in the other plugins of Didactika.
 - The screens, the dialogs and the settings of the plugin use the components of the Didactika design system: search, filter menus, tables, pager, tabs, permission choices, empty and error states and the bar of the selected rows. Every colour comes from the theme of the site, and every screen works from 360 pixels.
 - Revoking delegations and lifting restrictions are confirmed in the same dialog, which says what happens and shows the error if the action fails.
 - The React components follow the structure of Moodle: one component for each file, the requests in `repository.ts`, the language strings read with `core/stringUtils` and tests with Jest.
@@ -40,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An end date before 1970 is rejected like any other that is earlier than the start date.
 - The pages of the site load while the files of the plugin are newer than its tables: the user menu waits for the upgrade to finish, and the controls of delegated sessions go on as soon as the plugin is installed.
 - The session permissions of a single delegation are announced in the singular.
+- The **Date** menu of the delegated activity shows the period that was chosen. In a delegation shorter than the period, such as one that started today, it said **Today** whatever the choice.
+- The icons that are wider than they are tall, such as the group of people of an empty list, are centred in their box.
 
 ## [1.3.7-m503] - 2026-12-15
 
