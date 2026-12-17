@@ -120,9 +120,11 @@
         }
     }
 
-    // The people of a cell, overlapped, each one ringed in the colour of the surface. The one under the pointer rises over the rest.
+    // The people of a cell, overlapped, each one ringed in the colour of the surface. The one under the pointer rises over the rest,
+    // but not over the header of the table.
     & [data-region="avatars"] {
         position: relative;
+        isolation: isolate;
         display: inline-flex;
         align-items: center;
 
