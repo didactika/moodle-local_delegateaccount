@@ -16,7 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - When an account was last used is kept with its delegation, so it no longer depends on the logs of the site or on how long they are kept. The upgrade takes it from the standard log. A page that stays open without being used does not count as a use.
 - The checkbox and the first column of the lists stay in view while the other columns scroll sideways, also on tablets and small laptops.
-- Each picture of the accounts in use shows the name of its own account, instead of the names of all of them.
+- Each picture of the accounts in use shows the name of its own account, instead of the names of all of them, and rises over the others under the pointer.
+- The page of a person opens with their active delegations, or with all of them when none is active. The **Status** menu shows the rest.
+- The buttons of a row that cannot be used, such as the ones to edit or revoke a delegation that is already revoked, are shown disabled, in grey, instead of disappearing.
+- In the details of a delegation, the name of the authorised user opens their profile, as the name of the delegated account does.
 - The screens, the dialogs and the settings of the plugin use the components of the Didactika design system: search, filter menus, tables, pager, tabs, permission choices, empty and error states and the bar of the selected rows. Every colour comes from the theme of the site, and every screen works from 360 pixels.
 - Revoking delegations and lifting restrictions are confirmed in the same dialog, which says what happens and shows the error if the action fails.
 - The React components follow the structure of Moodle: one component for each file, the requests in `repository.ts`, the language strings read with `core/stringUtils` and tests with Jest.
