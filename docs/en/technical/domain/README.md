@@ -32,7 +32,7 @@ The vertical position of an entity expresses its importance to the project objec
 
 | Entity | Level | Definition | Key attributes | Omitted attributes and why |
 | --- | --- | --- | --- | --- |
-| Delegation | 1 | The permission of one authorised user to open one account, for a period. | `realuserid`, `delegateduserid`, `timestart`, `timeend`, `timerevoked`, `notificationmode` | Audit columns (`usercreated`, `usermodified`, `userrevoked`, `timecreated`, `timemodified`) are in the [data model](../design/data-model/data-model.svg). |
+| Delegation | 1 | The permission of one authorised user to open one account, for a period. | `realuserid`, `delegateduserid`, `timestart`, `timeend`, `timerevoked`, `notificationmode` | The last use (`timelastused`) and the audit columns (`usercreated`, `usermodified`, `userrevoked`, `timecreated`, `timemodified`) are in the [data model](../design/data-model/data-model.svg). |
 | AuthorisedUser | 2 | A person who may open delegated accounts: a site administrator or someone holding `local/delegateaccount:use`. | Moodle user, capability | It is Moodle's `user`, not a table of the plugin. |
 | DelegatedAccount | 2 | The account that is opened. It must exist, be active and, by default, not be a site administrator. | Moodle user | It is Moodle's `user`, not a table of the plugin. |
 | SessionPermission | 2 | An override of one capability for delegated sessions: allow, prevent or prohibit. It applies to one delegation or, with `delegationid` 0, to every delegated session of the site. | `delegationid`, `capability`, `permission` | |
@@ -55,7 +55,7 @@ The vertical position of an entity expresses its importance to the project objec
 | RN-010 | A revoked delegation stays as history and can never be used again; the same pair can be delegated again. | Delegation | `manager::revoke_delegations` |
 | RN-011 | Revoking ends the sessions that are open through the delegation at once. | DelegatedSession | `manager::end_sessions` |
 | RN-012 | The activity of a delegation is limited to its start and its end. | ActivityRecord | `manager::get_delegation_activity_page` |
-| RN-013 | The activity of a delegation is searched by words, each in the component, the action or the name of the event, and limited to a period inside the delegation whose two days never go the wrong way round. | ActivityRecord | `manager::get_delegation_activity_page`, `external\get_activity_list` |
+| RN-013 | The activity of a delegation is searched by words, each in the component, the action or the name of the event, and limited to a period counted back from today or to two days that never go the wrong way round, always inside the delegation (RN-012). | ActivityRecord | `manager::get_delegation_activity_page`, `external\get_activity_list` |
 | RN-014 | A delegation that expired can be created again: the new one keeps its session permissions and the old one stays in the history as expired. | Delegation, SessionPermission | `manager::create_delegations` |
 | RN-015 | Nothing can be managed from inside a delegated session. | DelegatedSession | `permission::require_not_delegated` |
 | RN-016 | Lifting a restriction of the site for a delegation needs a second confirmation. | SessionPermission | `external\list_service::require_weakening_confirmed` |
