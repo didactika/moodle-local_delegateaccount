@@ -113,8 +113,15 @@
     vertical-align: 0;
 }
 
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) :is(.btn-icon, .icon-box) .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
 :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) :is(.btn-icon, .icon-box) .icon::before {
     display: block;
+    flex: none;
     line-height: 1;
 }
 
