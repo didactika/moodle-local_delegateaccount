@@ -28,7 +28,7 @@ use local_delegateaccount\permission;
  *
  * @package    local_delegateaccount
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class page {
     /**
@@ -36,16 +36,9 @@ final class page {
      *
      * @param string $scope authorised or historical.
      * @param string $id Identifier of the element of the list.
-     * @param bool $start Whether the page starts the list; the tabs of the management page start the list of the open tab.
      * @return array Context of local_delegateaccount/list/people.
      */
-    public static function people_list(string $scope, string $id, bool $start = true): array {
-        global $PAGE;
-
-        if ($start) {
-            $PAGE->requires->js_call_amd('local_delegateaccount/people', 'init', ['#' . $id]);
-        }
-
+    public static function people_list(string $scope, string $id): array {
         return [
             'id' => $id,
             'config' => json_encode(['scope' => $scope]),
@@ -53,6 +46,7 @@ final class page {
             'searchlabel' => get_string('search_people', 'local_delegateaccount'),
             'hasstatuses' => true,
             'statuses' => self::statuses(array_merge(listing::STATUSES, ['none'])),
+            'skeleton' => self::skeleton(),
         ];
     }
 
@@ -67,6 +61,7 @@ final class page {
     public static function delegation_list(int $realuserid, string $id, bool $start = true): array {
         global $PAGE;
 
+        $status = listing::initial_status($realuserid);
         $canupdate = permission::has(permission::UPDATE);
         $canrevoke = permission::has(permission::REVOKE);
         $canpermissions = has_capability(list_service::MANAGE_PERMISSIONS, \context_system::instance());
@@ -80,13 +75,11 @@ final class page {
             'config' => json_encode([
                 'realuserid' => $realuserid,
                 'canbulk' => $canbulk,
-                'canpermissions' => $canpermissions,
-                // On the page of one person the list opens with every status, so nothing of theirs is hidden at first.
-                'status' => $realuserid > 0 ? '' : 'active',
+                'status' => $status,
             ]),
             'initial' => self::first(get_delegation_list::class, ['filters' => [
                 'realuserid' => $realuserid,
-                'status' => $realuserid > 0 ? '' : 'active',
+                'status' => $status,
                 'search' => '',
             ]]),
             'searchlabel' => get_string($realuserid > 0 ? 'search_accounts' : 'search_delegations', 'local_delegateaccount'),
@@ -96,7 +89,19 @@ final class page {
             'canupdate' => $canupdate,
             'canrevoke' => $canrevoke,
             'canpermissions' => $canpermissions,
+            'skeleton' => self::skeleton(),
+            'showrealuser' => $realuserid === 0,
+            'canselect' => $canbulk,
         ];
+    }
+
+    /**
+     * The rows that stand for the ones of a list while it loads, so the page keeps its height.
+     *
+     * @return bool[] One item for each row.
+     */
+    public static function skeleton(): array {
+        return array_fill(0, 6, true);
     }
 
     /**

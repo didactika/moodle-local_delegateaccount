@@ -37,7 +37,7 @@ Quien permite un acceso tiene que poder ver cómo se usó. El informe lista los 
 ## Precondiciones
 
 - El administrador tiene `local/delegateaccount:viewactivity`.
-- Hay un almacén de registros SQL habilitado.
+- Hay un almacén de registros SQL activado.
 
 ## Postcondiciones
 
@@ -56,15 +56,15 @@ Quien permite un acceso tiene que poder ver cómo se usó. El informe lista los 
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 2 | No hay almacén de registros SQL habilitado. | Explica que no hay nada que leer. | Paso 1 |
-| A2 | 2 | Las fechas quedan fuera del periodo. | Las ajusta al inicio y al fin de la delegación. | Paso 3 |
+| A1 | 2 | No hay almacén de registros SQL activado. | Explica que no hay nada que leer. | Paso 1 |
+| A2 | 2 | El periodo elegido va más allá de la delegación. | Lee solo los días que están dentro de la delegación; el informe queda vacío si no hay ninguno. | Paso 3 |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
 | RN-012 | Los resultados se limitan al inicio y al fin de la delegación. |
-| RN-013 | Los periodos del menú de la fecha quedan dentro de la delegación, y sus dos días nunca quedan al revés: un día que pasa al otro mueve el otro hasta él. |
+| RN-013 | Los periodos del menú de la fecha se cuentan hacia atrás desde hoy, dure lo que dure la delegación, y el menú muestra el que se eligió. Sus dos días nunca quedan al revés: un día que pasa al otro mueve el otro hasta él. |
 
 ## Especificación
 

@@ -19,7 +19,7 @@ Estereotipos: `<<boundary>>` interfaz, `<<control>>` coordinación, `<<entity>>`
 | Gestor de delegaciones | control | Crea, actualiza y revoca delegaciones, decide si se permite el acceso e inicia la sesión. |
 | Vigilante de sesión | control | Verifica una sesión delegada en cada petición y la cierra cuando deja de ser válida. |
 | Política de permisos | control | Asigna a cada acción del plugin su capacidad. |
-| Permisos de sesión | control | Guarda las sobrescrituras y las aplica a los datos de acceso de una sesión. |
+| Permisos de sesión | control | Guarda las excepciones y las aplica a los datos de acceso de una sesión. |
 | Notificador | control | Construye y envía los mensajes sobre una delegación. |
 | Delegación, Permiso de sesión | entidad | La información guardada. |
 

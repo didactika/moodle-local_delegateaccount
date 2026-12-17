@@ -18,12 +18,16 @@
  *
  * @module     local_delegateaccount/accounts
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import {getString} from 'core/str';
-import List from 'local_delegateaccount/local/list';
-import {init as fitTables} from 'local_delegateaccount/fit_tables';
+import {prefetchTemplates} from 'core/prefetch';
+import {getStrings} from 'core/str';
+import {getMyAccounts} from 'local_delegateaccount/local/accounts/repository';
+import List from 'local_delegateaccount/local/list/list';
+
+/** Template of the cards. */
+const TEMPLATE = 'local_delegateaccount/accounts/cards';
 
 /**
  * Starts the list of accounts.
@@ -32,20 +36,18 @@ import {init as fitTables} from 'local_delegateaccount/fit_tables';
  * @returns {Promise<List>}
  */
 export const init = async(selector) => {
-    // The box of the table takes the height the window leaves it.
-    fitTables();
-    const root = document.querySelector(selector);
-    const [emptytitle, emptytext] = await Promise.all([
-        getString('empty_mine_title', 'local_delegateaccount'),
-        getString('empty_mine_text', 'local_delegateaccount'),
+    prefetchTemplates([TEMPLATE]);
+    const [title, text] = await getStrings([
+        {key: 'empty_mine_title', component: 'local_delegateaccount'},
+        {key: 'empty_mine_text', component: 'local_delegateaccount'},
     ]);
-    const list = new List(root, {
-        method: 'local_delegateaccount_get_my_accounts',
-        template: 'local_delegateaccount/accounts/cards',
+    const list = new List(document.querySelector(selector), {
+        template: TEMPLATE,
         defaults: {search: '', page: 0, perpage: 12},
-        args: (state) => ({search: state.search, page: state.page, perpage: state.perpage}),
-        context: (response) => ({rows: response.rows.map((row) => ({...row, user: {...row.user, size: 50}}))}),
-        empty: () => ({icon: 'i/switch', title: emptytitle, text: emptytext}),
+        filters: ['search'],
+        fetch: getMyAccounts,
+        context: (rows) => ({rows: rows.map((row) => ({...row, user: {...row.user, size: 50}}))}),
+        empty: () => ({icon: 'i/switch', title, text}),
     });
     await list.init();
     return list;

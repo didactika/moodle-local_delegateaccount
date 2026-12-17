@@ -14,7 +14,7 @@ state "openDelegatedAccount" as openDelegatedAccount {
   Checking --> Menu : System refuses and says why
   Checking --> Working : System starts login-as and applies the session permissions
   Working --> Working : System verifies the delegation on every request
-  Working --> Ended : Authorised user returns to their account
+  Working --> Ended : Authorised user logs out
   Working --> Ended : System ends a session that is no longer valid
   Ended --> [*]
 

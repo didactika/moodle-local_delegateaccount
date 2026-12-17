@@ -36,7 +36,7 @@ La persona autorizada necesita ver o hacer algo como otra persona. El plugin se 
 
 ## Precondiciones
 
-- La persona ha iniciado sesión, está activa y es administradora del sitio o tiene `local/delegateaccount:use`.
+- La persona ha iniciado sesión, está activa y administra el sitio o tiene `local/delegateaccount:use`.
 - Existe una delegación activa de la persona a la cuenta.
 
 ## Postcondiciones
@@ -52,7 +52,7 @@ La persona autorizada necesita ver o hacer algo como otra persona. El plugin se 
 | 2 | Elige una cuenta. | Vuelve a comprobar el derecho de uso, la delegación, el estado de la cuenta y la protección de administradores. |
 | 3 | | Inicia el acceso como otro usuario de Moodle, marca el usuario de la sesión (`$USER`) con el id de la delegación y aplica los permisos de sesión. |
 | 4 | Trabaja en la cuenta. | En cada petición verifica la delegación y vuelve a aplicar los permisos. |
-| 5 | Elige **Volver a mi cuenta**. | Termina la sesión de acceso como otro usuario. |
+| 5 | Cierra sesión. | Termina la sesión. |
 
 ## Flujos alternativos
 
@@ -60,7 +60,7 @@ La persona autorizada necesita ver o hacer algo como otra persona. El plugin se 
 | --- | --- | --- | --- | --- |
 | A1 | 2 | La persona no tiene permiso o la delegación no existe. | Rechaza con `error_unauthorised`. | Fin |
 | A2 | 2 | La cuenta está borrada, suspendida o es la de invitado. | Rechaza con `error_targetunavailable`. | Fin |
-| A3 | 2 | La cuenta es de una administradora del sitio y la protección está activa. | Rechaza con `error_privilegedtarget`. | Fin |
+| A3 | 2 | La cuenta es de un administrador del sitio y la protección está activa. | Rechaza con `error_privilegedtarget`. | Fin |
 | A4 | 4 | La delegación se revoca, caduca o la cuenta se suspende. | Cierra la sesión y explica el motivo en la página de acceso. | Fin |
 
 ## Reglas de negocio
@@ -68,7 +68,7 @@ La persona autorizada necesita ver o hacer algo como otra persona. El plugin se 
 | ID | Regla |
 | --- | --- |
 | RN-003 | El acceso se comprueba cada vez. |
-| RN-004 | Las administradoras están protegidas por defecto. |
+| RN-004 | Los administradores están protegidos por defecto. |
 | RN-006 | Una sesión que deja de ser válida se cierra. |
 
 ## Especificación

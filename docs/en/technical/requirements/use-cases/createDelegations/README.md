@@ -50,7 +50,7 @@ Some people need to work inside another person's account: support fixing a profi
 | --- | --- | --- |
 | 1 | Opens **Delegated accounts** and chooses **Create delegations**. | Shows the dialog. |
 | 2 | Chooses the authorised users and the accounts, a start, an optional end and the notification mode. | Validates the period and the users. |
-| 3 | Confirms. | Skips pairs that already have an active delegation and pairs of a user with themselves. |
+| 3 | Confirms. | Skips pairs that already have an active or scheduled delegation and pairs of a user with themselves. |
 | 4 | | Checks the bulk limit and the limit of delegations per person. |
 | 5 | | Inserts one record per new pair in one transaction and triggers `delegation_created` for each. |
 | 6 | | Sends the notifications and shows how many delegations were created. |
@@ -60,15 +60,16 @@ Some people need to work inside another person's account: support fixing a profi
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
 | A1 | 2 | The end is before the start, or the period is longer than the maximum duration. | Shows the error and keeps the dialog open. | Step 2 |
-| A2 | 3 | Every pair already has an active delegation. | Creates nothing and says so. | End |
+| A2 | 3 | Every pair already has an active or scheduled delegation. | Creates nothing and says so. | End |
 | A3 | 4 | The action would exceed the bulk limit or the limit of a person. | Shows the error; nothing is created. | Step 2 |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
-| RN-002 | One active delegation per pair. |
+| RN-002 | One current delegation per pair. |
 | RN-005 | Limits per person and per bulk action. |
+| RN-014 | A delegation that expired can be created again. |
 
 ## Specification
 

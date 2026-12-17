@@ -32,7 +32,7 @@ Análisis: [README](../../../analysis/use-cases/editSessionPermissions/README.md
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `session_capabilities::update(delegationid, changes)` | id de delegación (0 es el sitio), mapa de capacidad a permiso | número de sobrescrituras cambiadas | capacidad desconocida, permiso no válido |
+| `session_capabilities::update(delegationid, changes)` | id de delegación (0 es el sitio), mapa de capacidad a permiso | número de excepciones cambiadas | capacidad desconocida, permiso no válido |
 
 ## Datos que toca
 

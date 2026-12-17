@@ -34,7 +34,8 @@ may change with the screens; integrations should prefer the functions above.
 
 An override can only set `1` (Allow), `-1` (Prevent) or `-1000` (Prohibit), Moodle's own values.
 Allow is refused unless the calling user is a site administrator, also when it is copied from
-another delegation. Bulk changes are written in batches of 500 delegations and are not limited by
+another delegation. Lifting a restriction of the site for a delegation is refused with
+`error_weakensite` unless the call sends `confirmweaken=1`. Bulk changes are written in batches of 500 delegations and are not limited by
 **Maximum records per bulk action**, which still applies to creating, editing and revoking.
 
 `local/delegateaccount:manage` grants every function above except the ones of session
@@ -62,6 +63,9 @@ creation-result and serialisation helpers.
   every supplied user should receive every supplied target account.
 - An existing non-revoked user-target pair returns `unchanged`; the operation
   does not create a duplicate.
+- An expired delegation can be created again: a new record replaces it, keeps its session permissions,
+  and the expired one stays in the history.
+- Nothing can be managed from inside a delegated session: the calls fail with `error_delegatedsession`.
 - The same user cannot be both the authorised user and target account.
 - Suspended, deleted, guest, unauthorised and protected site administrator
   accounts are rejected using the same rules as the web interface.

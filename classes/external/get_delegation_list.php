@@ -31,7 +31,7 @@ use local_delegateaccount\session_capabilities;
  * @package    local_delegateaccount
  * @category   external
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class get_delegation_list extends list_service {
     /**
@@ -42,7 +42,7 @@ final class get_delegation_list extends list_service {
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             'filters' => self::filters_structure(),
-            'sort' => new external_value(PARAM_ALPHA, 'account, user, start or end.', VALUE_DEFAULT, 'account'),
+            'sort' => new external_value(PARAM_ALPHA, 'account, user, start, end or lastused.', VALUE_DEFAULT, 'account'),
             'direction' => new external_value(PARAM_ALPHA, 'asc or desc.', VALUE_DEFAULT, 'asc'),
             'page' => new external_value(PARAM_INT, 'Zero-based page.', VALUE_DEFAULT, 0),
             'perpage' => new external_value(PARAM_INT, 'Rows per page, from 1 to 100, or 0 for all.', VALUE_DEFAULT, 12),

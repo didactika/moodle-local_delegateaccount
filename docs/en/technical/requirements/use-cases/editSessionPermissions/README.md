@@ -48,7 +48,7 @@ A delegated session has the permissions of the account it opens. An administrato
 | Step | Actor | System |
 | --- | --- | --- |
 | 1 | Opens the permissions of a delegation, or the site defaults. | Shows each capability with its effective permission. |
-| 2 | Sets a capability to allow, prevent or prohibit, or back to inherit. | Validates the changes. |
+| 2 | Sets a capability to allow, prevent or prohibit, or back to **Not set**. | Validates the changes. |
 | 3 | Saves. | Writes the overrides, triggers `session_permissions_updated` and clears what was cached. |
 
 ## Alternative flows
@@ -57,12 +57,14 @@ A delegated session has the permissions of the account it opens. An administrato
 | --- | --- | --- | --- | --- |
 | A1 | 2 | A capability does not exist or a permission is not allow, prevent or prohibit. | Rejects the change. | Step 2 |
 | A2 | 1 | The administrator wants to copy the permissions of one delegation to others. | Copies them, replacing or merging. | End |
+| A3 | 3 | The changes lift a restriction of the site. | Asks for a second confirmation; without it, saves nothing. | Step 2 |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
 | RN-007 | Overrides are re-applied on every request of a delegated session. |
+| RN-016 | Lifting a restriction of the site needs a second confirmation. |
 
 ## Specification
 

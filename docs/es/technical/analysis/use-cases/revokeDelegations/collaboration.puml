@@ -4,17 +4,17 @@ hide empty members
 skinparam linetype polyline
 top to bottom direction
 
-class "Administrator" as user <<actor>>
-class "Delegations page" as screen <<boundary>>
-class "Delegation manager" as manager <<control>>
-class "Session guard" as guard <<control>>
-class "Notifier" as notifier <<control>>
-class "Delegation" as delegation <<entity>>
+class "Administrador" as user <<actor>>
+class "Página de delegaciones" as screen <<boundary>>
+class "Gestor de delegaciones" as manager <<control>>
+class "Guardián de la sesión" as guard <<control>>
+class "Notificador" as notifier <<control>>
+class "Delegación" as delegation <<entity>>
 
-user --> screen : 1: confirms the revocation
-screen --> manager : 2: revoke(delegations)
-manager --> delegation : 3: marks them revoked, in one transaction
-manager --> guard : 4: ends the sessions open through them
-manager --> notifier : 5: notifies
+user --> screen : 1: confirma la revocación
+screen --> manager : 2: revocar(delegaciones)
+manager --> delegation : 3: las marca como revocadas, en una transacción
+manager --> guard : 4: cierra las sesiones abiertas por ellas
+manager --> notifier : 5: notifica
 
 @enduml

@@ -19,8 +19,8 @@ Design: [README](../../../design/use-cases/revokeDelegations/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `manager::revoke_delegations` | service | `classes/manager.php:516` | yes |
-| `manager::end_sessions` | service | `classes/manager.php:354` | yes |
+| `manager::revoke_delegations` | service | `classes/manager.php` | yes |
+| `manager::end_sessions` | service | `classes/manager.php` | yes |
 | Revocation event | event | `classes/event/delegation_revoked.php` | yes |
 
 ## Tests

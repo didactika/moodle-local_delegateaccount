@@ -9,7 +9,7 @@ All capabilities apply in the system context.
 | Capability | Default roles | Allows the user to |
 |---|---|---|
 | `local/delegateaccount:use` | None | Open the accounts delegated to them |
-| `local/delegateaccount:view` | Manager | See delegations and the management pages |
+| `local/delegateaccount:view` | Manager | View delegations and the management pages |
 | `local/delegateaccount:create` | Manager | Create delegations |
 | `local/delegateaccount:update` | Manager | Change the period and notification choice of delegations |
 | `local/delegateaccount:revoke` | Manager | Revoke delegations |

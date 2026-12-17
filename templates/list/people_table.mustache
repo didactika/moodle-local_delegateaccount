@@ -1,5 +1,5 @@
 {{!
-    This file is part of Moodle - http://moodle.org/
+    This file is part of Moodle - https://moodle.org/
 
     Moodle is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -12,7 +12,7 @@
     GNU General Public License for more details.
 
     You should have received a copy of the GNU General Public License
-    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
     @template local_delegateaccount/list/people_table
@@ -21,10 +21,11 @@
     delegations. A row is opened by the name of the person.
 
     @copyright  2026 Didactika.org
-    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
     Example context (json):
     {
+        "skeleton": [],
         "rows": [
             {
                 "user": {
@@ -40,7 +41,8 @@
                     {"id": 8, "fullname": "John Roe", "hasimage": false, "initials": "JR", "size": 30}
                 ],
                 "moreaccounts": 0,
-                "accountnames": "John Roe",
+                "morelabel": "View all delegated accounts of Jane Doe",
+                "url": "https://moodle.example/local/delegateaccount/pages/delegations.php?realuserid=7",
                 "next": {"kind": "ends", "label": "Ends on 26 December 2026", "relative": "in 34 days", "tone": "secondary"},
                 "cancreate": true,
                 "addlabel": "Create delegations for Jane Doe"
@@ -48,43 +50,49 @@
         ]
     }
 }}
-<table class="table">
-    <caption class="sr-only visually-hidden">{{#str}}list_caption_people, local_delegateaccount{{/str}}</caption>
+<table class="table table-hover">
+    <caption class="visually-hidden">{{#str}}list_caption_people, local_delegateaccount{{/str}}</caption>
+    <colgroup><col data-column="name"><col><col><col data-column="actions"></colgroup>
     <thead>
         <tr>
-            <th scope="col" data-sort="name"><button type="button" class="btn btn-link" data-focuskey="sort-name">{{#str}}authoriseduser, local_delegateaccount{{/str}}</button></th>
-            <th scope="col" data-sort="accounts"><button type="button" class="btn btn-link" data-focuskey="sort-accounts">{{#str}}current_accounts, local_delegateaccount{{/str}}</button></th>
-            <th scope="col" data-sort="next"><button type="button" class="btn btn-link" data-focuskey="sort-next">{{#str}}next_change, local_delegateaccount{{/str}}</button></th>
-            <th scope="col" class="text-end text-nowrap" data-column="actions"><span class="sr-only visually-hidden">{{#str}}actions{{/str}}</span></th>
+            <th scope="col" data-sort="name"><button type="button" class="table-sort" data-action="sort" data-focuskey="sort-name">{{#str}}authoriseduser, local_delegateaccount{{/str}}</button></th>
+            <th scope="col" data-sort="accounts"><button type="button" class="table-sort" data-action="sort" data-focuskey="sort-accounts">{{#str}}current_accounts, local_delegateaccount{{/str}}</button></th>
+            <th scope="col" data-sort="next"><button type="button" class="table-sort" data-action="sort" data-focuskey="sort-next">{{#str}}next_change, local_delegateaccount{{/str}}</button></th>
+            <th scope="col" class="table-actions"><span class="visually-hidden">{{#str}}actions{{/str}}</span></th>
         </tr>
     </thead>
     <tbody>
+        {{#skeleton}}
+            <tr aria-hidden="true">
+                <th><span class="d-flex flex-column"><span class="placeholder w-75"></span><span class="placeholder w-50 small"></span></span></th>
+                <td><span class="placeholder w-50"></span></td>
+                <td><span class="placeholder w-75"></span></td>
+                <td class="table-actions"><span class="placeholder"></span></td>
+            </tr>
+        {{/skeleton}}
         {{#rows}}
             <tr>
                 <th scope="row">{{#user}}{{> local_delegateaccount/shared/person }}{{/user}}</th>
                 <td>
                     {{#accounts.0}}
-                        <span class="d-inline-flex align-items-center" data-region="accounts" title="{{accountnames}}">
-                            {{#accounts}}{{> local_delegateaccount/shared/avatar }}{{/accounts}}
-                            {{#moreaccounts}}<span class="userinitials size-30">{{#str}}current_accounts_more, local_delegateaccount, {{moreaccounts}}{{/str}}</span>{{/moreaccounts}}
-                            <span class="sr-only visually-hidden">{{accountnames}}</span>
+                        <span data-region="avatars">
+                            {{#accounts}}<span role="img" aria-label="{{fullname}}" title="{{fullname}}">{{> local_delegateaccount/shared/avatar }}</span>{{/accounts}}
+                            {{#moreaccounts}}<a class="userinitials size-30" href="{{user.url}}" title="{{morelabel}}">{{#str}}current_accounts_more, local_delegateaccount, {{moreaccounts}}{{/str}}<span class="visually-hidden"> {{morelabel}}</span></a>{{/moreaccounts}}
                         </span>
                     {{/accounts.0}}
                     {{^accounts.0}}<span class="text-muted">{{#str}}current_accounts_none, local_delegateaccount{{/str}}</span>{{/accounts.0}}
                 </td>
                 <td>
                     {{#next.kind}}
-                        <span class="d-flex flex-column">
-                            <span class="badge rounded-pill text-bg-{{next.tone}} align-self-start">{{next.label}}</span>
+                        <span class="d-flex flex-column align-items-start gap-1">
+                            <span class="badge badge-soft rounded-pill text-bg-{{next.tone}}">{{next.label}}</span>
                             <span class="small text-muted">{{next.relative}}</span>
                         </span>
                     {{/next.kind}}
                     {{^next.kind}}<span class="text-muted">{{next.label}}</span>{{/next.kind}}
                 </td>
-                <td class="text-end text-nowrap" data-column="actions">
-                    {{#cancreate}}
-                        <button type="button" class="btn btn-link btn-icon btn-sm text-primary" data-action="create" data-id="{{user.id}}" title="{{addlabel}}" aria-label="{{addlabel}}">{{#pix}}t/add, core{{/pix}}</button>
-                    {{/cancreate}}
+                <td class="table-actions">
+                    <button type="button" class="btn btn-primary btn-tonal btn-icon btn-sm" data-action="create" data-id="{{user.id}}"{{#cancreate}} title="{{addlabel}}"{{/cancreate}} aria-label="{{addlabel}}"{{^cancreate}} disabled{{/cancreate}}>{{#pix}}t/add, core{{/pix}}</button>
                 </td>
             </tr>
         {{/rows}}

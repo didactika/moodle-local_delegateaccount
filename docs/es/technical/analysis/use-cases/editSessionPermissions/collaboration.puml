@@ -4,15 +4,15 @@ hide empty members
 skinparam linetype polyline
 top to bottom direction
 
-class "Administrator" as user <<actor>>
-class "Permission editor" as screen <<boundary>>
-class "Session permissions" as permissions <<control>>
-class "Permission policy" as policy <<control>>
-class "Session permission" as override <<entity>>
+class "Administrador" as user <<actor>>
+class "Editor de permisos" as screen <<boundary>>
+class "Permisos de sesión" as permissions <<control>>
+class "Política de permisos" as policy <<control>>
+class "Permiso de sesión" as override <<entity>>
 
-user --> screen : 1: sets capabilities
-screen --> policy : 2: may this user manage permissions?
-screen --> permissions : 3: update(delegation, changes)
-permissions --> override : 4: validates and writes
+user --> screen : 1: establece capacidades
+screen --> policy : 2: ¿puede gestionar permisos este usuario?
+screen --> permissions : 3: actualizar(delegación, cambios)
+permissions --> override : 4: valida y escribe
 
 @enduml

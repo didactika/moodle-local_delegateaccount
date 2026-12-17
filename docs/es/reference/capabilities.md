@@ -18,4 +18,4 @@ Todas las capacidades se aplican en el contexto del sistema.
 | `local/delegateaccount:managepermissions` | Ninguno | Cambiar los permisos de sesión del sitio (requiere además `moodle/site:config`) y de las delegaciones |
 
 > [!WARNING]
-> Quien puede crear delegaciones decide quién puede acceder como quién. Conceda `local/delegateaccount:create` y `local/delegateaccount:manage` solo a personas en las que confiaría para usar **Acceder como** de Moodle.
+> Quien puede crear delegaciones decide quién puede acceder como quién. Conceda `local/delegateaccount:create` y `local/delegateaccount:manage` solo a personas en las que confiaría para usar **Entrar como** de Moodle.

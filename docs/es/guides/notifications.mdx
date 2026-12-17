@@ -6,18 +6,36 @@ order: 35
 
 El plugin puede enviar un mensaje a las personas implicadas cuando se crea o se revoca una delegación. Usted decide la política del sitio y, cuando el sitio lo permite, la persona que crea la delegación decide cada vez.
 
-<Screenshot src="asset:settings-notifications.webp" alt="La pestaña Notificaciones de los ajustes del plugin" caption="La política de notificaciones, los destinatarios y los mensajes." url="/admin/settings.php?section=local_delegateaccount_settings" />
+<Screenshot src="asset:settings-notifications.webp" alt="La pestaña Notificaciones de la configuración del plugin" caption="La política de notificaciones, los destinatarios y la notificación de prueba." url="/admin/settings.php?section=local_delegateaccount_settings" />
 
 <Steps>
-1. Abra **Administración del sitio > Extensiones > Plugins locales > Ajustes de Cuentas delegadas** y vaya a la pestaña **Notificaciones**.
+1. Abra **Administración del sitio > Extensiones > Extensiones locales > Configuración de las cuentas delegadas** y vaya a la pestaña **Notificaciones**.
 2. Elija la **Política de notificaciones**: que elija la persona que crea la delegación, notificar siempre o no notificar nunca.
 3. Elija quién la recibe: el usuario autorizado, la cuenta delegada, o ambos, y si revocar también notifica.
-4. En la pestaña **Mensajes**, escriba un asunto y un mensaje para cada idioma instalado, o déjelos vacíos para usar el texto incorporado.
+4. Si lo desea, escriba sus propios textos en la pestaña **Mensajes**. Los menús **Mensaje** e **Idioma** eligen qué asunto y qué mensaje muestra la página.
 </Steps>
 
-Cada destinatario recibe la notificación en el idioma de su perfil, o en el idioma del sitio cuando el suyo no está instalado. Un mensaje personalizado se envía sin cambios a ambos destinatarios, así que escríbalo para que se lea bien en los dos casos. Los campos vacíos usan el texto incorporado, redactado para cada destinatario.
+## Mensajes propios
+
+Hay cuatro mensajes, dos por cada acción: acceso concedido o revocado, al usuario autorizado o a la cuenta delegada. Cada uno tiene un asunto y un mensaje por cada idioma instalado, y un campo vacío usa el texto integrado. Cada destinatario recibe la notificación en el idioma de su perfil, o en el idioma del sitio cuando el suyo no está instalado.
+
+<Screenshot src="asset:settings-messages.webp" alt="La pestaña Mensajes de la configuración del plugin, con los menús para elegir el mensaje y el idioma" caption="Los dos menús eligen el mensaje que se cambia; no se guardan." url="/admin/settings.php?section=local_delegateaccount_settings" />
+
+Los asuntos y los mensajes admiten estos marcadores:
+
+| Marcador | Se sustituye por |
+|---|---|
+| `{$a->recipient}` | Quien recibe el mensaje |
+| `{$a->authoriseduser}` | El usuario autorizado |
+| `{$a->delegateduser}` | La cuenta delegada |
+| `{$a->actor}` | Quien concedió o revocó el acceso |
+| `{$a->timestart}` | Cuándo empieza el acceso |
+| `{$a->timeend}` | Cuándo termina el acceso |
+| `{$a->sitefullname}` | El nombre completo del sitio |
+| `{$a->siteurl}` | La dirección del sitio |
+| `{$a->accountsurl}` | La dirección de **Mis cuentas delegadas** |
 
 > [!TIP]
-> Use **Enviarme una notificación de prueba**, debajo de estos ajustes, para recibir el asunto y el mensaje guardados de un idioma tal como los verían ambos destinatarios. Guarde antes los cambios.
+> Use **Enviar una notificación de prueba**, en la pestaña **Notificaciones**, para recibir los mensajes guardados de una acción en un idioma, tal como los recibiría cada uno de los dos destinatarios. Guarde antes los cambios.
 
-Los mensajes usan el proveedor **Notificaciones de cuentas delegadas**, enviado como notificaciones web y por correo por defecto; los usuarios y los administradores pueden cambiarlo en las preferencias de notificación habituales. Cada ajuste está descrito en la [referencia de ajustes](page:reference/settings).
+Las notificaciones llegan desde la dirección de no responder, con el nombre completo del sitio. Usan el proveedor **Notificaciones de cuentas delegadas**, enviado como notificaciones web y por correo por defecto; los usuarios y los administradores pueden cambiarlo en las preferencias de notificación habituales. Cada ajuste está descrito en la [referencia de la configuración](page:reference/settings).

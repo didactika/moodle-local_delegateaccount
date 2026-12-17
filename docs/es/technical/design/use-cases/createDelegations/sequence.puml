@@ -3,26 +3,29 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-actor "Administrator" as actor
-participant "create.js" as js
-participant "external create_delegations" as service
+actor "Administrador" as actor
+participant "Diálogo de creación" as js
+participant "assign_dynamic_form" as service
 participant "manager" as manager
 database "local_delegateaccount" as table
 participant "notification_manager" as notifier
 
-actor -> js : submit the dialog
-js -> service : create_delegations(users, accounts, options)
-service -> manager : create_delegations(...)
-manager -> manager : validate period, users, bulk and person limits
-manager -> table : start transaction
-loop each new pair
-  manager -> table : insert record
-  manager -> manager : trigger delegation_created
+actor -> js : envía el diálogo
+js -> service : process_dynamic_submission()
+service -> manager : create_delegations(users, accounts, options)
+manager -> manager : valida periodo, usuarios y límites masivo y por persona
+manager -> table : inicia la transacción
+loop cada par nuevo
+  opt una delegación caducada del par
+    manager -> table : la conserva como historial y copia sus permisos
+  end
+  manager -> table : inserta el registro
+  manager -> manager : lanza delegation_created
 end
-manager -> table : commit
-manager -> notifier : notify(delegation, created)
-manager --> service : count
-service --> js : count
-js --> actor : confirmation
+manager -> table : confirma la transacción
+manager -> notifier : notify(delegación, creada)
+manager --> service : cuántas
+service --> js : cuántas
+js --> actor : confirmación
 
 @enduml

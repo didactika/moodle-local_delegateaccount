@@ -4,7 +4,7 @@ summary: Las dos condiciones que deben cumplirse, la vida de una delegación y c
 order: 20
 ---
 
-Delegate Account no abre cuentas por sí mismo: decide si se puede usar **Acceder como** de Moodle para un par de usuarios concreto en un momento concreto.
+Delegate Account no abre cuentas por sí mismo: decide si se puede usar **Entrar como** de Moodle para un par de usuarios concreto en un momento concreto.
 
 ## Dos condiciones
 
@@ -26,7 +26,7 @@ Cada delegación pasa por cuatro estados, y el estado se calcula a partir de sus
 | <Badge text="Caducada" variant="caution" /> | Ha pasado la fecha de fin |
 | <Badge text="Revocada" variant="danger" /> | Un administrador la terminó. Las delegaciones revocadas se conservan como registro |
 
-Para dar acceso de nuevo cuando una delegación caduca, [edite la delegación caducada](page:guides/manage-delegations) en lugar de crear una nueva.
+Para dar acceso de nuevo cuando una delegación caduca, [créela otra vez](page:guides/create-delegations) o edite el periodo de la caducada. Una delegación nueva conserva los permisos de sesión de la que sustituye, y la anterior se queda en el historial como caducada.
 
 ## Cuándo termina una sesión delegada
 
@@ -34,7 +34,13 @@ El acceso se comprueba al abrir la cuenta y de nuevo en cada página mientras du
 
 - la delegación caduca;
 - la persona pierde el permiso;
-- la cuenta se suspende o se elimina;
-- la cuenta pasa a ser administrador del sitio mientras eso esté protegido (vea [el modelo de seguridad](page:concepts/security-model)).
+- la cuenta se suspende;
+- la cuenta pasa a ser administrador del sitio mientras eso esté protegido (consulte [el modelo de seguridad](page:concepts/security-model)).
 
 Nada depende de cron: las fechas de inicio y de fin se comprueban cada vez, de modo que las delegaciones empiezan y terminan a tiempo.
+
+Eliminar una cuenta revoca sus delegaciones, tanto si era el usuario autorizado como la cuenta delegada, y no notifica a nadie.
+
+## En qué cursos entra la sesión
+
+Lo decide la cuenta delegada: el usuario autorizado entra en los cursos en los que puede entrar la cuenta, aunque no esté matriculado en ellos.
