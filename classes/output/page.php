@@ -20,6 +20,7 @@ use core_external\external_api;
 use local_delegateaccount\external\get_delegation_list;
 use local_delegateaccount\external\get_user_list;
 use local_delegateaccount\external\list_service;
+use local_delegateaccount\local\listing;
 use local_delegateaccount\permission;
 
 /**
@@ -50,21 +51,21 @@ final class page {
      * @return array Properties of local_delegateaccount/DelegationList.
      */
     public static function delegation_list(int $realuserid): array {
+        $status = listing::initial_status($realuserid);
         $canupdate = permission::has(permission::UPDATE);
         $canrevoke = permission::has(permission::REVOKE);
         $canpermissions = has_capability(list_service::MANAGE_PERMISSIONS, \context_system::instance());
 
         return [
             'realuserid' => $realuserid,
-            // On the page of one person the list opens with every status, so nothing of theirs is hidden at first.
-            'status' => $realuserid > 0 ? '' : 'active',
+            'status' => $status,
             'canbulk' => $canupdate || $canrevoke || $canpermissions,
             'canupdate' => $canupdate,
             'canrevoke' => $canrevoke,
             'canpermissions' => $canpermissions,
             'initial' => self::first(get_delegation_list::class, ['filters' => [
                 'realuserid' => $realuserid,
-                'status' => $realuserid > 0 ? '' : 'active',
+                'status' => $status,
                 'search' => '',
             ]]),
         ];

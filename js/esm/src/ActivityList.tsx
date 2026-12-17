@@ -63,7 +63,7 @@ function Events({rows, perpage}: {rows: ActivityRow[] | null; perpage: number}) 
                         {row.eventurl
                             ? <a className="text-truncate" href={row.eventurl} title={row.eventname}>{row.eventname}</a>
                             : <span className="text-truncate" title={row.eventname}>{row.eventname}</span>}
-                        <span className="small fw-normal text-muted text-truncate" title={row.description}>
+                        <span className="small fw-normal text-muted text-truncate" title={`${row.component} · ${row.description}`}>
                             {row.component} · {row.description}
                         </span>
                     </span>

@@ -120,20 +120,55 @@
         }
     }
 
-    // The people of a cell, overlapped, each one ringed in the colour of the surface.
+    // The people of a cell, overlapped, each one ringed in the colour of the surface. The one under the pointer rises over the rest,
+    // but not over the header of the table.
     & [data-region="avatars"] {
+        position: relative;
+        isolation: isolate;
         display: inline-flex;
         align-items: center;
 
-        & > :is(.userinitials, .userpicture) {
+        & > * {
+            position: relative;
+            display: flex;
             flex: none;
-            margin: 0;
             border-radius: 50%;
             box-shadow: 0 0 0 2px var(--dd-surface);
+            transition: transform var(--dd-ease);
+
+            &:is(:hover, :focus-visible) {
+                z-index: 1;
+                transform: translateY(-0.25rem);
+            }
+
+            // The room it leaves under it still counts as the picture, so it does not shake with the pointer on its lower edge.
+            &:hover::after {
+                content: "";
+                position: absolute;
+                inset: 0 0 -0.25rem;
+            }
         }
 
-        & > * + :is(.userinitials, .userpicture) {
+        & > * + * {
             margin-inline-start: -0.5rem;
+        }
+
+        & > span {
+            cursor: default;
+        }
+
+        & :is(.userinitials, .userpicture) {
+            margin: 0;
+            border-radius: 50%;
+        }
+
+        & > a {
+            text-decoration: none;
+
+            &:is(:hover, :focus-visible) {
+                background-color: var(--dd-primary-soft-2);
+                color: var(--dd-primary-ink);
+            }
         }
     }
 
@@ -216,5 +251,13 @@
 @media (prefers-reduced-motion: reduce) {
     #{$lda} :is([data-region="floatbar"], [data-region="savebar"]) {
         animation: none;
+    }
+
+    #{$lda} [data-region="avatars"] > * {
+        transition: none;
+
+        &:is(:hover, :focus-visible) {
+            transform: none;
+        }
     }
 }

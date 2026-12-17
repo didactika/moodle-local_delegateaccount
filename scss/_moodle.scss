@@ -6,7 +6,7 @@
 // @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
 // The guided tour of delegated accounts is shown only to people who have the submenu. Its popover has no arrow, and the
-// steps that wait for a click on the user menu have no Next or End button, so the tour cannot be skipped from the popover.
+// steps that wait for a click on the user menu have no Next button; the one that leaves the tour is always there.
 // The selectors name the controls of Moodle's user menu one by one, so their lines are longer than the rest.
 body:has(#carousel-item-delegatedaccounts, template[data-region="local-delegateaccount-usermenu-source"]):has(
     #user-menu-toggle[data-flexitour="highlight"],
@@ -19,7 +19,7 @@ body:has(#carousel-item-delegatedaccounts, template[data-region="local-delegatea
 body:has(#carousel-item-delegatedaccounts, template[data-region="local-delegateaccount-usermenu-source"]):has(
     #user-menu-toggle[data-flexitour="highlight"],
     a[data-carousel-target-id="carousel-item-delegatedaccounts"][data-flexitour="highlight"]
-) span[data-flexitour="container"] .modal-footer {
+) span[data-flexitour="container"] [data-role="next"] {
     display: none;
 }
 

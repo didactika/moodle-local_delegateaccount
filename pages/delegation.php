@@ -62,7 +62,7 @@ $PAGE->navbar->add($label, $url);
 $status = manager::get_delegation_status($delegation);
 $open = $status !== manager::STATUS_REVOKED;
 $displayend = manager::get_delegation_display_end($delegation);
-$lastaccess = manager::get_last_delegated_access($delegation);
+$lastaccess = (int)$delegation->timelastused;
 $notificationkey = 'delegationnotificationmode_' . $delegation->notificationmode;
 
 // The people of the history, read at once.
@@ -109,7 +109,7 @@ foreach (['summary' => 'delegation_summary', 'permissions' => 'session_permissio
 }
 
 $real = exporter::user($realuser);
-$real['url'] = (new moodle_url('/local/delegateaccount/pages/delegations.php', ['realuserid' => $realuserid]))->out(false);
+$real['url'] = $real['profileurl'];
 $delegated = exporter::user($delegateduser);
 $delegated['url'] = $delegated['profileurl'];
 $tones = [

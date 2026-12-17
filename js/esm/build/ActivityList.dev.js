@@ -167,7 +167,7 @@ function Events({ rows, perpage }) {
             lineNumber: 65,
             columnNumber: 31
           }, this),
-          /* @__PURE__ */ jsxDEV("span", { className: "small fw-normal text-muted text-truncate", title: row.description, children: [
+          /* @__PURE__ */ jsxDEV("span", { className: "small fw-normal text-muted text-truncate", title: `${row.component} \xB7 ${row.description}`, children: [
             row.component,
             " \xB7 ",
             row.description

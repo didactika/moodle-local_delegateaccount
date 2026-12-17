@@ -39,6 +39,17 @@ describe('DelegationList', () => {
         expect(load).not.toHaveBeenCalled();
     });
 
+    it('shows the actions that cannot be done to a delegation disabled', async() => {
+        const revoked = {...delegation(2, 'Mary Jones'), canupdate: false, canrevoke: false, canviewactivity: false};
+        await list({...first, rows: [delegation(1, 'John Smith'), revoked]});
+        const buttons = (id: number) => Array.from(document.querySelectorAll(`tr[data-id="${id}"] .table-actions > *`));
+        expect(buttons(1).map((button) => button.matches(':disabled'))).toEqual([false, false, false, false]);
+        expect(buttons(2).map((button) => button.matches(':disabled'))).toEqual([true, false, true, true]);
+        // Nothing to say under the pointer, but a screen reader still names them.
+        expect(buttons(2).map((button) => button.hasAttribute('title'))).toEqual([false, true, false, false]);
+        expect(buttons(2).every((button) => button.hasAttribute('aria-label'))).toBe(true);
+    });
+
     it('asks for the rows when the page brought none, and offers to try again if it fails', async() => {
         load.mockRejectedValueOnce(new Error('No connection'));
         await list(null);

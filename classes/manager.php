@@ -76,7 +76,7 @@ class manager {
                      WHERE u.deleted = 0 AND u.suspended = 0 AND $authorisedsql
                        AND (" . $DB->sql_like($DB->sql_fullname('u.firstname', 'u.lastname'), ':search1', false) . " OR " .
                                 $DB->sql_like('u.username', ':search2', false) . ")
-                  ORDER BY u.lastname ASC, u.firstname ASC, u.id ASC";
+                  ORDER BY " . self::get_name_order('u') . ', u.id ASC';
             $params += ['search1' => $searchvalue, 'search2' => $searchvalue];
             foreach ($DB->get_records_sql($sql, $params, 0, max(0, $limit)) as $user) {
                 $authorisedusers[(int)$user->id] = fullname($user);
@@ -90,7 +90,7 @@ class manager {
             $context,
             'local/delegateaccount:use',
             $fields,
-            'u.lastname ASC, u.firstname ASC',
+            self::get_name_order('u'),
             '',
             $limitnum
         );
@@ -192,7 +192,7 @@ class manager {
             "SELECT u.id, u.firstname, u.lastname, u.middlename, u.alternatename, u.firstnamephonetic, u.lastnamephonetic
                FROM {user} u
               WHERE $wheresql
-           ORDER BY u.lastname ASC, u.firstname ASC, u.id ASC",
+           ORDER BY " . self::get_name_order('u') . ', u.id ASC',
             $params,
             0,
             max(0, $limit)
@@ -204,6 +204,22 @@ class manager {
         }
 
         return $options;
+    }
+
+    /**
+     * The order of a list of people: by their name as the site shows it, so that the first letters on the screen are in order.
+     *
+     * @param string $alias Alias of the user table.
+     * @param string $direction ASC or DESC.
+     * @return string SQL for ORDER BY.
+     */
+    public static function get_name_order(string $alias, string $direction = 'ASC'): string {
+        $fields = order_in_string(\core_user\fields::get_name_fields(), \core_user::get_dummy_fullname());
+
+        return implode(', ', array_map(
+            static fn(string $field): string => "$alias.$field $direction",
+            $fields ?: ['firstname', 'lastname']
+        ));
     }
 
     /**
@@ -366,6 +382,25 @@ class manager {
         // Load the permissions of the delegated account now, so that the very first page is already restricted.
         load_all_capabilities();
         session_capabilities::apply();
+        self::record_use();
+    }
+
+    /**
+     * Keeps when the account of the current delegated session was last used, at most once a minute.
+     */
+    public static function record_use(): void {
+        global $DB, $USER;
+
+        $now = time();
+        if (empty($USER->local_delegateaccount_delegated) || $now - ($USER->local_delegateaccount_used ?? 0) < MINSECS) {
+            return;
+        }
+        $delegationid = session_capabilities::get_session_delegation_id();
+        // While an upgrade of the plugin is pending the table may not have the field yet.
+        if ($delegationid > 0 && environment::ready()) {
+            $DB->set_field('local_delegateaccount', 'timelastused', $now, ['id' => $delegationid]);
+            $USER->local_delegateaccount_used = $now;
+        }
     }
 
     /**
@@ -852,7 +887,7 @@ class manager {
                    AND (da.timeend = 0 OR da.timeend > :timeendnow)
                    AND u.deleted = 0
                    AND u.suspended = 0
-              ORDER BY u.lastname, u.firstname, u.id";
+              ORDER BY " . self::get_name_order('u') . ', u.id';
 
         $now = time();
         return $DB->get_records_sql($sql, [
@@ -1168,25 +1203,6 @@ class manager {
     }
 
     /**
-     * Returns when an authorised user last acted through a delegation period.
-     *
-     * @param \stdClass $delegation Delegation database record.
-     * @return int Timestamp of the latest logged event, or zero when there is none.
-     */
-    public static function get_last_delegated_access(\stdClass $delegation): int {
-        $reader = self::get_log_reader();
-        if (!$reader) {
-            return 0;
-        }
-
-        [$where, $params] = self::get_delegation_log_selector($delegation);
-        $events = $reader->get_events_select($where, $params, 'timecreated DESC, id DESC', 0, 1);
-        $event = reset($events);
-
-        return $event ? (int)$event->timecreated : 0;
-    }
-
-    /**
      * Returns one stable page of activity attributed to a delegation period.
      *
      * @param int $delegationid Delegation identifier.
@@ -1267,7 +1283,7 @@ class manager {
      * @return array|null The string identifier and its parameter, or null when the period is allowed.
      */
     private static function get_period_problem(int $timestart, int $timeend): ?array {
-        if ($timeend > 0 && $timeend <= $timestart) {
+        if ($timeend !== 0 && $timeend <= $timestart) {
             return ['error_invalidperiod', null];
         }
         if ($timeend === 0 && !self::get_config_bool('allowopenended', true)) {

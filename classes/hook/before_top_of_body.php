@@ -72,11 +72,6 @@ final class before_top_of_body {
                     'id' => (int)$account->delegateduserid,
                     'sesskey' => sesskey(),
                 ]))->out(false),
-                'title' => get_string(
-                    'use_delegated_account',
-                    'local_delegateaccount',
-                    fullname($account)
-                ),
                 'text' => fullname($account),
             ];
         }, $accounts);

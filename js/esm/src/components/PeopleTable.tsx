@@ -19,7 +19,7 @@ import useText from '../hooks/useText';
 import type {PersonRow} from '../types';
 
 /**
- * The accounts a person is using now: their pictures, overlapped, and how many more there are.
+ * The accounts a person is using now: their pictures, overlapped, and a link with how many more there are.
  *
  * @param props The accounts.
  * @param props.row The person.
@@ -30,12 +30,13 @@ function Accounts({row}: {row: PersonRow}) {
     if (row.accounts.length === 0) {
         return <span className="text-muted">{text('current_accounts_none')}</span>;
     }
-    return <span data-region="avatars" title={row.accountnames}>
-        {row.accounts.map((account) => <Avatar key={account.id} user={account} size={account.size} />)}
-        {row.moreaccounts > 0 && <span className="userinitials size-30" aria-hidden="true">
-            {text('current_accounts_more', row.moreaccounts)}
-        </span>}
-        <span className="visually-hidden">{row.accountnames}</span>
+    return <span data-region="avatars">
+        {row.accounts.map((account) => <span key={account.id} role="img" aria-label={account.fullname} title={account.fullname}>
+            <Avatar user={account} size={account.size} />
+        </span>)}
+        {row.moreaccounts > 0 && <a className="userinitials size-30" href={row.url} title={row.morelabel}>
+            {text('current_accounts_more', row.moreaccounts)}<span className="visually-hidden"> {row.morelabel}</span>
+        </a>}
     </span>;
 }
 
@@ -86,10 +87,9 @@ export default function PeopleTable({rows, perpage, sorting, onCreate}: {
                         : <span className="text-muted">{row.next.label}</span>}
                 </td>
                 <td className="table-actions">
-                    {row.cancreate && <button type="button" className="btn btn-primary btn-tonal btn-icon btn-sm"
-                        data-action="create"
-                        title={row.addlabel} aria-label={row.addlabel}
-                        onClick={(event) => onCreate(row.user.id, event.currentTarget)}><Icon name="t/add" /></button>}
+                    <button type="button" className="btn btn-primary btn-tonal btn-icon btn-sm" data-action="create"
+                        title={row.cancreate ? row.addlabel : undefined} aria-label={row.addlabel} disabled={!row.cancreate}
+                        onClick={(event) => onCreate(row.user.id, event.currentTarget)}><Icon name="t/add" /></button>
                 </td>
             </tr>)}
         </tbody>

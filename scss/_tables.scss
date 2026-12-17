@@ -322,8 +322,16 @@
             font-variant-numeric: tabular-nums;
         }
 
-        & .btn-group > .btn.btn {
+        // The arrows are four rounded squares apart, not one block, so no border touches another.
+        & .btn-group {
+            gap: 0.25rem;
+        }
+
+        & .btn-group > .btn.btn.btn.btn {
+            margin: 0;
             border-color: var(--dd-line);
+            border-radius: var(--dd-radius-icon-sm);
+            font-size: 0.8125rem;
         }
     }
 
@@ -360,8 +368,48 @@
     }
 }
 
-// Narrow screens: the page scrolls, not the table, which is as tall as its rows and scrolls sideways in its box with its first columns
-// in view, so each row keeps its name.
+// A table wider than its box scrolls sideways with its first columns in view, so each row keeps its name.
+#{$lda} .table-responsive .table {
+    & :is(th, td):first-child,
+    & :is(th, td).table-select + :is(th, td) {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 1;
+        background-color: var(--dd-surface);
+    }
+
+    & :is(th, td).table-select + :is(th, td) {
+        inset-inline-start: 2.75rem;
+    }
+
+    & thead th:first-child,
+    & thead th.table-select + th {
+        z-index: 2;
+    }
+
+    & tbody tr.table-active > :is(th, td) {
+        background-color: var(--dd-primary-soft);
+    }
+}
+
+// Where the table may not fit, a line parts the columns that stay from the ones that scroll.
+@media (max-width: 1199.98px) {
+    #{$lda} .table-responsive .table {
+        & :is(th, td):first-child:not(.table-select),
+        & :is(th, td).table-select + :is(th, td) {
+            box-shadow: inset -1px 0 0 var(--dd-hairline);
+        }
+    }
+}
+
+// Medium screens: the delegations scroll sideways, so their people have room for their names.
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    #{$lda} [data-table="delegations"] {
+        --dd-table-min: 68rem;
+    }
+}
+
+// Narrow screens: the page scrolls, not the table, which is as tall as its rows.
 @media (max-width: 767.98px) {
     #{$lda} {
         & [data-region="tablewrap"] {
@@ -379,32 +427,13 @@
 
             & :is(th, td):first-child,
             & :is(th, td).table-select + :is(th, td) {
-                position: sticky;
-                inset-inline-start: 0;
-                z-index: 1;
                 max-width: 12rem;
                 overflow: hidden;
-                background-color: var(--dd-surface);
-                box-shadow: inset -1px 0 0 var(--dd-hairline);
                 text-overflow: ellipsis;
             }
 
-            & :is(th, td).table-select {
-                box-shadow: none;
-            }
-
             & :is(th, td).table-select + :is(th, td) {
-                inset-inline-start: 2.75rem;
                 padding-inline-start: 0.5rem;
-            }
-
-            & thead th:first-child,
-            & thead th.table-select + th {
-                z-index: 2;
-            }
-
-            & tbody tr.table-active > :is(th, td) {
-                background-color: var(--dd-primary-soft);
             }
         }
 

@@ -13,25 +13,58 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  */
 import Pending from "@moodle/lms/core/pending";
 import { loadAmd } from "./amd";
-const normalise = /* @__PURE__ */ __name((root) => {
-  const narrow = window.matchMedia("(max-width: 575.98px)").matches;
-  root.querySelectorAll(".fdate_selector, .fdate_time_selector").forEach((controls) => {
-    controls.classList.toggle("flex-wrap", narrow);
-    controls.classList.toggle("flex-nowrap", !narrow);
-    Array.from(controls.children).forEach((control) => {
-      control.classList.remove("mx-1", "mx-2", "ms-1", "ms-2", "me-1", "me-2");
-    });
+const FORM_MODULES = ["mform", "moodle-form-dateselector"];
+const SETTLE_DELAY = 500;
+let opening = false;
+const removeWhenSettled = /* @__PURE__ */ __name((form, bodyRendered) => {
+  const { events, modal } = form;
+  const root = modal.getRoot();
+  const destroy = modal.destroy.bind(modal);
+  let settled = false;
+  let closed = false;
+  let timer = 0;
+  const settle = /* @__PURE__ */ __name(() => {
+    settled = true;
+    if (closed) {
+      root.remove();
+    }
+  }, "settle");
+  modal.destroy = () => {
+    if (settled && !closed) {
+      destroy();
+    } else if (!closed) {
+      closed = true;
+      modal.hide();
+    }
+  };
+  root.on(bodyRendered, () => window.Y?.use(...FORM_MODULES, () => {
+    timer = window.setTimeout(settle, SETTLE_DELAY);
+  }));
+  form.addEventListener(events.SUBMIT_BUTTON_PRESSED, () => {
+    window.clearTimeout(timer);
+    settled = false;
   });
-}, "normalise");
+  [events.CLIENT_VALIDATION_ERROR, events.FORM_SUBMITTED, events.ERROR].forEach((name) => {
+    form.addEventListener(name, settle);
+  });
+}, "removeWhenSettled");
 const openForm = /* @__PURE__ */ __name(async (formClass, args, title, trigger, onSubmitted) => {
+  if (opening) {
+    return;
+  }
+  opening = true;
   const pending = new Pending("local_delegateaccount/forms:open");
   try {
-    const ModalForm = await loadAmd("core_form/modalform");
+    const [ModalForm, ModalEvents] = await Promise.all([
+      loadAmd("core_form/modalform"),
+      loadAmd("core/modal_events")
+    ]);
     const form = new ModalForm({ modalConfig: { title, large: true }, formClass, args, returnFocus: trigger });
-    form.addEventListener(form.events.LOADED, () => normalise(form.modal.getRoot()[0]));
+    form.addEventListener(form.events.LOADED, () => removeWhenSettled(form, ModalEvents.bodyRendered));
     form.addEventListener(form.events.FORM_SUBMITTED, (event) => onSubmitted(event.detail || {}));
     await form.show();
   } finally {
+    opening = false;
     pending.resolve();
   }
 }, "openForm");

@@ -8,13 +8,13 @@
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-import {orderedDays, periods} from '../src/common/period';
+import {orderedDays, periodOf, periods} from '../src/common/period';
 
 describe('period', () => {
     const today = new Date(2026, 11, 16);
 
     it('counts the periods back from today', () => {
-        expect(periods('', '', today)).toEqual({
+        expect(periods(today)).toEqual({
             today: ['2026-12-16', '2026-12-16'],
             week: ['2026-12-10', '2026-12-16'],
             month: ['2026-12-01', '2026-12-16'],
@@ -22,10 +22,17 @@ describe('period', () => {
         });
     });
 
-    it('keeps the periods inside the days of the delegation', () => {
-        const {week, last30} = periods('2026-12-12', '2026-12-14', today);
-        expect(week).toEqual(['2026-12-12', '2026-12-14']);
-        expect(last30).toEqual(['2026-12-12', '2026-12-14']);
+    it('names the period that two days are', () => {
+        expect(periodOf('2026-12-10', '2026-12-16', '', today)).toBe('week');
+        expect(periodOf('2026-12-16', '2026-12-16', 'week', today)).toBe('today');
+        expect(periodOf('2026-12-09', '2026-12-16', 'week', today)).toBeUndefined();
+        expect(periodOf('', '', 'week', today)).toBeUndefined();
+    });
+
+    it('names the period that was chosen when two are the same', () => {
+        const first = new Date(2026, 11, 1);
+        expect(periodOf('2026-12-01', '2026-12-01', 'month', first)).toBe('month');
+        expect(periodOf('2026-12-01', '2026-12-01', '', first)).toBe('today');
     });
 
     it('moves the other day when the order of the two would be wrong', () => {

@@ -22,11 +22,9 @@ export interface RowActions {
     onRevoke: (id: number) => void;
 }
 
-/** Keeps the place of an action that cannot be done, so the others line up from row to row. */
-const NoAction = () => <span className="btn btn-link btn-icon btn-sm invisible" aria-hidden="true" />;
-
 /**
- * The actions of a delegation.
+ * The actions of a delegation. The ones that cannot be done are shown disabled, so every row has the
+ * same ones, and without a tooltip.
  *
  * @param props The actions.
  * @param props.row The delegation.
@@ -40,10 +38,11 @@ function Actions({row, actions}: {row: DelegationRow; actions: RowActions}) {
     const activity = text('view_activity_of', row.label);
     const revoke = text('revoke_of', row.label);
     return <td className="table-actions">
-        {row.canupdate
-            ? <button type="button" className="btn btn-primary btn-tonal btn-icon btn-sm" data-action="edit" title={period}
-                aria-label={period} onClick={(event) => actions.onEdit(row.id, event.currentTarget)}><Icon name="t/edit" /></button>
-            : <NoAction />}
+        <button type="button" className="btn btn-primary btn-tonal btn-icon btn-sm" data-action="edit"
+            title={row.canupdate ? period : undefined} aria-label={period} disabled={!row.canupdate}
+            onClick={(event) => actions.onEdit(row.id, event.currentTarget)}>
+            <Icon name="t/edit" />
+        </button>
         <a className="btn btn-info btn-tonal btn-icon btn-sm" href={row.permissionsurl} title={permissions}
             aria-label={permissions}>
             <Icon name="i/permissions" />
@@ -53,11 +52,14 @@ function Actions({row, actions}: {row: DelegationRow; actions: RowActions}) {
                 aria-label={activity}>
                 <Icon name="i/log" />
             </a>
-            : <NoAction />}
-        {row.canrevoke
-            ? <button type="button" className="btn btn-danger btn-tonal btn-icon btn-sm" data-action="revoke" title={revoke}
-                aria-label={revoke} onClick={() => actions.onRevoke(row.id)}><Icon name="t/delete" /></button>
-            : <NoAction />}
+            : <button type="button" className="btn btn-success btn-tonal btn-icon btn-sm" aria-label={activity} disabled>
+                <Icon name="i/log" />
+            </button>}
+        <button type="button" className="btn btn-danger btn-tonal btn-icon btn-sm" data-action="revoke"
+            title={row.canrevoke ? revoke : undefined} aria-label={revoke} disabled={!row.canrevoke}
+            onClick={() => actions.onRevoke(row.id)}>
+            <Icon name="t/delete" />
+        </button>
     </td>;
 }
 
@@ -119,7 +121,7 @@ export default function DelegationsTable(props: {
                 {showrealuser && <SortHeader column="user" label={text('authoriseduser')} sorting={sorting} />}
                 <th scope="col">{text('delegation_status')}</th>
                 <SortHeader column="start" label={text('delegation_period')} sorting={sorting} />
-                <th scope="col" title={text('last_access')}>{text('last_access')}</th>
+                <SortHeader column="lastused" label={text('last_access')} sorting={sorting} />
                 <th scope="col" title={text('session_permissions')}>{text('session_permissions')}</th>
                 <th scope="col" className="table-actions"><span className="visually-hidden">{text('core:actions')}</span></th>
             </tr>

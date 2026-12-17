@@ -30,28 +30,37 @@ const iso = (date: Date): string => [
 ].join('-');
 
 /**
- * The usual periods, counted from today and kept inside the bounds.
+ * The usual periods, counted back from today. They keep their own days when the delegation is shorter: there is nothing
+ * to list outside it, and the periods of a short one would all be the same otherwise.
  *
- * @param min The first day that can be chosen, or empty.
- * @param max The last day that can be chosen, or empty.
  * @param today The day they are counted from.
  * @returns The two days of each period.
  */
-export const periods = (min: string, max: string, today = new Date()): Record<Preset, Days> => {
+export const periods = (today = new Date()): Record<Preset, Days> => {
     const back = (days: number): string => iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() - days));
-    const clamp = (day: string): string => {
-        if (min && day < min) {
-            return min;
-        }
-        return max && day > max ? max : day;
-    };
-    const until = clamp(iso(today));
+    const until = iso(today);
     return {
         today: [until, until],
-        week: [clamp(back(6)), until],
-        month: [clamp(iso(new Date(today.getFullYear(), today.getMonth(), 1))), until],
-        last30: [clamp(back(29)), until],
+        week: [back(6), until],
+        month: [iso(new Date(today.getFullYear(), today.getMonth(), 1)), until],
+        last30: [back(29), until],
     };
+};
+
+/**
+ * The usual period that two days are. Some days two periods are the same, as today and this month on the first of the
+ * month: the one that was chosen is then the one.
+ *
+ * @param from The first day, or empty.
+ * @param to The last day, or empty.
+ * @param chosen The period chosen last, or empty.
+ * @param today The day they are counted from.
+ * @returns The period, if they are one.
+ */
+export const periodOf = (from: string, to: string, chosen: Preset | '', today = new Date()): Preset | undefined => {
+    const usual = periods(today);
+    const same = PRESETS.filter((key) => usual[key][0] === from && usual[key][1] === to);
+    return same.find((key) => key === chosen) ?? same[0];
 };
 
 /**

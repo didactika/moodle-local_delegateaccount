@@ -18,7 +18,7 @@
 Delegate Account (`local_delegateaccount`) is a Moodle local plugin that gives specific people access to specific accounts. An administrator decides who may act as whom and for which period. The person then opens the account from their user menu through Moodle's own **Log in as**, and everything they do is recorded in the site log under both names.
 
 > [!IMPORTANT]
-> **Only site administrators can use delegated accounts until you give the permission to someone else.** Create a role with the capability `local/delegateaccount:use` and assign it in the system context to the people who should be able to use delegations. See [Give people permission](#1-give-people-permission-administrators).
+> **Only site administrators can use delegated accounts until you give the permission to someone else.** Create a role with the capability `local/delegateaccount:use` and assign it in the system context to the people who should be able to use delegations. [Give people permission](#1-give-people-permission-administrators) explains how.
 
 > [!NOTE]
 > Delegate Account never stores passwords and never creates accounts. It only decides whether Moodle's **Log in as** may be used for a given pair of users at a given time.
@@ -43,14 +43,14 @@ Each delegation has a lifecycle:
 | Expired | The end date has passed |
 | Revoked | An administrator ended it. Revoked delegations are kept for the record |
 
-Access is checked when the account is opened and again on every page while the delegated session lasts. Revoking a delegation ends its open sessions at once. The session ends on the next page if the delegation expires, if the person loses the permission, or if the account is suspended or becomes a site administrator while that is protected. Deleting an account revokes its delegations.
+Access is checked when the account is opened and again on every page while the delegated session lasts. Revoking a delegation ends its open sessions at once. The session ends on the next page if the delegation expires, if the person loses the permission, or if the account is suspended or becomes a site administrator while that is protected. Nothing depends on cron: start and end dates are checked each time, so delegations start and stop on time. Deleting an account revokes its delegations.
 
 ### Features
 
 - **Time-bound delegations:** a start date, an optional end date and explicit revocation, with a full history of who created, changed and revoked each one.
 - **Bulk management:** create delegations for several people and several accounts at once, and edit or revoke many delegations together.
 - **Session permissions:** allow, prevent or prohibit any capability while someone works through a delegation, for every delegation or for one, without creating roles, and change them for many delegations at once.
-- **Activity report:** for each delegation, every event recorded while the account was being used through it, with date, component and action filters.
+- **Activity report:** for each delegation, every event recorded while the account was being used through it, with a search and a filter by date.
 - **User menu entry:** people with delegations open them from **Delegated accounts** in their user menu.
 - **Site limits:** maximum delegations per person, maximum duration, maximum records per bulk action, and protection of administrator accounts.
 - **Notifications:** optional messages to the people involved when access is granted or revoked, in each recipient's language, with a subject and a message that can be changed for each recipient and language.
@@ -90,7 +90,7 @@ Until a role grants the capability, the management page shows a reminder with li
 
 ### 2. Create delegations
 
-Go to **Site administration > Users > Accounts > Delegated accounts**. The **Authorised users** tab lists everyone who holds the permission, with the accounts they are using and the next change of their delegations. Search by name, or by the identity fields that the site shows, and use the **Status** menu to see the people who have delegations in one or several statuses, or none.
+Go to **Site administration > Users > Accounts > Delegated accounts**. The **Authorised users** tab lists everyone who holds the permission, with the accounts they are using and the next change of their delegations. Search by name, or by the identity fields that the site shows, and use the **Status** menu to show the people who have delegations in one or several statuses, or none.
 
 - Select **Create delegations** at the top of the page to choose several authorised users and several accounts at once, or the add icon on a user's row to create delegations for that user only.
 - Choose when access starts and, optionally, when it ends.
@@ -100,9 +100,9 @@ The account picker only offers active accounts. It leaves out the authorised use
 
 ### 3. Manage delegations
 
-Select a person's name to open their delegations, or use the **All delegations** tab to work with the delegations of everyone. The **Status** menu narrows the list to the **Active**, **Scheduled**, **Expired** or **Revoked** ones and shows how many there are of each, and each row shows the period, the last time it was used and its session permissions.
+Select a person's name to open their delegations, or use the **All delegations** tab to work with the delegations of everyone. The **Status** menu narrows the list to the **Active**, **Scheduled**, **Expired** or **Revoked** ones and shows how many there are of each, and each row shows the period, the last time it was used and its session permissions. The list opens with the active ones, or with all of them for a person who has none active. Select the heading of a column to sort it.
 
-- The icons at the end of a row edit the period, open the session permissions, open the activity report and revoke the delegation (in red: it ends access at once, also in a session that is open).
+- The icons at the end of a row edit the period, open the session permissions, open the activity report and revoke the delegation (in red: it ends access at once, also in a session that is open). Every row has the same icons, and the ones that cannot be used are grey: a revoked delegation, for example, can no longer be edited or revoked.
 - Select rows to act on several at once from the bar that appears at the foot of the window: **Edit period**, **Session permissions** and **Revoke**. When a whole page is selected, a button with the total extends the selection to every delegation that matches the search and the status.
 - Select the name of an account to open the page of its delegation, with its details, its history and its **Session permissions** tab.
 
@@ -110,7 +110,7 @@ The **Users without permission** tab lists people who still have delegations but
 
 ### 4. Use a delegated account
 
-People with active delegations see **Delegated accounts** in their user menu. Choosing an account opens it through Moodle's **Log in as** and goes to that account's Dashboard. In it they enter the courses the account can enter, even if they are not enrolled in them themselves. When someone has more accounts than the menu shows, **View all delegated accounts** opens the **My delegated accounts** page.
+People with active delegations have **Delegated accounts** in their user menu. Choosing an account opens it through Moodle's **Log in as** and goes to that account's Dashboard. In it they enter the courses the account can enter, even if they are not enrolled in them themselves. When someone has more accounts than the menu shows, **View all delegated accounts** opens the **My delegated accounts** page.
 
 To stop working as the other account, log out. A delegated account cannot open another delegated account: log out first.
 
@@ -197,7 +197,7 @@ All capabilities apply in the system context.
 | Capability | Default roles | Allows the user to |
 |---|---|---|
 | `local/delegateaccount:use` | None | Open the accounts delegated to them |
-| `local/delegateaccount:view` | Manager | See delegations and the management pages |
+| `local/delegateaccount:view` | Manager | View delegations and the management pages |
 | `local/delegateaccount:create` | Manager | Create delegations |
 | `local/delegateaccount:update` | Manager | Change the period and notification choice of delegations |
 | `local/delegateaccount:revoke` | Manager | Revoke delegations |
@@ -210,15 +210,11 @@ All capabilities apply in the system context.
 
 ### Web services
 
-The plugin adds a **Delegated account management** service that is disabled by default. It covers reading, creating, updating and revoking delegations and reading their activity, with the same rules and capabilities as the pages. See [Web-service integration](https://github.com/didactika/moodle-local_delegateaccount/blob/MOODLE_405_STABLE/docs/en/reference/webservices.md) for the functions, limits and examples.
-
-### Scheduled tasks
-
-None. Start and end dates are checked each time an account is opened and on every page of a delegated session, so delegations start and stop on time without cron.
+The plugin adds a **Delegated account management** service that is disabled by default. It covers reading, creating, updating and revoking delegations and reading their activity, with the same rules and capabilities as the pages. [Web-service integration](https://github.com/didactika/moodle-local_delegateaccount/blob/MOODLE_405_STABLE/docs/en/reference/webservices.md) lists the functions, the limits and examples.
 
 ### Privacy and backup
 
-- **Privacy:** the plugin implements the Privacy API. It stores, for each delegation, the authorised user, the delegated account, the period, the notification choice and who created, changed or revoked it. This data can be exported. Deleting a user's data removes the delegations they are part of and removes their name from the ones they only created, changed or revoked.
+- **Privacy:** the plugin implements the Privacy API. It stores, for each delegation, the authorised user, the delegated account, the period, when the account was last used, the notification choice and who created, changed or revoked it. This data can be exported. Deleting a user's data removes the delegations they are part of and removes their name from the ones they only created, changed or revoked.
 - **Activity:** the plugin keeps no activity of its own. The activity report reads the site's log store, so it follows your log retention settings.
 - **Backup:** delegations are site-level data and are not part of course backups.
 
@@ -228,7 +224,7 @@ None. Start and end dates are checked each time an account is opened and on ever
 |---|---|
 | A person does not appear under **Authorised users** | They do not hold `local/delegateaccount:use` in the system context, or their account is suspended |
 | An account cannot be chosen as a target | It is suspended, the guest account, a protected site administrator or the authorised user themselves, or that user already has an active or scheduled delegation to it. Edit that delegation instead |
-| **Delegated accounts** is missing from the user menu | The person has no active delegation, does not hold the permission, or is already logged in as someone else |
+| **Delegated accounts** is missing from the user menu | The person has no active delegation, does not hold the permission, or is already logged in as someone else. The menu also waits while an upgrade of the plugin is pending |
 | The login page says that the delegated session has ended | The delegation was revoked or expired, the person lost the permission, or the account became unavailable while it was in use |
 | The activity report is empty | Nothing was done through that delegation yet, no SQL log store is enabled, or the events are anonymous and you cannot view anonymous events |
 | The site does not load after the files of the plugin are updated | Finish the upgrade from the server with `php admin/cli/upgrade.php`. If a page still fails, turn off the hook that fails with `$CFG->hooks_callback_overrides` in `config.php`, as [Moodle explains](https://moodledev.io/docs/apis/core/hooks#overriding-callbacks), and report it |

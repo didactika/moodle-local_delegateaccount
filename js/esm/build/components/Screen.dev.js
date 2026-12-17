@@ -11,16 +11,18 @@ import { jsxDEV } from "react/jsx-dev-runtime";
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
+import { installTips } from "../common/tips";
 import { Icons } from "./Icon";
 function Screen({ icons, fallback = null, children }) {
+  useEffect(installTips, []);
   return /* @__PURE__ */ jsxDEV(Icons, { value: icons, children: /* @__PURE__ */ jsxDEV(Suspense, { fallback, children }, void 0, false, {
     fileName: "public/local/delegateaccount/js/esm/src/components/Screen.tsx",
-    lineNumber: 31,
+    lineNumber: 33,
     columnNumber: 9
   }, this) }, void 0, false, {
     fileName: "public/local/delegateaccount/js/esm/src/components/Screen.tsx",
-    lineNumber: 30,
+    lineNumber: 32,
     columnNumber: 12
   }, this);
 }
