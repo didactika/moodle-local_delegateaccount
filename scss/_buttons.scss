@@ -93,6 +93,12 @@
             background-color: var(--dd-c-soft-2);
             color: var(--dd-c-ink);
         }
+
+        // Without its colour, a button that cannot be used is told apart from the ones beside it that can.
+        &:disabled {
+            background-color: var(--dd-surface-3);
+            color: var(--dd-muted);
+        }
     }
 
     // A button that holds only an icon is a rounded square; the circle is for people.

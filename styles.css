@@ -315,6 +315,11 @@
     color: var(--dd-c-ink);
 }
 
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .btn.btn-tonal:disabled {
+    background-color: var(--dd-surface-3);
+    color: var(--dd-muted);
+}
+
 :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .btn.btn-icon {
     position: relative;
     flex: none;

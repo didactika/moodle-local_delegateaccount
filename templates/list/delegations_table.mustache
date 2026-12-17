@@ -118,13 +118,11 @@
                     {{^overrides}}<span class="small text-muted">{{#str}}overrides_none, local_delegateaccount{{/str}}</span>{{/overrides}}
                 </td>
                 <td class="table-actions">
-                    {{#canupdate}}<button type="button" class="btn btn-primary btn-tonal btn-icon btn-sm" data-action="edit" data-id="{{id}}" title="{{#str}}edit_period_of, local_delegateaccount, {{label}}{{/str}}" aria-label="{{#str}}edit_period_of, local_delegateaccount, {{label}}{{/str}}">{{#pix}}t/edit, core{{/pix}}</button>{{/canupdate}}
-                    {{^canupdate}}<span class="btn btn-link btn-icon btn-sm invisible" aria-hidden="true"></span>{{/canupdate}}
+                    <button type="button" class="btn btn-primary btn-tonal btn-icon btn-sm" data-action="edit" data-id="{{id}}"{{#canupdate}} title="{{#str}}edit_period_of, local_delegateaccount, {{label}}{{/str}}"{{/canupdate}} aria-label="{{#str}}edit_period_of, local_delegateaccount, {{label}}{{/str}}"{{^canupdate}} disabled{{/canupdate}}>{{#pix}}t/edit, core{{/pix}}</button>
                     <a class="btn btn-info btn-tonal btn-icon btn-sm" href="{{permissionsurl}}" title="{{#str}}session_permissions_of, local_delegateaccount, {{label}}{{/str}}" aria-label="{{#str}}session_permissions_of, local_delegateaccount, {{label}}{{/str}}">{{#pix}}i/permissions, core{{/pix}}</a>
                     {{#canviewactivity}}<a class="btn btn-success btn-tonal btn-icon btn-sm" href="{{activityurl}}" title="{{#str}}view_activity_of, local_delegateaccount, {{label}}{{/str}}" aria-label="{{#str}}view_activity_of, local_delegateaccount, {{label}}{{/str}}">{{#pix}}i/log, core{{/pix}}</a>{{/canviewactivity}}
-                    {{^canviewactivity}}<span class="btn btn-link btn-icon btn-sm invisible" aria-hidden="true"></span>{{/canviewactivity}}
-                    {{#canrevoke}}<button type="button" class="btn btn-danger btn-tonal btn-icon btn-sm" data-action="revoke" data-id="{{id}}" title="{{#str}}revoke_of, local_delegateaccount, {{label}}{{/str}}" aria-label="{{#str}}revoke_of, local_delegateaccount, {{label}}{{/str}}">{{#pix}}t/delete, core{{/pix}}</button>{{/canrevoke}}
-                    {{^canrevoke}}<span class="btn btn-link btn-icon btn-sm invisible" aria-hidden="true"></span>{{/canrevoke}}
+                    {{^canviewactivity}}<button type="button" class="btn btn-success btn-tonal btn-icon btn-sm" aria-label="{{#str}}view_activity_of, local_delegateaccount, {{label}}{{/str}}" disabled>{{#pix}}i/log, core{{/pix}}</button>{{/canviewactivity}}
+                    <button type="button" class="btn btn-danger btn-tonal btn-icon btn-sm" data-action="revoke" data-id="{{id}}"{{#canrevoke}} title="{{#str}}revoke_of, local_delegateaccount, {{label}}{{/str}}"{{/canrevoke}} aria-label="{{#str}}revoke_of, local_delegateaccount, {{label}}{{/str}}"{{^canrevoke}} disabled{{/canrevoke}}>{{#pix}}t/delete, core{{/pix}}</button>
                 </td>
             </tr>
         {{/rows}}
