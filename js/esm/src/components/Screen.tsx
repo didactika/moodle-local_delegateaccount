@@ -8,8 +8,9 @@
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-import {Suspense} from 'react';
+import {Suspense, useEffect} from 'react';
 import type {ReactNode} from 'react';
+import {installTips} from '../common/tips';
 import {Icons} from './Icon';
 import type {IconMap} from '../types';
 
@@ -27,6 +28,7 @@ export default function Screen({icons, fallback = null, children}: {
     fallback?: ReactNode;
     children: ReactNode;
 }) {
+    useEffect(installTips, []);
     return <Icons value={icons}>
         <Suspense fallback={fallback}>{children}</Suspense>
     </Icons>;

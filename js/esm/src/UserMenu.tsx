@@ -13,6 +13,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import {useEffect} from 'react';
+import {installTips} from './common/tips';
 import type {UserMenuProps} from './types';
 
 /** The native link of the user menu, written by the hook of the plugin. */
@@ -53,6 +54,7 @@ export default function UserMenu({html}: UserMenuProps) {
             return undefined;
         }
         carousel.append(document.createRange().createContextualFragment(html));
+        installTips();
         trigger.href = '#';
         trigger.classList.add('carousel-navigation-link');
         trigger.dataset.carouselTargetId = 'carousel-item-delegatedaccounts';
