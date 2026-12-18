@@ -119,7 +119,7 @@ $tones = [
     manager::STATUS_REVOKED => 'secondary',
 ];
 
-$editor = $tab === 'permissions' ? $OUTPUT->render(new permission_editor($delegationid)) : '';
+$editor = $tab === 'permissions' ? (new permission_editor($delegationid))->html($OUTPUT) : '';
 
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_delegateaccount/delegation/page', [
@@ -129,7 +129,7 @@ echo $OUTPUT->render_from_template('local_delegateaccount/delegation/page', [
     'realuser' => $real,
     'headuser' => $delegated + ['size' => 50],
     'delegateduser' => $delegated,
-    'actions' => page::render('DelegationActions', [
+    'actions' => page::delegation_actions([
         'delegationid' => $delegationid,
         'realuserid' => $realuserid,
         'canupdate' => $open && permission::has(permission::UPDATE),

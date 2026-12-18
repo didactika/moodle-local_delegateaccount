@@ -70,7 +70,7 @@ echo $OUTPUT->render_from_template('local_delegateaccount/activity/page', [
         'timeend' => $accessend > 0 ? userdate($accessend) : get_string('delegation_no_end', 'local_delegateaccount'),
     ]),
     'delegateduser' => exporter::user($delegateduser) + ['size' => 50],
-    'list' => page::render('ActivityList', [
+    'list' => page::activity_list([
         'delegationid' => $delegationid,
         'mindate' => $day((int)$delegation->timestart),
         'maxdate' => $day($accessend > 0 ? min($accessend, time()) : time()),

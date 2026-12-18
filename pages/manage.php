@@ -77,7 +77,7 @@ $context = [
     'settingsurl' => has_capability('moodle/site:config', context_system::instance())
         ? (new moodle_url('/admin/settings.php', ['section' => 'local_delegateaccount_settings']))->out(false)
         : '',
-    'lists' => page::render('ManageTabs', ['label' => get_string('manage_accounts', 'local_delegateaccount'), 'tabs' => $tabs]),
+    'lists' => page::manage_tabs($tabs),
 ];
 
 echo $OUTPUT->header();

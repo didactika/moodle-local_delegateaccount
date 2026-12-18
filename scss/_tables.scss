@@ -367,13 +367,33 @@
         }
     }
 
-    // The search of a toolbar, while the screen reads its texts.
-    & .table-toolbar > .placeholder {
-        width: 100%;
-        max-width: 22rem;
-        height: var(--dd-h);
-        margin-block: 0;
-        border-radius: 999px;
+    // The skeleton the page draws until the scripts are read: the search and the menus of a toolbar, the pager, and buttons
+    // that look as they will.
+    & [data-region="skeleton"] {
+        & .placeholder:is([data-region="search"], [data-region="filter"]) {
+            width: 22rem;
+            max-width: 100%;
+            height: var(--dd-h);
+            margin-block: 0;
+            border-radius: 999px;
+        }
+
+        & .placeholder[data-region="filter"] {
+            width: 8rem;
+        }
+
+        & .table-foot .placeholder {
+            width: 16rem;
+            max-width: 100%;
+            height: var(--dd-h-sm);
+            margin-block: 0;
+            margin-inline-start: auto;
+            border-radius: var(--dd-radius-icon-sm);
+        }
+
+        & .btn:disabled {
+            opacity: 1;
+        }
     }
 }
 

@@ -15,7 +15,6 @@ import { jsxDEV } from "react/jsx-dev-runtime";
 import { DEFAULT_PAGE_SIZE } from "./common/paging";
 import DateMenu from "./components/DateMenu";
 import ListBox from "./components/ListBox";
-import ListPlaceholder from "./components/ListPlaceholder";
 import Pager from "./components/Pager";
 import Screen from "./components/Screen";
 import { Bar, NameBars, skeletonRows } from "./components/Skeleton";
@@ -30,141 +29,141 @@ function Events({ rows, perpage }) {
   return /* @__PURE__ */ jsxDEV("table", { className: "table table-hover", children: [
     /* @__PURE__ */ jsxDEV("caption", { className: "visually-hidden", children: text("list_caption_activity") }, void 0, false, {
       fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-      lineNumber: 40,
+      lineNumber: 39,
       columnNumber: 9
     }, this),
     /* @__PURE__ */ jsxDEV("colgroup", { children: [
       /* @__PURE__ */ jsxDEV("col", { "data-column": "datetime" }, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-        lineNumber: 41,
+        lineNumber: 40,
         columnNumber: 19
       }, this),
       /* @__PURE__ */ jsxDEV("col", { "data-column": "name" }, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-        lineNumber: 41,
+        lineNumber: 40,
         columnNumber: 49
       }, this),
       /* @__PURE__ */ jsxDEV("col", {}, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-        lineNumber: 41,
+        lineNumber: 40,
         columnNumber: 75
       }, this),
       /* @__PURE__ */ jsxDEV("col", {}, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-        lineNumber: 41,
+        lineNumber: 40,
         columnNumber: 82
       }, this),
       /* @__PURE__ */ jsxDEV("col", { "data-column": "date" }, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-        lineNumber: 41,
+        lineNumber: 40,
         columnNumber: 89
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-      lineNumber: 41,
+      lineNumber: 40,
       columnNumber: 9
     }, this),
     /* @__PURE__ */ jsxDEV("thead", { children: /* @__PURE__ */ jsxDEV("tr", { children: [
       /* @__PURE__ */ jsxDEV("th", { scope: "col", children: text("core:time") }, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-        lineNumber: 44,
+        lineNumber: 43,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("th", { scope: "col", children: text("activity_event") }, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-        lineNumber: 45,
+        lineNumber: 44,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("th", { scope: "col", children: text("activity_context") }, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-        lineNumber: 46,
+        lineNumber: 45,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("th", { scope: "col", children: text("activity_related") }, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-        lineNumber: 47,
+        lineNumber: 46,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("th", { scope: "col", children: text("activity_ip") }, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-        lineNumber: 48,
+        lineNumber: 47,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-      lineNumber: 43,
+      lineNumber: 42,
       columnNumber: 13
     }, this) }, void 0, false, {
       fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-      lineNumber: 42,
+      lineNumber: 41,
       columnNumber: 9
     }, this),
     /* @__PURE__ */ jsxDEV("tbody", { children: [
       rows === null && skeletonRows(perpage).map((index) => /* @__PURE__ */ jsxDEV("tr", { "aria-hidden": "true", children: [
         /* @__PURE__ */ jsxDEV("td", { children: /* @__PURE__ */ jsxDEV(Bar, {}, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 53,
+          lineNumber: 52,
           columnNumber: 21
         }, this) }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 53,
+          lineNumber: 52,
           columnNumber: 17
         }, this),
         /* @__PURE__ */ jsxDEV("th", { children: /* @__PURE__ */ jsxDEV(NameBars, {}, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 54,
+          lineNumber: 53,
           columnNumber: 21
         }, this) }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 54,
+          lineNumber: 53,
           columnNumber: 17
         }, this),
         /* @__PURE__ */ jsxDEV("td", { children: /* @__PURE__ */ jsxDEV(Bar, {}, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 55,
+          lineNumber: 54,
           columnNumber: 21
         }, this) }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 55,
+          lineNumber: 54,
           columnNumber: 17
         }, this),
         /* @__PURE__ */ jsxDEV("td", { children: /* @__PURE__ */ jsxDEV(Bar, { width: 50 }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 56,
+          lineNumber: 55,
           columnNumber: 21
         }, this) }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 56,
+          lineNumber: 55,
           columnNumber: 17
         }, this),
         /* @__PURE__ */ jsxDEV("td", { children: /* @__PURE__ */ jsxDEV(Bar, {}, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 57,
+          lineNumber: 56,
           columnNumber: 21
         }, this) }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 57,
+          lineNumber: 56,
           columnNumber: 17
         }, this)
       ] }, index, true, {
         fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-        lineNumber: 52,
+        lineNumber: 51,
         columnNumber: 68
       }, this)),
       rows?.map((row) => /* @__PURE__ */ jsxDEV("tr", { children: [
         /* @__PURE__ */ jsxDEV("td", { className: "text-wrap", children: row.time }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 60,
+          lineNumber: 59,
           columnNumber: 17
         }, this),
         /* @__PURE__ */ jsxDEV("th", { scope: "row", children: /* @__PURE__ */ jsxDEV("span", { className: "d-flex flex-column", children: [
           row.eventurl ? /* @__PURE__ */ jsxDEV("a", { className: "text-truncate", href: row.eventurl, title: row.eventname, children: row.eventname }, void 0, false, {
             fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-            lineNumber: 64,
+            lineNumber: 63,
             columnNumber: 31
           }, this) : /* @__PURE__ */ jsxDEV("span", { className: "text-truncate", title: row.eventname, children: row.eventname }, void 0, false, {
             fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-            lineNumber: 65,
+            lineNumber: 64,
             columnNumber: 31
           }, this),
           /* @__PURE__ */ jsxDEV("span", { className: "small fw-normal text-muted text-truncate", title: `${row.component} \xB7 ${row.description}`, children: [
@@ -173,50 +172,50 @@ function Events({ rows, perpage }) {
             row.description
           ] }, void 0, true, {
             fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-            lineNumber: 66,
+            lineNumber: 65,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 62,
+          lineNumber: 61,
           columnNumber: 21
         }, this) }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 61,
+          lineNumber: 60,
           columnNumber: 17
         }, this),
         /* @__PURE__ */ jsxDEV("td", { className: "text-truncate", title: row.contextname, children: row.contexturl ? /* @__PURE__ */ jsxDEV("a", { href: row.contexturl, children: row.contextname }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 72,
+          lineNumber: 71,
           columnNumber: 39
         }, this) : row.contextname }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 71,
+          lineNumber: 70,
           columnNumber: 17
         }, this),
         /* @__PURE__ */ jsxDEV("td", { className: "text-truncate", children: row.relateduser || "-" }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 74,
+          lineNumber: 73,
           columnNumber: 17
         }, this),
         /* @__PURE__ */ jsxDEV("td", { className: "text-truncate", children: row.ip || "-" }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 75,
+          lineNumber: 74,
           columnNumber: 17
         }, this)
       ] }, row.id, true, {
         fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-        lineNumber: 59,
+        lineNumber: 58,
         columnNumber: 33
       }, this))
     ] }, void 0, true, {
       fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-      lineNumber: 51,
+      lineNumber: 50,
       columnNumber: 9
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-    lineNumber: 39,
+    lineNumber: 38,
     columnNumber: 12
   }, this);
 }
@@ -247,13 +246,13 @@ function Activity({ delegationid, mindate, maxdate }) {
       false,
       {
         fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-        lineNumber: 100,
+        lineNumber: 99,
         columnNumber: 13
       },
       this
     ) }, void 0, false, {
       fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-      lineNumber: 99,
+      lineNumber: 98,
       columnNumber: 9
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "card", children: [
@@ -272,7 +271,7 @@ function Activity({ delegationid, mindate, maxdate }) {
           },
           children: /* @__PURE__ */ jsxDEV(Events, { rows, perpage: Number(state.perpage) }, void 0, false, {
             fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-            lineNumber: 110,
+            lineNumber: 109,
             columnNumber: 17
           }, this)
         },
@@ -280,40 +279,36 @@ function Activity({ delegationid, mindate, maxdate }) {
         false,
         {
           fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-          lineNumber: 104,
+          lineNumber: 103,
           columnNumber: 13
         },
         this
       ),
       /* @__PURE__ */ jsxDEV(Pager, { page: Number(state.page), perpage: Number(state.perpage), total: page?.total ?? 0, onChange: update }, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-        lineNumber: 112,
+        lineNumber: 111,
         columnNumber: 13
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-      lineNumber: 103,
+      lineNumber: 102,
       columnNumber: 9
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-    lineNumber: 98,
+    lineNumber: 97,
     columnNumber: 12
   }, this);
 }
 __name(Activity, "Activity");
-function ActivityList({ icons, ...report }) {
-  return /* @__PURE__ */ jsxDEV(Screen, { icons, fallback: /* @__PURE__ */ jsxDEV(ListPlaceholder, {}, void 0, false, {
+function ActivityList({ icons, placeholder, ...report }) {
+  return /* @__PURE__ */ jsxDEV(Screen, { icons, placeholder, children: /* @__PURE__ */ jsxDEV(Activity, { ...report }, void 0, false, {
     fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-    lineNumber: 124,
-    columnNumber: 44
-  }, this), children: /* @__PURE__ */ jsxDEV(Activity, { ...report }, void 0, false, {
-    fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-    lineNumber: 124,
-    columnNumber: 65
+    lineNumber: 123,
+    columnNumber: 60
   }, this) }, void 0, false, {
     fileName: "public/local/delegateaccount/js/esm/src/ActivityList.tsx",
-    lineNumber: 124,
+    lineNumber: 123,
     columnNumber: 12
   }, this);
 }

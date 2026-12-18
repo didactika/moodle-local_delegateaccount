@@ -60,6 +60,6 @@ function Actions({delegationid, realuserid, canupdate, canrevoke, activityurl}: 
  * @param props The delegation, what may be done to it and the icons.
  * @returns The actions.
  */
-export default function DelegationActions({icons, ...actions}: DelegationActionsProps) {
-    return <Screen icons={icons}><Actions {...actions} /></Screen>;
+export default function DelegationActions({icons, placeholder, ...actions}: DelegationActionsProps) {
+    return <Screen icons={icons} placeholder={placeholder}><Actions {...actions} /></Screen>;
 }

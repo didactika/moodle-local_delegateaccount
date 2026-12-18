@@ -105,11 +105,11 @@ function Actions({ delegationid, realuserid, canupdate, canrevoke, activityurl }
   }, this);
 }
 __name(Actions, "Actions");
-function DelegationActions({ icons, ...actions }) {
-  return /* @__PURE__ */ jsxDEV(Screen, { icons, children: /* @__PURE__ */ jsxDEV(Actions, { ...actions }, void 0, false, {
+function DelegationActions({ icons, placeholder, ...actions }) {
+  return /* @__PURE__ */ jsxDEV(Screen, { icons, placeholder, children: /* @__PURE__ */ jsxDEV(Actions, { ...actions }, void 0, false, {
     fileName: "public/local/delegateaccount/js/esm/src/DelegationActions.tsx",
     lineNumber: 64,
-    columnNumber: 34
+    columnNumber: 60
   }, this) }, void 0, false, {
     fileName: "public/local/delegateaccount/js/esm/src/DelegationActions.tsx",
     lineNumber: 64,

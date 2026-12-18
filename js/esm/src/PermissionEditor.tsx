@@ -22,7 +22,6 @@ import {DEFAULT_PAGE_SIZE, pageRange} from './common/paging';
 import CapabilityRow from './components/CapabilityRow';
 import ComponentMenu from './components/ComponentMenu';
 import CopyDialog from './components/CopyDialog';
-import EditorPlaceholder from './components/EditorPlaceholder';
 import Icon from './components/Icon';
 import ListBox from './components/ListBox';
 import Pager from './components/Pager';
@@ -251,7 +250,7 @@ function Editor({delegationid, site, first}: Omit<PermissionEditorProps, 'icons'
  * @param props What is edited and the icons.
  * @returns The editor.
  */
-export default function PermissionEditor({icons, ...editor}: PermissionEditorProps) {
+export default function PermissionEditor({icons, placeholder, ...editor}: PermissionEditorProps) {
     // The permissions are asked for at once, so they do not wait for the texts.
     const [first] = useState(() => {
         const permissions = getPermissions(editor.delegationid);
@@ -259,5 +258,5 @@ export default function PermissionEditor({icons, ...editor}: PermissionEditorPro
         permissions.catch(() => undefined);
         return permissions;
     });
-    return <Screen icons={icons} fallback={<EditorPlaceholder />}><Editor {...editor} first={first} /></Screen>;
+    return <Screen icons={icons} placeholder={placeholder}><Editor {...editor} first={first} /></Screen>;
 }

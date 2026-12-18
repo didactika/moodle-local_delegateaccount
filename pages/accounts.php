@@ -48,8 +48,6 @@ $total = \core\session\manager::is_loggedinas() ? 0 : $first['total'];
 
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_delegateaccount/accounts/page', [
-    'list' => page::render('MyAccounts', [
-        'initial' => ['total' => $total, 'rows' => $rows],
-    ]),
+    'list' => page::my_accounts(['total' => $total, 'rows' => $rows]),
 ]);
 echo $OUTPUT->footer();

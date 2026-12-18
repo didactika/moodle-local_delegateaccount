@@ -16,7 +16,6 @@ import { openCreate } from "./common/delegations";
 import { eventTypes } from "./common/events";
 import { DEFAULT_PAGE_SIZE } from "./common/paging";
 import ListBox from "./components/ListBox";
-import ListPlaceholder from "./components/ListPlaceholder";
 import Pager from "./components/Pager";
 import PeopleTable from "./components/PeopleTable";
 import Screen from "./components/Screen";
@@ -70,13 +69,13 @@ function People({ scope, initial }) {
       false,
       {
         fileName: "public/local/delegateaccount/js/esm/src/PeopleList.tsx",
-        lineNumber: 71,
+        lineNumber: 70,
         columnNumber: 13
       },
       this
     ) }, void 0, false, {
       fileName: "public/local/delegateaccount/js/esm/src/PeopleList.tsx",
-      lineNumber: 70,
+      lineNumber: 69,
       columnNumber: 9
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "card", children: [
@@ -105,7 +104,7 @@ function People({ scope, initial }) {
             false,
             {
               fileName: "public/local/delegateaccount/js/esm/src/PeopleList.tsx",
-              lineNumber: 77,
+              lineNumber: 76,
               columnNumber: 17
             },
             this
@@ -115,40 +114,36 @@ function People({ scope, initial }) {
         false,
         {
           fileName: "public/local/delegateaccount/js/esm/src/PeopleList.tsx",
-          lineNumber: 75,
+          lineNumber: 74,
           columnNumber: 13
         },
         this
       ),
       /* @__PURE__ */ jsxDEV(Pager, { page: Number(state.page), perpage: Number(state.perpage), total: page?.total ?? 0, onChange: update }, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/PeopleList.tsx",
-        lineNumber: 85,
+        lineNumber: 84,
         columnNumber: 13
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/delegateaccount/js/esm/src/PeopleList.tsx",
-      lineNumber: 74,
+      lineNumber: 73,
       columnNumber: 9
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/delegateaccount/js/esm/src/PeopleList.tsx",
-    lineNumber: 69,
+    lineNumber: 68,
     columnNumber: 12
   }, this);
 }
 __name(People, "People");
-function PeopleList({ icons, ...list }) {
-  return /* @__PURE__ */ jsxDEV(Screen, { icons, fallback: /* @__PURE__ */ jsxDEV(ListPlaceholder, {}, void 0, false, {
+function PeopleList({ icons, placeholder, ...list }) {
+  return /* @__PURE__ */ jsxDEV(Screen, { icons, placeholder, children: /* @__PURE__ */ jsxDEV(People, { ...list }, void 0, false, {
     fileName: "public/local/delegateaccount/js/esm/src/PeopleList.tsx",
-    lineNumber: 97,
-    columnNumber: 44
-  }, this), children: /* @__PURE__ */ jsxDEV(People, { ...list }, void 0, false, {
-    fileName: "public/local/delegateaccount/js/esm/src/PeopleList.tsx",
-    lineNumber: 97,
-    columnNumber: 65
+    lineNumber: 96,
+    columnNumber: 60
   }, this) }, void 0, false, {
     fileName: "public/local/delegateaccount/js/esm/src/PeopleList.tsx",
-    lineNumber: 97,
+    lineNumber: 96,
     columnNumber: 12
   }, this);
 }

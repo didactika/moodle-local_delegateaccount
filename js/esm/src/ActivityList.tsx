@@ -12,7 +12,6 @@
 import {DEFAULT_PAGE_SIZE} from './common/paging';
 import DateMenu from './components/DateMenu';
 import ListBox from './components/ListBox';
-import ListPlaceholder from './components/ListPlaceholder';
 import Pager from './components/Pager';
 import Screen from './components/Screen';
 import {Bar, NameBars, skeletonRows} from './components/Skeleton';
@@ -120,6 +119,6 @@ function Activity({delegationid, mindate, maxdate}: Omit<ActivityListProps, 'ico
  * @param props The delegation, the days it covers and the icons.
  * @returns The report.
  */
-export default function ActivityList({icons, ...report}: ActivityListProps) {
-    return <Screen icons={icons} fallback={<ListPlaceholder />}><Activity {...report} /></Screen>;
+export default function ActivityList({icons, placeholder, ...report}: ActivityListProps) {
+    return <Screen icons={icons} placeholder={placeholder}><Activity {...report} /></Screen>;
 }

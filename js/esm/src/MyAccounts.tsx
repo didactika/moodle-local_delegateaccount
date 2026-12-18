@@ -79,13 +79,6 @@ function Accounts({initial}: Pick<MyAccountsProps, 'initial'>) {
  * @param props The first page and the icons.
  * @returns The accounts.
  */
-export default function MyAccounts({icons, initial}: MyAccountsProps) {
-    // While the texts are read, one card for each account of the first page, so the page does not move when they come.
-    const fallback = <div className="d-grid gap-3" aria-hidden="true" data-region="list-placeholder">
-        <div className="table-toolbar"><span className="placeholder" /></div>
-        <ul data-region="account-cards">
-            {skeletonRows(Math.max(initial.rows.length, 1)).map((index) => <li key={index}><CardBars /></li>)}
-        </ul>
-    </div>;
-    return <Screen icons={icons} fallback={fallback}><Accounts initial={initial} /></Screen>;
+export default function MyAccounts({icons, placeholder, initial}: MyAccountsProps) {
+    return <Screen icons={icons} placeholder={placeholder}><Accounts initial={initial} /></Screen>;
 }

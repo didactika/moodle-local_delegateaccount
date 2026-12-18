@@ -137,42 +137,14 @@ function Accounts({ initial }) {
   }, this);
 }
 __name(Accounts, "Accounts");
-function MyAccounts({ icons, initial }) {
-  const fallback = /* @__PURE__ */ jsxDEV("div", { className: "d-grid gap-3", "aria-hidden": "true", "data-region": "list-placeholder", children: [
-    /* @__PURE__ */ jsxDEV("div", { className: "table-toolbar", children: /* @__PURE__ */ jsxDEV("span", { className: "placeholder" }, void 0, false, {
-      fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-      lineNumber: 85,
-      columnNumber: 40
-    }, this) }, void 0, false, {
-      fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-      lineNumber: 85,
-      columnNumber: 9
-    }, this),
-    /* @__PURE__ */ jsxDEV("ul", { "data-region": "account-cards", children: skeletonRows(Math.max(initial.rows.length, 1)).map((index) => /* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV(CardBars, {}, void 0, false, {
-      fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-      lineNumber: 87,
-      columnNumber: 92
-    }, this) }, index, false, {
-      fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-      lineNumber: 87,
-      columnNumber: 76
-    }, this)) }, void 0, false, {
-      fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-      lineNumber: 86,
-      columnNumber: 9
-    }, this)
-  ] }, void 0, true, {
+function MyAccounts({ icons, placeholder, initial }) {
+  return /* @__PURE__ */ jsxDEV(Screen, { icons, placeholder, children: /* @__PURE__ */ jsxDEV(Accounts, { initial }, void 0, false, {
     fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-    lineNumber: 84,
-    columnNumber: 22
-  }, this);
-  return /* @__PURE__ */ jsxDEV(Screen, { icons, fallback, children: /* @__PURE__ */ jsxDEV(Accounts, { initial }, void 0, false, {
-    fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-    lineNumber: 90,
-    columnNumber: 54
+    lineNumber: 83,
+    columnNumber: 60
   }, this) }, void 0, false, {
     fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-    lineNumber: 90,
+    lineNumber: 83,
     columnNumber: 12
   }, this);
 }

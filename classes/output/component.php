@@ -22,6 +22,9 @@ use core\output\react_component_renderable;
  * One React component of the plugin, with its own properties and the icons the components draw. Moodle's core/react_autoinit
  * mounts it from the element the renderer writes. The components read their texts with core/stringUtils.
  *
+ * A component may have a placeholder: the skeleton of what it draws. It is written inside the element, so the page shows it
+ * until the scripts are read and React takes its place, and the component shows it again while it reads its texts.
+ *
  * @package    local_delegateaccount
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -43,6 +46,7 @@ class component implements react_component_renderable, \renderable {
      * @param string $name Name of the component inside the plugin, for example DelegationList.
      * @param array $props Its own properties.
      * @param bool $withicons Whether it draws icons.
+     * @param string $placeholder HTML shown until it is drawn, or empty.
      */
     public function __construct(
         /** @var string Name of the component inside the plugin. */
@@ -51,7 +55,26 @@ class component implements react_component_renderable, \renderable {
         private readonly array $props = [],
         /** @var bool Whether it draws icons. */
         private readonly bool $withicons = false,
+        /** @var string HTML shown until it is drawn. */
+        private readonly string $placeholder = '',
     ) {
+    }
+
+    /**
+     * Draws the element React mounts the component on, with the placeholder inside it.
+     *
+     * @param \renderer_base $renderer Renderer.
+     * @return string HTML.
+     */
+    public function html(\renderer_base $renderer): string {
+        $html = $renderer->render($this);
+        // Moodle writes the element empty; React empties it again when it draws the component.
+        $end = '></div>';
+        if ($this->placeholder === '' || !str_ends_with($html, $end)) {
+            return $html;
+        }
+
+        return substr($html, 0, -strlen('</div>')) . $this->placeholder . '</div>';
     }
 
     /**
@@ -72,7 +95,9 @@ class component implements react_component_renderable, \renderable {
      */
     #[\Override]
     public function get_react_component_props(\renderer_base $renderer): \stdClass {
-        return (object)($this->props + ($this->withicons ? ['icons' => self::icons($renderer)] : []));
+        return (object)($this->props
+            + ($this->withicons ? ['icons' => self::icons($renderer)] : [])
+            + ($this->placeholder === '' ? [] : ['placeholder' => $this->placeholder]));
     }
 
     /**

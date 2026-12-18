@@ -38,6 +38,6 @@ class permission_editor extends component {
         parent::__construct('PermissionEditor', [
             'delegationid' => $delegationid,
             'site' => $delegationid === session_capabilities::SITE,
-        ], true);
+        ], true, page::editor_skeleton());
     }
 }

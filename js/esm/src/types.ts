@@ -148,6 +148,8 @@ export type IconMap = Record<string, string>;
 /** What every component that draws something gets. */
 export interface BaseProps {
     icons: IconMap;
+    /** The skeleton the page drew in the place of the component, shown again while it reads its texts. */
+    placeholder?: string;
 }
 
 export interface PeopleListProps extends BaseProps {

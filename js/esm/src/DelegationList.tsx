@@ -19,7 +19,6 @@ import DelegationsTable from './components/DelegationsTable';
 import FloatBar from './components/FloatBar';
 import Icon from './components/Icon';
 import ListBox from './components/ListBox';
-import ListPlaceholder from './components/ListPlaceholder';
 import Pager from './components/Pager';
 import RevokeDialog from './components/RevokeDialog';
 import Screen from './components/Screen';
@@ -162,6 +161,6 @@ function Delegations(props: Omit<DelegationListProps, 'icons'>) {
  * @param props Which delegations, the first page, what may be done and the icons.
  * @returns The delegations.
  */
-export default function DelegationList({icons, ...list}: DelegationListProps) {
-    return <Screen icons={icons} fallback={<ListPlaceholder />}><Delegations {...list} /></Screen>;
+export default function DelegationList({icons, placeholder, ...list}: DelegationListProps) {
+    return <Screen icons={icons} placeholder={placeholder}><Delegations {...list} /></Screen>;
 }

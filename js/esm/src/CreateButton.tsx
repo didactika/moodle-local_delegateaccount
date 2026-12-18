@@ -35,6 +35,6 @@ function Button({realuserid}: {realuserid: number}) {
  * @param props The authorised user, or zero, and the icons.
  * @returns The button.
  */
-export default function CreateButton({icons, realuserid}: CreateButtonProps) {
-    return <Screen icons={icons}><Button realuserid={realuserid} /></Screen>;
+export default function CreateButton({icons, placeholder, realuserid}: CreateButtonProps) {
+    return <Screen icons={icons} placeholder={placeholder}><Button realuserid={realuserid} /></Screen>;
 }

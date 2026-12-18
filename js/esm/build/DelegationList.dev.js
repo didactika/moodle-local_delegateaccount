@@ -22,7 +22,6 @@ import DelegationsTable from "./components/DelegationsTable";
 import FloatBar from "./components/FloatBar";
 import Icon from "./components/Icon";
 import ListBox from "./components/ListBox";
-import ListPlaceholder from "./components/ListPlaceholder";
 import Pager from "./components/Pager";
 import RevokeDialog from "./components/RevokeDialog";
 import Screen from "./components/Screen";
@@ -108,7 +107,7 @@ function Delegations(props) {
           { key: "revoked", label: text("delegation_status_revoked") }
         ], onChange: (chosen) => update({ status: chosen }) }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-          lineNumber: 119,
+          lineNumber: 118,
           columnNumber: 13
         }, this)
       },
@@ -116,7 +115,7 @@ function Delegations(props) {
       false,
       {
         fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-        lineNumber: 117,
+        lineNumber: 116,
         columnNumber: 9
       },
       this
@@ -152,7 +151,7 @@ function Delegations(props) {
             false,
             {
               fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-              lineNumber: 130,
+              lineNumber: 129,
               columnNumber: 17
             },
             this
@@ -162,19 +161,19 @@ function Delegations(props) {
         false,
         {
           fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-          lineNumber: 127,
+          lineNumber: 126,
           columnNumber: 13
         },
         this
       ),
       /* @__PURE__ */ jsxDEV(Pager, { page: Number(state.page), perpage: Number(state.perpage), total, onChange: update }, void 0, false, {
         fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-        lineNumber: 139,
+        lineNumber: 138,
         columnNumber: 13
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-      lineNumber: 126,
+      lineNumber: 125,
       columnNumber: 9
     }, this),
     canbulk && /* @__PURE__ */ jsxDEV(
@@ -196,7 +195,7 @@ function Delegations(props) {
               children: [
                 /* @__PURE__ */ jsxDEV(Icon, { name: "t/edit" }, void 0, false, {
                   fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-                  lineNumber: 144,
+                  lineNumber: 143,
                   columnNumber: 72
                 }, this),
                 " ",
@@ -207,7 +206,7 @@ function Delegations(props) {
             true,
             {
               fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-              lineNumber: 143,
+              lineNumber: 142,
               columnNumber: 27
             },
             this
@@ -222,7 +221,7 @@ function Delegations(props) {
               children: [
                 /* @__PURE__ */ jsxDEV(Icon, { name: "i/permissions" }, void 0, false, {
                   fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-                  lineNumber: 146,
+                  lineNumber: 145,
                   columnNumber: 47
                 }, this),
                 " ",
@@ -233,7 +232,7 @@ function Delegations(props) {
             true,
             {
               fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-              lineNumber: 145,
+              lineNumber: 144,
               columnNumber: 32
             },
             this
@@ -248,7 +247,7 @@ function Delegations(props) {
               children: [
                 /* @__PURE__ */ jsxDEV(Icon, { name: "t/delete" }, void 0, false, {
                   fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-                  lineNumber: 148,
+                  lineNumber: 147,
                   columnNumber: 48
                 }, this),
                 " ",
@@ -259,7 +258,7 @@ function Delegations(props) {
             true,
             {
               fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-              lineNumber: 147,
+              lineNumber: 146,
               columnNumber: 27
             },
             this
@@ -270,7 +269,7 @@ function Delegations(props) {
       true,
       {
         fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-        lineNumber: 141,
+        lineNumber: 140,
         columnNumber: 21
       },
       this
@@ -280,7 +279,7 @@ function Delegations(props) {
       await toast(text("revoked_count", revoked));
     } }, void 0, false, {
       fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-      lineNumber: 150,
+      lineNumber: 149,
       columnNumber: 33
     }, this),
     bulk && /* @__PURE__ */ jsxDEV(
@@ -295,30 +294,26 @@ function Delegations(props) {
       false,
       {
         fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-        lineNumber: 154,
+        lineNumber: 153,
         columnNumber: 18
       },
       this
     )
   ] }, void 0, true, {
     fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-    lineNumber: 116,
+    lineNumber: 115,
     columnNumber: 12
   }, this);
 }
 __name(Delegations, "Delegations");
-function DelegationList({ icons, ...list }) {
-  return /* @__PURE__ */ jsxDEV(Screen, { icons, fallback: /* @__PURE__ */ jsxDEV(ListPlaceholder, {}, void 0, false, {
+function DelegationList({ icons, placeholder, ...list }) {
+  return /* @__PURE__ */ jsxDEV(Screen, { icons, placeholder, children: /* @__PURE__ */ jsxDEV(Delegations, { ...list }, void 0, false, {
     fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-    lineNumber: 166,
-    columnNumber: 44
-  }, this), children: /* @__PURE__ */ jsxDEV(Delegations, { ...list }, void 0, false, {
-    fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-    lineNumber: 166,
-    columnNumber: 65
+    lineNumber: 165,
+    columnNumber: 60
   }, this) }, void 0, false, {
     fileName: "public/local/delegateaccount/js/esm/src/DelegationList.tsx",
-    lineNumber: 166,
+    lineNumber: 165,
     columnNumber: 12
   }, this);
 }

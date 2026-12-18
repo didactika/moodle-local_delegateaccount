@@ -13,7 +13,6 @@ import {openCreate} from './common/delegations';
 import {eventTypes} from './common/events';
 import {DEFAULT_PAGE_SIZE} from './common/paging';
 import ListBox from './components/ListBox';
-import ListPlaceholder from './components/ListPlaceholder';
 import Pager from './components/Pager';
 import PeopleTable from './components/PeopleTable';
 import Screen from './components/Screen';
@@ -93,6 +92,6 @@ function People({scope, initial}: Omit<PeopleListProps, 'icons'>) {
  * @param props Which people, the first page and the icons.
  * @returns The people.
  */
-export default function PeopleList({icons, ...list}: PeopleListProps) {
-    return <Screen icons={icons} fallback={<ListPlaceholder />}><People {...list} /></Screen>;
+export default function PeopleList({icons, placeholder, ...list}: PeopleListProps) {
+    return <Screen icons={icons} placeholder={placeholder}><People {...list} /></Screen>;
 }

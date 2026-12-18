@@ -47,10 +47,6 @@
     "eject": "risky",
     "wrap": "risky"
   },
-  "components/EditorPlaceholder": {
-    "eject": "risky",
-    "wrap": "risky"
-  },
   "components/Empty": {
     "eject": "risky",
     "wrap": "risky"
@@ -68,10 +64,6 @@
     "wrap": "risky"
   },
   "components/ListBox": {
-    "eject": "risky",
-    "wrap": "risky"
-  },
-  "components/ListPlaceholder": {
     "eject": "risky",
     "wrap": "risky"
   },

@@ -2,8 +2,8 @@
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * Tests of the permission editor while its texts are read: its skeleton is shown, and the permissions do not wait for
- * the texts.
+ * Tests of the permission editor while its texts are read: the skeleton the page drew is shown, and the permissions do not
+ * wait for the texts.
  *
  * @module     local_delegateaccount/tests/PermissionEditorLoading
  * @copyright  2026 Didactika.org
@@ -19,6 +19,9 @@ import {mount} from './fixtures';
 jest.mock('../src/repository');
 jest.mock('../src/common/strings', () => ({...jest.requireActual('../src/common/strings'), loadTexts: jest.fn()}));
 
+/** A skeleton, as the page draws it. */
+const SKELETON = '<div data-region="skeleton" aria-hidden="true"><span class="placeholder"></span></div>';
+
 describe('PermissionEditor while its texts are read', () => {
     it('shows its skeleton and has already asked for the permissions', async() => {
         let read: (text: Text) => void = () => undefined;
@@ -28,8 +31,8 @@ describe('PermissionEditor while its texts are read', () => {
         jest.mocked(loadTexts).mockReturnValue(texts);
         jest.mocked(getPermissions).mockResolvedValue({capabilities: [], overrides: [], site: [], canedit: true});
 
-        await mount(<PermissionEditor icons={{}} delegationid={3} site={false} />);
-        expect(document.querySelector('[data-region="permission-editor-placeholder"] .placeholder')).not.toBeNull();
+        await mount(<PermissionEditor icons={{}} delegationid={3} site={false} placeholder={SKELETON} />);
+        expect(document.querySelector('[data-region="skeleton"] .placeholder')).not.toBeNull();
         expect(document.querySelector('[data-region="permission-editor"]')).toBeNull();
         expect(getPermissions).toHaveBeenCalledWith(3);
 
@@ -38,7 +41,7 @@ describe('PermissionEditor while its texts are read', () => {
             await texts;
         });
         expect(document.querySelector('[data-region="permission-editor"]')).not.toBeNull();
-        expect(document.querySelector('[data-region="permission-editor-placeholder"]')).toBeNull();
+        expect(document.querySelector('[data-region="skeleton"]')).toBeNull();
         expect(getPermissions).toHaveBeenCalledTimes(1);
     });
 });

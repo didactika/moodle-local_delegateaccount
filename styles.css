@@ -1373,12 +1373,29 @@
     margin-inline-start: 0.25rem;
 }
 
-:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-toolbar > .placeholder {
-    width: 100%;
-    max-width: 22rem;
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=skeleton] .placeholder:is([data-region=search], [data-region=filter]) {
+    width: 22rem;
+    max-width: 100%;
     height: var(--dd-h);
     margin-block: 0;
     border-radius: 999px;
+}
+
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=skeleton] .placeholder[data-region=filter] {
+    width: 8rem;
+}
+
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=skeleton] .table-foot .placeholder {
+    width: 16rem;
+    max-width: 100%;
+    height: var(--dd-h-sm);
+    margin-block: 0;
+    margin-inline-start: auto;
+    border-radius: var(--dd-radius-icon-sm);
+}
+
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [data-region=skeleton] .btn:disabled {
+    opacity: 1;
 }
 
 :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table :is(th, td):first-child,

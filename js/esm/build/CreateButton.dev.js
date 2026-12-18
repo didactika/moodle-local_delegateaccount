@@ -45,11 +45,11 @@ function Button({ realuserid }) {
   );
 }
 __name(Button, "Button");
-function CreateButton({ icons, realuserid }) {
-  return /* @__PURE__ */ jsxDEV(Screen, { icons, children: /* @__PURE__ */ jsxDEV(Button, { realuserid }, void 0, false, {
+function CreateButton({ icons, placeholder, realuserid }) {
+  return /* @__PURE__ */ jsxDEV(Screen, { icons, placeholder, children: /* @__PURE__ */ jsxDEV(Button, { realuserid }, void 0, false, {
     fileName: "public/local/delegateaccount/js/esm/src/CreateButton.tsx",
     lineNumber: 39,
-    columnNumber: 34
+    columnNumber: 60
   }, this) }, void 0, false, {
     fileName: "public/local/delegateaccount/js/esm/src/CreateButton.tsx",
     lineNumber: 39,
