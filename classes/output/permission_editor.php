@@ -26,7 +26,7 @@ use local_delegateaccount\session_capabilities;
  *
  * @package    local_delegateaccount
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class permission_editor extends component {
     /**
@@ -36,9 +36,8 @@ class permission_editor extends component {
      */
     public function __construct(int $delegationid) {
         parent::__construct('PermissionEditor', [
-            'id' => \html_writer::random_id('lda-permissions'),
             'delegationid' => $delegationid,
             'site' => $delegationid === session_capabilities::SITE,
-        ]);
+        ], true, page::editor_skeleton());
     }
 }
