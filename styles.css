@@ -1373,6 +1373,14 @@
     margin-inline-start: 0.25rem;
 }
 
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-toolbar > .placeholder {
+    width: 100%;
+    max-width: 22rem;
+    height: var(--dd-h);
+    margin-block: 0;
+    border-radius: 999px;
+}
+
 :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table :is(th, td):first-child,
 :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .table-responsive .table :is(th, td).table-select + :is(th, td) {
     position: sticky;

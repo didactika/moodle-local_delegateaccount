@@ -366,6 +366,15 @@
             margin-inline-start: 0.25rem;
         }
     }
+
+    // The search of a toolbar, while the screen reads its texts.
+    & .table-toolbar > .placeholder {
+        width: 100%;
+        max-width: 22rem;
+        height: var(--dd-h);
+        margin-block: 0;
+        border-radius: 999px;
+    }
 }
 
 // A table wider than its box scrolls sideways with its first columns in view, so each row keeps its name.

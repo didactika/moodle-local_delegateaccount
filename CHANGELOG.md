@@ -49,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The **Date** menu of the delegated activity shows the period that was chosen. In a delegation shorter than the period, such as one that started today, it said **Today** whatever the choice.
 - The chosen permission of a row no longer shows over the name of its component while the list of capabilities scrolls, nor a picture under the pointer over the header of its table.
 - The icons that are wider than they are tall, such as the group of people of an empty list, are centred in their box.
+- The session permissions and My delegated accounts show their skeleton while the page loads, instead of an empty space, and the permissions are asked for at once instead of after the texts of the screen.
 
 ## [1.3.6-m503] - 2026-12-10
 

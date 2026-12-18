@@ -1,4 +1,4 @@
-import{DEFAULT_PAGE_SIZE as l}from"../common/paging";import{jsx as e,jsxs as r}from"react/jsx-runtime";/**
+import{DEFAULT_PAGE_SIZE as l}from"../common/paging";import{jsx as a,jsxs as s}from"react/jsx-runtime";/**
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
@@ -7,4 +7,4 @@ import{DEFAULT_PAGE_SIZE as l}from"../common/paging";import{jsx as e,jsxs as r}f
  * @module     local_delegateaccount/components/Skeleton
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */const m=a=>Array.from({length:Math.min(a||l,l)},(s,n)=>n);function p({width:a=75}){return e("span",{className:`placeholder w-${a}`})}function t(){return r("span",{className:"d-flex flex-column",children:[e("span",{className:"placeholder w-75"}),e("span",{className:"placeholder w-50 small"})]})}export{p as Bar,t as NameBars,m as skeletonRows};
+ */const d=e=>Array.from({length:Math.min(e||l,l)},(o,n)=>n);function r({width:e=75}){return a("span",{className:`placeholder w-${e}`})}function t(){return s("span",{className:"d-flex flex-column",children:[a("span",{className:"placeholder w-75"}),a("span",{className:"placeholder w-50 small"})]})}function m(){return a("div",{className:"card h-100",children:s("div",{className:"card-body d-flex flex-column gap-3",children:[a(r,{}),a(r,{width:50}),a(r,{width:25})]})})}export{r as Bar,m as CardBars,t as NameBars,d as skeletonRows};

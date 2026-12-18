@@ -40,8 +40,37 @@ function NameBars() {
   }, this);
 }
 __name(NameBars, "NameBars");
+function CardBars() {
+  return /* @__PURE__ */ jsxDEV("div", { className: "card h-100", children: /* @__PURE__ */ jsxDEV("div", { className: "card-body d-flex flex-column gap-3", children: [
+    /* @__PURE__ */ jsxDEV(Bar, {}, void 0, false, {
+      fileName: "public/local/delegateaccount/js/esm/src/components/Skeleton.tsx",
+      lineNumber: 52,
+      columnNumber: 9
+    }, this),
+    /* @__PURE__ */ jsxDEV(Bar, { width: 50 }, void 0, false, {
+      fileName: "public/local/delegateaccount/js/esm/src/components/Skeleton.tsx",
+      lineNumber: 52,
+      columnNumber: 16
+    }, this),
+    /* @__PURE__ */ jsxDEV(Bar, { width: 25 }, void 0, false, {
+      fileName: "public/local/delegateaccount/js/esm/src/components/Skeleton.tsx",
+      lineNumber: 52,
+      columnNumber: 34
+    }, this)
+  ] }, void 0, true, {
+    fileName: "public/local/delegateaccount/js/esm/src/components/Skeleton.tsx",
+    lineNumber: 51,
+    columnNumber: 40
+  }, this) }, void 0, false, {
+    fileName: "public/local/delegateaccount/js/esm/src/components/Skeleton.tsx",
+    lineNumber: 51,
+    columnNumber: 12
+  }, this);
+}
+__name(CardBars, "CardBars");
 export {
   Bar,
+  CardBars,
   NameBars,
   skeletonRows
 };

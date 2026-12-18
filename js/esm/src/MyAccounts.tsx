@@ -14,7 +14,7 @@ import ListBox from './components/ListBox';
 import Pager from './components/Pager';
 import Person from './components/Person';
 import Screen from './components/Screen';
-import {Bar, skeletonRows} from './components/Skeleton';
+import {CardBars, skeletonRows} from './components/Skeleton';
 import Toolbar from './components/Toolbar';
 import useList from './hooks/useList';
 import useListSearch from './hooks/useListSearch';
@@ -54,9 +54,7 @@ function Accounts({initial}: Pick<MyAccountsProps, 'initial'>) {
             empty={{icon: 'i/switch', title: text('empty_mine_title'), message: text('empty_mine_text')}}>
             <ul data-region="account-cards">
                 {loading && skeletonRows(Number(state.perpage)).map((index) => <li key={index} aria-hidden="true">
-                    <div className="card h-100"><div className="card-body d-flex flex-column gap-3">
-                        <Bar /><Bar width={50} /><Bar width={25} />
-                    </div></div>
+                    <CardBars />
                 </li>)}
                 {!loading && page.rows.map((row) => <li key={row.delegationid}>
                     <div className="card card-hover h-100"><div className="card-body d-flex flex-column gap-3">
@@ -82,5 +80,12 @@ function Accounts({initial}: Pick<MyAccountsProps, 'initial'>) {
  * @returns The accounts.
  */
 export default function MyAccounts({icons, initial}: MyAccountsProps) {
-    return <Screen icons={icons}><Accounts initial={initial} /></Screen>;
+    // While the texts are read, one card for each account of the first page, so the page does not move when they come.
+    const fallback = <div className="d-grid gap-3" aria-hidden="true" data-region="list-placeholder">
+        <div className="table-toolbar"><span className="placeholder" /></div>
+        <ul data-region="account-cards">
+            {skeletonRows(Math.max(initial.rows.length, 1)).map((index) => <li key={index}><CardBars /></li>)}
+        </ul>
+    </div>;
+    return <Screen icons={icons} fallback={fallback}><Accounts initial={initial} /></Screen>;
 }

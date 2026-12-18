@@ -22,6 +22,7 @@ import {DEFAULT_PAGE_SIZE, pageRange} from './common/paging';
 import CapabilityRow from './components/CapabilityRow';
 import ComponentMenu from './components/ComponentMenu';
 import CopyDialog from './components/CopyDialog';
+import EditorPlaceholder from './components/EditorPlaceholder';
 import Icon from './components/Icon';
 import ListBox from './components/ListBox';
 import Pager from './components/Pager';
@@ -62,9 +63,10 @@ const FIRST_VIEW: View = {component: '', permission: '', page: 0, perpage: DEFAU
  * @param props What is edited.
  * @param props.delegationid The delegation, or zero for the site.
  * @param props.site Whether it is the site.
+ * @param props.first The permissions, asked for while the texts were read.
  * @returns The editor.
  */
-function Editor({delegationid, site}: Omit<PermissionEditorProps, 'icons'>) {
+function Editor({delegationid, site, first}: Omit<PermissionEditorProps, 'icons'> & {first: Promise<Permissions>}) {
     const text = useText();
     const root = useRef<HTMLDivElement>(null);
     const box = useRef<HTMLDivElement>(null);
@@ -83,14 +85,15 @@ function Editor({delegationid, site}: Omit<PermissionEditorProps, 'icons'>) {
 
     useEffect(() => {
         const pending = new Pending('local_delegateaccount/PermissionEditor:load');
-        getPermissions(delegationid).then((permissions) => {
+        // The first load was asked for with the texts; a retry asks again.
+        (attempt === 0 ? first : getPermissions(delegationid)).then((permissions) => {
             setData(permissions);
             setSaved(toMap(permissions.overrides));
             setCurrent(toMap(permissions.overrides));
             setError(null);
             return permissions;
         }).catch(setError).finally(() => pending.resolve());
-    }, [delegationid, attempt]);
+    }, [delegationid, attempt, first]);
 
     // In the settings page the editor saves by itself, so the button of the page that saves the other tabs is hidden
     // while its tab is open.
@@ -249,5 +252,12 @@ function Editor({delegationid, site}: Omit<PermissionEditorProps, 'icons'>) {
  * @returns The editor.
  */
 export default function PermissionEditor({icons, ...editor}: PermissionEditorProps) {
-    return <Screen icons={icons}><Editor {...editor} /></Screen>;
+    // The permissions are asked for at once, so they do not wait for the texts.
+    const [first] = useState(() => {
+        const permissions = getPermissions(editor.delegationid);
+        // A failure is shown by the editor once it is drawn; until then it is not reported as unhandled.
+        permissions.catch(() => undefined);
+        return permissions;
+    });
+    return <Screen icons={icons} fallback={<EditorPlaceholder />}><Editor {...editor} first={first} /></Screen>;
 }

@@ -17,7 +17,7 @@ import ListBox from "./components/ListBox";
 import Pager from "./components/Pager";
 import Person from "./components/Person";
 import Screen from "./components/Screen";
-import { Bar, skeletonRows } from "./components/Skeleton";
+import { CardBars, skeletonRows } from "./components/Skeleton";
 import Toolbar from "./components/Toolbar";
 import useList from "./hooks/useList";
 import useListSearch from "./hooks/useListSearch";
@@ -57,27 +57,7 @@ function Accounts({ initial }) {
         onClear: filtered ? reset : void 0,
         empty: { icon: "i/switch", title: text("empty_mine_title"), message: text("empty_mine_text") },
         children: /* @__PURE__ */ jsxDEV("ul", { "data-region": "account-cards", children: [
-          loading && skeletonRows(Number(state.perpage)).map((index) => /* @__PURE__ */ jsxDEV("li", { "aria-hidden": "true", children: /* @__PURE__ */ jsxDEV("div", { className: "card h-100", children: /* @__PURE__ */ jsxDEV("div", { className: "card-body d-flex flex-column gap-3", children: [
-            /* @__PURE__ */ jsxDEV(Bar, {}, void 0, false, {
-              fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-              lineNumber: 58,
-              columnNumber: 25
-            }, this),
-            /* @__PURE__ */ jsxDEV(Bar, { width: 50 }, void 0, false, {
-              fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-              lineNumber: 58,
-              columnNumber: 32
-            }, this),
-            /* @__PURE__ */ jsxDEV(Bar, { width: 25 }, void 0, false, {
-              fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-              lineNumber: 58,
-              columnNumber: 50
-            }, this)
-          ] }, void 0, true, {
-            fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-            lineNumber: 57,
-            columnNumber: 49
-          }, this) }, void 0, false, {
+          loading && skeletonRows(Number(state.perpage)).map((index) => /* @__PURE__ */ jsxDEV("li", { "aria-hidden": "true", children: /* @__PURE__ */ jsxDEV(CardBars, {}, void 0, false, {
             fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
             lineNumber: 57,
             columnNumber: 21
@@ -89,45 +69,45 @@ function Accounts({ initial }) {
           !loading && page.rows.map((row) => /* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("div", { className: "card card-hover h-100", children: /* @__PURE__ */ jsxDEV("div", { className: "card-body d-flex flex-column gap-3", children: [
             /* @__PURE__ */ jsxDEV(Person, { user: row.user, size: 50 }, void 0, false, {
               fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-              lineNumber: 63,
+              lineNumber: 61,
               columnNumber: 25
             }, this),
             /* @__PURE__ */ jsxDEV("span", { className: "d-flex flex-column", children: [
               /* @__PURE__ */ jsxDEV("span", { className: "small text-muted", children: text("delegation_end") }, void 0, false, {
                 fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-                lineNumber: 65,
+                lineNumber: 63,
                 columnNumber: 29
               }, this),
               row.end
             ] }, void 0, true, {
               fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-              lineNumber: 64,
+              lineNumber: 62,
               columnNumber: 25
             }, this),
             /* @__PURE__ */ jsxDEV("a", { className: "btn btn-outline-primary mt-auto align-self-start", href: row.loginurl, title: row.loginlabel, children: [
               /* @__PURE__ */ jsxDEV(Icon, { name: "i/switch" }, void 0, false, {
                 fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-                lineNumber: 68,
+                lineNumber: 66,
                 columnNumber: 29
               }, this),
               " ",
               text("open_account")
             ] }, void 0, true, {
               fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-              lineNumber: 67,
+              lineNumber: 65,
               columnNumber: 25
             }, this)
           ] }, void 0, true, {
             fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-            lineNumber: 62,
+            lineNumber: 60,
             columnNumber: 60
           }, this) }, void 0, false, {
             fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-            lineNumber: 62,
+            lineNumber: 60,
             columnNumber: 21
           }, this) }, row.delegationid, false, {
             fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-            lineNumber: 61,
+            lineNumber: 59,
             columnNumber: 53
           }, this))
         ] }, void 0, true, {
@@ -147,7 +127,7 @@ function Accounts({ initial }) {
     ),
     /* @__PURE__ */ jsxDEV(Pager, { page: Number(state.page), perpage: Number(state.perpage), total: page?.total ?? 0, onChange: update }, void 0, false, {
       fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-      lineNumber: 74,
+      lineNumber: 72,
       columnNumber: 9
     }, this)
   ] }, void 0, true, {
@@ -158,13 +138,41 @@ function Accounts({ initial }) {
 }
 __name(Accounts, "Accounts");
 function MyAccounts({ icons, initial }) {
-  return /* @__PURE__ */ jsxDEV(Screen, { icons, children: /* @__PURE__ */ jsxDEV(Accounts, { initial }, void 0, false, {
+  const fallback = /* @__PURE__ */ jsxDEV("div", { className: "d-grid gap-3", "aria-hidden": "true", "data-region": "list-placeholder", children: [
+    /* @__PURE__ */ jsxDEV("div", { className: "table-toolbar", children: /* @__PURE__ */ jsxDEV("span", { className: "placeholder" }, void 0, false, {
+      fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
+      lineNumber: 85,
+      columnNumber: 40
+    }, this) }, void 0, false, {
+      fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
+      lineNumber: 85,
+      columnNumber: 9
+    }, this),
+    /* @__PURE__ */ jsxDEV("ul", { "data-region": "account-cards", children: skeletonRows(Math.max(initial.rows.length, 1)).map((index) => /* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV(CardBars, {}, void 0, false, {
+      fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
+      lineNumber: 87,
+      columnNumber: 92
+    }, this) }, index, false, {
+      fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
+      lineNumber: 87,
+      columnNumber: 76
+    }, this)) }, void 0, false, {
+      fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
+      lineNumber: 86,
+      columnNumber: 9
+    }, this)
+  ] }, void 0, true, {
     fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-    lineNumber: 85,
-    columnNumber: 34
+    lineNumber: 84,
+    columnNumber: 22
+  }, this);
+  return /* @__PURE__ */ jsxDEV(Screen, { icons, fallback, children: /* @__PURE__ */ jsxDEV(Accounts, { initial }, void 0, false, {
+    fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
+    lineNumber: 90,
+    columnNumber: 54
   }, this) }, void 0, false, {
     fileName: "public/local/delegateaccount/js/esm/src/MyAccounts.tsx",
-    lineNumber: 85,
+    lineNumber: 90,
     columnNumber: 12
   }, this);
 }

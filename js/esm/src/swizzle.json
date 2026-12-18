@@ -47,6 +47,10 @@
     "eject": "risky",
     "wrap": "risky"
   },
+  "components/EditorPlaceholder": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
   "components/Empty": {
     "eject": "risky",
     "wrap": "risky"

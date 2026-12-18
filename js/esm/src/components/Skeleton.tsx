@@ -41,3 +41,14 @@ export function NameBars() {
         <span className="placeholder w-50 small" />
     </span>;
 }
+
+/**
+ * A card with three bars, in the place of an account.
+ *
+ * @returns The card.
+ */
+export function CardBars() {
+    return <div className="card h-100"><div className="card-body d-flex flex-column gap-3">
+        <Bar /><Bar width={50} /><Bar width={25} />
+    </div></div>;
+}
