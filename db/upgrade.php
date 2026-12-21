@@ -1,5 +1,5 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of Moodle - https://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -12,15 +12,14 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
  * Upgrade steps for the local_delegateaccount plugin.
  *
  * @package    local_delegateaccount
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 /**
@@ -218,6 +217,48 @@ function xmldb_local_delegateaccount_upgrade(int $oldversion): bool {
         }
 
         upgrade_plugin_savepoint(true, 2026121004, 'local', 'delegateaccount');
+    }
+
+    if ($oldversion < 2026121005) {
+        // An authorised user always enters the courses of the account, and the menus of the Messages tab only filter the page, so
+        // none of them is a setting any more.
+        unset_config('realusercourseaccess', 'local_delegateaccount');
+        unset_config('messagevariant', 'local_delegateaccount');
+        unset_config('messagelanguage', 'local_delegateaccount');
+
+        upgrade_plugin_savepoint(true, 2026121005, 'local', 'delegateaccount');
+    }
+
+    if ($oldversion < 2026121007) {
+        // When each delegation was last used is now kept with it, so that the lists can be sorted by it.
+        $table = new xmldb_table('local_delegateaccount');
+        $field = new xmldb_field('timelastused', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0', 'timenotified');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        $index = new xmldb_index('timelastused', XMLDB_INDEX_NOTUNIQUE, ['timelastused']);
+        if (!$dbman->index_exists($table, $index)) {
+            $dbman->add_index($table, $index);
+        }
+
+        // Until now it was read from the standard log of the site, which still knows the last use of each one.
+        if ($dbman->table_exists('logstore_standard_log')) {
+            $DB->execute(
+                "UPDATE {local_delegateaccount}
+                    SET timelastused = COALESCE((
+                        SELECT MAX(l.timecreated)
+                          FROM {logstore_standard_log} l
+                         WHERE l.userid = {local_delegateaccount}.delegateduserid
+                           AND l.realuserid = {local_delegateaccount}.realuserid
+                           AND l.anonymous = 0
+                           AND l.timecreated >= {local_delegateaccount}.timestart
+                           AND ({local_delegateaccount}.timeend = 0 OR l.timecreated < {local_delegateaccount}.timeend)
+                           AND ({local_delegateaccount}.timerevoked = 0 OR l.timecreated < {local_delegateaccount}.timerevoked)
+                    ), 0)"
+            );
+        }
+
+        upgrade_plugin_savepoint(true, 2026121007, 'local', 'delegateaccount');
     }
 
     return true;

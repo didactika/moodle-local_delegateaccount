@@ -1,5 +1,5 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of Moodle - https://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -12,49 +12,43 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
  * Language strings for the local_delegateaccount plugin.
  *
  * @package    local_delegateaccount
- * @author     Miguel Rivas Morantes <miguelrivasmorantes@gmail.com>
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['actions_for'] = 'Actions for {$a}';
 $string['activity_context'] = 'Where';
 $string['activity_empty_text'] = 'Nothing was recorded while the account was used through this delegation, or nothing matches the filters.';
 $string['activity_empty_title'] = 'No activity';
 $string['activity_event'] = 'Event';
-$string['activity_filter_action'] = 'Action contains';
-$string['activity_filter_component'] = 'Component contains';
 $string['activity_filter_date'] = 'Date';
 $string['activity_filter_datefrom'] = 'From';
 $string['activity_filter_dateto'] = 'Until';
-$string['activity_filter_invalidperiod'] = 'The end of the period must be later than its start.';
 $string['activity_ip'] = 'IP address';
 $string['activity_nolog'] = 'No log store that this report can read is enabled on the site, so there is no activity to show.';
 $string['activity_period'] = 'From {$a->timestart} to {$a->timeend}';
 $string['activity_related'] = 'Affected user';
 $string['activity_search'] = 'Search events';
 $string['activity_subtitle'] = 'What {$a->authoriseduser} did as {$a->delegateduser}';
-$string['add_delegation'] = 'Add delegated account';
 $string['add_delegation_for'] = 'Create delegations for {$a}';
-$string['all_delegations'] = 'All delegations';
 $string['all_delegations_description'] = 'Every delegation of the site. Select several to change their period, their session permissions or to revoke them together.';
 $string['allowopenended'] = 'Allow delegations with no end date';
 $string['allowopenended_desc'] = 'When disabled, every delegation must have an end date.';
 $string['apply_to_count'] = 'Apply to {$a} delegations';
+$string['apply_to_one'] = 'Apply to the delegation';
 $string['authoriseduser'] = 'Authorised user';
 $string['bulk_add'] = 'Add';
 $string['bulk_add_capability'] = 'Capabilities to change';
 $string['bulk_added'] = 'Added';
 $string['bulk_applied'] = 'Session permissions changed for {$a} delegations.';
+$string['bulk_applied_one'] = 'Session permissions changed.';
 $string['bulk_changes'] = 'New permissions';
 $string['bulk_changes_empty'] = 'Choose capabilities in the list above; each one appears here with the permission it gets.';
 $string['bulk_copy_how'] = 'How to copy';
@@ -63,27 +57,24 @@ $string['bulk_copy_merge_desc'] = 'Each delegation keeps its other overrides; th
 $string['bulk_copy_replace'] = 'Replace their overrides';
 $string['bulk_copy_replace_desc'] = 'Each delegation ends with exactly the overrides of the source.';
 $string['bulk_copy_source'] = 'Delegation to copy from';
-$string['bulk_copy_source_none'] = 'Choose the delegation whose overrides are copied.';
 $string['bulk_mode'] = 'What to do';
 $string['bulk_mode_change'] = 'Change permissions';
 $string['bulk_mode_copy'] = 'Copy from a delegation';
 $string['bulk_permissions_title'] = 'Session permissions of {$a} delegations';
+$string['bulk_permissions_title_one'] = 'Session permissions of 1 delegation';
 $string['bulk_region'] = 'Actions for the selected delegations';
 $string['bulk_remove'] = 'Remove the override';
 $string['bulk_search_noresults'] = 'No capability matches.';
 $string['cannotallow_hint'] = 'Only site administrators can allow a capability.';
 $string['clear_filters'] = 'Clear filters';
-$string['clear_search'] = 'Clear the search';
 $string['clear_selection'] = 'Clear selection';
-$string['confirm_revoke_bulk'] = 'Are you sure you want to revoke the selected delegations?';
-$string['confirm_revoke_single'] = 'Are you sure you want to revoke this delegation?';
-$string['confirm_revoke_title'] = 'Confirm revocation';
 $string['copy_from_delegation'] = 'Copy from another delegation';
 $string['copy_loaded'] = 'The overrides of {$a} are loaded. Review them and save the changes.';
 $string['create_delegations'] = 'Create delegations';
 $string['current_accounts'] = 'Accounts in use';
 $string['current_accounts_more'] = '+{$a}';
 $string['current_accounts_none'] = 'None in use';
+$string['current_accounts_viewall'] = 'View all delegated accounts of {$a}';
 $string['delegateaccount:create'] = 'Create account delegations';
 $string['delegateaccount:manage'] = 'Manage account delegations (every management action)';
 $string['delegateaccount:managepermissions'] = 'Change the permissions of delegated sessions';
@@ -92,33 +83,24 @@ $string['delegateaccount:update'] = 'Update account delegations';
 $string['delegateaccount:use'] = 'Log in as a delegated account';
 $string['delegateaccount:view'] = 'View account delegations';
 $string['delegateaccount:viewactivity'] = 'View delegated account activity';
-$string['delegated_accounts_count'] = '{$a} delegated accounts';
 $string['delegated_accounts_for'] = 'Delegated accounts for {$a}';
 $string['delegated_accounts_menu'] = 'Delegated accounts';
-$string['delegated_activity_description'] = 'This report shows events recorded by Moodle while {$a->authoriseduser} used the delegated account {$a->delegateduser}, from {$a->timestart} to {$a->timeend}. The site log store remains the source of record.';
 $string['delegated_activity_for'] = 'Delegated activity: {$a->authoriseduser} as {$a->delegateduser}';
 $string['delegated_session_ended_desc'] = 'Your delegated session has ended because the delegation is no longer active, the account can no longer be used, or you no longer have permission to use delegated accounts. Log in again to continue.';
 $string['delegateduser'] = 'Delegated account';
 $string['delegatedusers'] = 'Delegated accounts';
 $string['delegatedusers_help'] = 'Select the accounts to delegate. The authorised users selected above will be able to log in as these accounts.';
 $string['delegation_created'] = 'Created';
-$string['delegation_created_by'] = 'Created by';
 $string['delegation_details'] = 'Delegation details';
 $string['delegation_end'] = 'Access ends';
-$string['delegation_filter_none'] = 'No delegation records';
-$string['delegation_filter_user'] = 'User details';
 $string['delegation_history'] = 'History';
 $string['delegation_history_created'] = 'Created by {$a}';
 $string['delegation_history_modified'] = 'Last changed by {$a}';
 $string['delegation_history_revoked'] = 'Revoked by {$a}';
-$string['delegation_modified'] = 'Last modified';
-$string['delegation_modified_by'] = 'Last modified by';
 $string['delegation_no_end'] = 'No end date';
 $string['delegation_pair'] = '{$a->authoriseduser} as {$a->delegateduser}';
 $string['delegation_period'] = 'Period';
 $string['delegation_revoked'] = 'Revoked';
-$string['delegation_revoked_by'] = 'Revoked by';
-$string['delegation_search'] = 'Search delegated accounts';
 $string['delegation_start'] = 'Access starts';
 $string['delegation_status'] = 'Status';
 $string['delegation_status_active'] = 'Active';
@@ -127,17 +109,14 @@ $string['delegation_status_revoked'] = 'Revoked';
 $string['delegation_status_scheduled'] = 'Scheduled';
 $string['delegation_summary'] = 'Summary';
 $string['delegation_unknown_user'] = 'Deleted user';
-$string['delegation_updated_success'] = 'The delegation has been updated successfully.';
+$string['delegation_updated_success'] = 'Delegation updated.';
 $string['delegationnotificationmode'] = 'Notify affected users';
 $string['delegationnotificationmode_always'] = 'Send a notification';
 $string['delegationnotificationmode_help'] = 'Choose whether this operation sends a notification to the affected users. This option appears only when the site policy permits a choice.';
 $string['delegationnotificationmode_never'] = 'Do not send a notification';
 $string['delegations_created_count'] = 'Delegations created: {$a}.';
-$string['delegations_created_success'] = 'Delegations created successfully.';
-$string['delegations_revoked_success'] = 'Delegations revoked: {$a}.';
 $string['delegations_updated_success'] = 'Delegations updated: {$a}.';
 $string['delegations_user_not_authorised'] = 'This user no longer has permission to use delegated accounts. Their existing delegation history remains available for review, but no new delegation can be created.';
-$string['edit_delegation'] = 'Edit delegation';
 $string['edit_period'] = 'Edit period';
 $string['edit_period_of'] = 'Edit the period of {$a}';
 $string['edit_selected_delegations'] = 'Edit selected';
@@ -148,7 +127,7 @@ $string['empty_delegations_title'] = 'No delegations yet';
 $string['empty_historical_text'] = 'People who keep delegations after losing the permission to use them appear here.';
 $string['empty_historical_title'] = 'Nobody has lost the permission';
 $string['empty_mine_text'] = 'When someone gives you access to an account, it appears here and in your user menu.';
-$string['empty_mine_title'] = 'No accounts delegated to you';
+$string['empty_mine_title'] = 'No delegated accounts yet';
 $string['empty_search_text'] = 'Nothing matches the search and the filters.';
 $string['empty_search_title'] = 'No results';
 $string['error_alreadyloggedinas'] = 'You must return to your original account before using a delegated account.';
@@ -156,7 +135,7 @@ $string['error_cannotallow'] = 'Only site administrators can allow a capability 
 $string['error_delegatedsession'] = 'Delegations cannot be managed from a delegated session. Return to your own account first.';
 $string['error_ineligibleuser'] = 'Deleted, suspended and guest accounts cannot take part in a delegation.';
 $string['error_invaliddelegations'] = 'The selected delegations are no longer active or do not belong to this authorised user.';
-$string['error_invalidlockeduser'] = 'The authorised user fixed by this form could not be validated.';
+$string['error_invalidlockeduser'] = 'The authorised user of this form is not valid. Open the form again from the list of authorised users.';
 $string['error_invalidperiod'] = 'The end date must be later than the start date.';
 $string['error_invalidtemplateplaceholder'] = 'The notification template contains an unsupported placeholder: {$a}.';
 $string['error_invaliduser'] = 'One or more selected users no longer exist.';
@@ -184,12 +163,9 @@ $string['filter_date_until'] = 'Until {$a}';
 $string['filter_date_week'] = 'Last 7 days';
 $string['last_access'] = 'Last used';
 $string['last_access_never'] = 'Never';
-$string['last_delegated_access'] = 'Last delegated access';
 $string['list_caption_activity'] = 'Activity of the delegation';
 $string['list_caption_delegations'] = 'Delegations';
-$string['list_caption_mine'] = 'Accounts delegated to you';
 $string['list_caption_people'] = 'People';
-$string['loading_list'] = 'Loading';
 $string['manage_accounts'] = 'Delegated accounts';
 $string['manage_accounts_subtitle'] = 'Who may log in as whom, and for how long';
 $string['manage_authorised_users'] = 'Authorised users';
@@ -201,7 +177,6 @@ Create a role with this capability in [Define roles]({$a->defineroles}), then gi
 $string['manage_delegations_tab'] = 'All delegations';
 $string['manage_historical_users'] = 'Users without permission';
 $string['manage_historical_users_description'] = 'Users who retain delegation records but no longer have permission to use delegated accounts. Their history and activity reports remain available for review.';
-$string['manage_user_delegations'] = 'Manage this user\'s delegated accounts';
 $string['manage_user_delegations_for'] = 'Open the delegations of {$a}';
 $string['maxbulkoperations'] = 'Maximum records per bulk action';
 $string['maxbulkoperations_desc'] = 'Maximum number of delegation records that one bulk action may create or revoke. Set to 0 for no limit.';
@@ -222,7 +197,6 @@ $string['messagevariant_revoked_authorised'] = 'Access revoked: to the authorise
 $string['messagevariant_revoked_target'] = 'Access revoked: to the delegated account';
 $string['my_accounts_subtitle'] = 'The accounts you may open now. Everything you do in them is recorded under your name and theirs.';
 $string['my_delegated_accounts'] = 'My delegated accounts';
-$string['my_delegated_accounts_description'] = 'This page lists every active account currently delegated to you. Select an account to start a protected delegated session.';
 $string['next_change'] = 'Next change';
 $string['next_change_ends'] = 'Ends on {$a}';
 $string['next_change_none'] = 'Nothing planned';
@@ -257,7 +231,7 @@ $string['notificationrecipients_desc'] = 'Choose which affected users receive a 
 $string['notificationrecipients_target'] = 'Delegated account only';
 $string['notificationsubject'] = 'Subject: {$a->message}, {$a->language}';
 $string['notificationsubject_desc'] = 'Plain text, placeholders allowed. Leave empty to use the built-in subject: {$a}';
-$string['notificationsupportmessage'] = 'If you have any questions about this change, please contact the site administrator.';
+$string['notificationsupportmessage'] = 'If you have any questions about this change, contact the site administrator.';
 $string['notificationtemplate'] = 'Message: {$a->message}, {$a->language}';
 $string['notificationtemplate_desc'] = 'Optional HTML message, placeholders allowed. Leave empty to use the built-in message.';
 $string['notificationviewaccounts'] = 'View my delegated accounts';
@@ -275,24 +249,21 @@ $string['perm_empty_title'] = 'No capabilities match';
 $string['perm_filter'] = 'Permission';
 $string['perm_filter_overridden'] = 'Overridden';
 $string['perm_filter_risky'] = 'With risks';
-$string['perm_form_hint'] = 'Select Save changes at the foot of the page to apply them.';
-$string['perm_intro_delegation'] = 'What a session opened through this delegation may do. Not set keeps the setting of the site, or what the roles of the account give it.';
-$string['perm_intro_site'] = 'What every delegated session may do, whichever delegation opened it. Not set keeps what the roles of the account give it; a delegation can set its own permission on top.';
+$string['perm_intro_delegation'] = 'What a session opened through this delegation may do. \'Not set\' keeps the setting of the site, or what the roles of the account give it.';
+$string['perm_intro_site'] = 'What every delegated session may do, whichever delegation opened it. \'Not set\' keeps what the roles of the account give it; a delegation can set its own permission on top.';
 $string['perm_legend'] = 'What each permission does';
-$string['perm_lists_note'] = 'Some Moodle lists, such as My courses, the participants or the graders of a course, are built from the roles of the account and do not see these permissions. They may show something the session cannot open, or leave out something it can. Whatever the session opens or does is always checked with these permissions.';
+$string['perm_lists_note'] = 'Some Moodle lists, such as My courses, the participants or the graders of a course, are built from the roles of the account and do not take these permissions into account. They may show something the session cannot open, or leave out something it can. Whatever the session opens or does is always checked with these permissions.';
 $string['perm_notset'] = 'Not set';
 $string['perm_notset_desc'] = 'No change: the account keeps what its roles give it.';
 $string['perm_permission_for'] = 'Permission for {$a}';
 $string['perm_prevent'] = 'Prevent';
 $string['perm_prevent_desc'] = 'Taken away from every role of the account, on the whole site and also in the courses and activities where a role is overridden.';
 $string['perm_prohibit_desc'] = 'Never, anywhere in the session; nothing can grant it back.';
-$string['perm_readonly'] = 'You can see these permissions but not change them.';
+$string['perm_readonly'] = 'These permissions can be viewed but not changed.';
 $string['perm_saved'] = 'Session permissions saved.';
 $string['perm_saving'] = 'Saving…';
 $string['perm_search'] = 'Search capabilities';
 $string['perm_search_placeholder'] = 'Name or capability, for example user:update';
-$string['perm_show_more'] = 'Show {$a} more';
-$string['perm_showing'] = 'Showing {$a->shown} of {$a->total}';
 $string['perm_site_value'] = 'Site: {$a}';
 $string['perm_unsaved'] = 'Unsaved changes: {$a}';
 $string['permissionallow'] = 'Allow';
@@ -305,6 +276,7 @@ $string['privacy:metadata:local_delegateaccount:notificationmode'] = 'The notifi
 $string['privacy:metadata:local_delegateaccount:realuserid'] = 'The user who may access a delegated account.';
 $string['privacy:metadata:local_delegateaccount:timecreated'] = 'The time when the delegation was created.';
 $string['privacy:metadata:local_delegateaccount:timeend'] = 'The time when the delegation expires.';
+$string['privacy:metadata:local_delegateaccount:timelastused'] = 'The time when the account was last used through the delegation.';
 $string['privacy:metadata:local_delegateaccount:timemodified'] = 'The time when the delegation was last changed.';
 $string['privacy:metadata:local_delegateaccount:timerevoked'] = 'The time when the delegation was revoked.';
 $string['privacy:metadata:local_delegateaccount:timestart'] = 'The time when the delegation becomes active.';
@@ -326,28 +298,21 @@ $string['privacy:role:realuser'] = 'Authorised user';
 $string['privacy:role:revoker'] = 'Delegation revoker';
 $string['protectprivilegedtargets'] = 'Protect site administrator accounts';
 $string['protectprivilegedtargets_desc'] = 'Prevent site administrator accounts from being delegated, and from being used through an existing delegation. This is checked when a delegation is created or edited and every time it is used. Warning: when disabled, an authorised user can log in as a site administrator and take full control of the site.';
-$string['realusercourseaccess'] = 'Let authorised users enter the courses of the account';
-$string['realusercourseaccess_desc'] = 'Moodle only lets the person behind a \'Log in as\' session into a course when that person is enrolled in it, can view it or is a site administrator; otherwise they see \'Sorry, but you can not enter this course as...\'. When enabled, an authorised user using a delegated account enters the same courses as the account, while the delegated session lasts. Nothing is stored: outside the delegated session the authorised user keeps their own permissions. When disabled, they only enter the courses they could enter themselves.';
 $string['realusers'] = 'Authorised users';
 $string['realusers_help'] = 'Select the users who will be able to log in as the delegated accounts. Only users who hold the capability to use delegated accounts are listed. You can search for and select several users.';
-$string['results_count'] = 'Results: {$a}';
 $string['revoke'] = 'Revoke';
 $string['revoke_confirm_button'] = 'Revoke {$a} delegations';
 $string['revoke_confirm_button_one'] = 'Revoke delegation';
 $string['revoke_confirm_text'] = 'Access ends at once, also in a session that is open now. The history and the activity are kept.';
 $string['revoke_confirm_title'] = 'Revoke {$a} delegations?';
 $string['revoke_confirm_title_one'] = 'Revoke this delegation?';
-$string['revoke_delegation'] = 'Revoke delegation';
 $string['revoke_of'] = 'Revoke {$a}';
-$string['revoke_selected'] = 'Revoke selected';
 $string['revoked_count'] = 'Delegations revoked: {$a}.';
 $string['rows_per_page'] = 'Rows per page';
 $string['search_accounts'] = 'Search accounts';
 $string['search_delegations'] = 'Search people and accounts';
 $string['search_people'] = 'Search people';
-$string['select_all_delegations'] = 'Select every delegation on this page that is not revoked';
 $string['select_all_matching'] = 'Select all {$a}';
-$string['select_delegation'] = 'Select the delegation for {$a}';
 $string['select_page'] = 'Select all on this page';
 $string['select_row'] = 'Select {$a}';
 $string['selected_count'] = '{$a} selected';
@@ -387,7 +352,7 @@ $string['tour_my_name'] = 'Delegate account: my delegated accounts';
 $string['tour_my_step1_content'] = '<p>This page lists every account that has been delegated to you and that you are currently authorised to use.</p><p>All activity performed through a delegated account is recorded in the site log under both your name and the name of the account.</p>';
 $string['tour_my_step1_title'] = 'My delegated accounts';
 $string['tour_my_step2_content'] = '<p>Each card represents a person whose account you are authorised to use, and shows their name and email address.</p>';
-$string['tour_my_step2_title'] = 'Accounts available to you';
+$string['tour_my_step2_title'] = 'Available accounts';
 $string['tour_my_step3_content'] = '<p>The date shown is the last day on which you may open the account.</p><p><em>No end date</em> indicates that access remains available until an administrator revokes it.</p>';
 $string['tour_my_step3_title'] = 'Period of validity';
 $string['tour_my_step4_content'] = '<p>Select <strong>Open account</strong> on the card of the account you wish to use. Moodle then opens that account in your session.</p><p>To stop working as that account, log out. A second delegated account cannot be opened until you have logged out.</p><p>If the delegation ends or is revoked while the account is in use, the session is closed and you must log in again.</p>';
@@ -410,7 +375,6 @@ $string['view_activity_of'] = 'View the activity of {$a}';
 $string['view_all_delegated_accounts'] = 'View all delegated accounts';
 $string['view_delegated_activity'] = 'View delegated activity';
 $string['view_details_of'] = 'View the details of {$a}';
-$string['view_full_details'] = 'View full details';
 $string['weaken_acknowledge'] = 'I understand that, for these capabilities, the delegation will be less restricted than the site.';
 $string['weaken_confirm'] = 'Lift restrictions';
 $string['weaken_title'] = 'Lift restrictions of the site?';
