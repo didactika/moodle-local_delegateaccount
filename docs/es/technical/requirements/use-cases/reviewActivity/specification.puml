@@ -8,16 +8,16 @@ state "reviewActivity" as reviewActivity {
   state " " as Reading
   state " " as Results
 
-  [*] --> Filters : Administrator opens the activity of a delegation
-  Filters --> Reading : Administrator sets dates, component and action
-  Reading --> Filters : System explains that there is no log to read
-  Reading --> Results : System reads the events of the delegation
-  Results --> Filters : Administrator changes the filters
-  Results --> [*] : Administrator leaves the report
+  [*] --> Filters : El administrador abre la actividad de una delegación
+  Filters --> Reading : El administrador escribe palabras o elige un periodo
+  Reading --> Filters : El sistema explica que no hay registro que leer
+  Reading --> Results : El sistema lee los eventos de la delegación
+  Results --> Filters : El administrador cambia los filtros
+  Results --> [*] : El administrador sale del informe
 
   note on link
-    Administrator: filters
-    System: selects the events of the delegation
+    Administrador: filtra
+    Sistema: selecciona los eventos de la delegación
   end note
 }
 

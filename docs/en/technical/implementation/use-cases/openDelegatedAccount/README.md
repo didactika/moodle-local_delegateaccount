@@ -19,11 +19,11 @@ Design: [README](../../../design/use-cases/openDelegatedAccount/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `manager::get_delegated_access_error` | service | `classes/manager.php:278` | yes |
-| `manager::start_delegated_session` | service | `classes/manager.php:302` | yes |
-| `manager::end_invalid_delegated_session` | service | `classes/manager.php:323` | yes |
-| `after_config::execute` | hook | `classes/hook/after_config.php:38` | yes |
-| User menu entry | hook | `classes/hook/extend_user_menu.php:33` | yes |
+| `manager::get_delegated_access_error` | service | `classes/manager.php` | yes |
+| `manager::start_delegated_session` | service | `classes/manager.php` | yes |
+| `manager::end_invalid_delegated_session` | service | `classes/manager.php` | yes |
+| `after_config::execute` | hook | `classes/hook/after_config.php` | yes |
+| User menu entry | hook | `classes/hook/extend_user_menu.php` | yes |
 
 ## Tests
 

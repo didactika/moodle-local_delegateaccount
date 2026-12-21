@@ -3,24 +3,24 @@
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
-actor "Administrator" as actor
-participant "activity.js" as js
-participant "get_delegation_activity" as service
+actor "Administrador" as actor
+participant "Pantalla de actividad" as js
+participant "get_activity_list" as service
 participant "manager" as manager
-participant "Moodle log reader" as log
+participant "Lector del registro de Moodle" as log
 
-actor -> js : filters
-js -> service : delegation, dates, component, action, page
+actor -> js : palabras o un periodo
+js -> service : delegación, fechas, palabras, página
 service -> manager : get_delegation_activity_page(...)
 manager -> manager : get_log_reader()
-alt no SQL log store
-  manager --> service : no log
-  service --> actor : explains that there is nothing to read
+alt sin almacén de registros SQL
+  manager --> service : sin registro
+  service --> actor : explica que no hay nada que leer
 else
-  manager -> log : events of the account inside the period of the delegation
-  log --> manager : rows
-  manager --> service : page of events
-  service --> actor : the report
+  manager -> log : eventos de la cuenta dentro del periodo de la delegación
+  log --> manager : filas
+  manager --> service : página de eventos
+  service --> actor : el informe
 end
 
 @enduml

@@ -32,11 +32,11 @@ extends:
 
 ## Contexto
 
-Algunas personas necesitan trabajar dentro de la cuenta de otra: el soporte que arregla un perfil, una persona asistente que gestiona un calendario. El administrador autoriza cada par de forma explícita y por un periodo, en lugar de dar a alguien el **Acceder como** ilimitado de Moodle.
+Algunas personas necesitan trabajar dentro de la cuenta de otra: el soporte que arregla un perfil, una persona asistente que gestiona un calendario. El administrador autoriza cada par de forma explícita y por un periodo, en lugar de dar a alguien el **Entrar como** ilimitado de Moodle.
 
 ## Precondiciones
 
-- El administrador tiene `local/delegateaccount:create` (una administradora del sitio siempre lo tiene).
+- El administrador tiene `local/delegateaccount:create` (una administrador del sitio siempre lo tiene).
 - Las personas a autorizar están activas y pueden usar delegaciones.
 
 ## Postcondiciones
@@ -50,7 +50,7 @@ Algunas personas necesitan trabajar dentro de la cuenta de otra: el soporte que 
 | --- | --- | --- |
 | 1 | Abre **Cuentas delegadas** y elige **Crear delegaciones**. | Muestra el diálogo. |
 | 2 | Elige las personas autorizadas y las cuentas, un inicio, un fin opcional y el modo de notificación. | Valida el periodo y los usuarios. |
-| 3 | Confirma. | Omite los pares que ya tienen una delegación activa y los de un usuario consigo mismo. |
+| 3 | Confirma. | Omite los pares que ya tienen una delegación activa o programada y los de un usuario consigo mismo. |
 | 4 | | Comprueba el límite de la acción masiva y el de delegaciones por persona. |
 | 5 | | Inserta un registro por cada par nuevo en una transacción y lanza `delegation_created` por cada uno. |
 | 6 | | Envía las notificaciones y muestra cuántas delegaciones se crearon. |
@@ -60,15 +60,16 @@ Algunas personas necesitan trabajar dentro de la cuenta de otra: el soporte que 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
 | A1 | 2 | El fin es anterior al inicio o el periodo supera la duración máxima. | Muestra el error y mantiene el diálogo abierto. | Paso 2 |
-| A2 | 3 | Todos los pares ya tienen una delegación activa. | No crea nada y lo dice. | Fin |
+| A2 | 3 | Todos los pares ya tienen una delegación activa o programada. | No crea nada y lo dice. | Fin |
 | A3 | 4 | La acción superaría el límite masivo o el de una persona. | Muestra el error; no se crea nada. | Paso 2 |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-002 | Una delegación activa por par. |
+| RN-002 | Una delegación en curso por par. |
 | RN-005 | Límites por persona y por acción masiva. |
+| RN-014 | Una delegación caducada se puede crear otra vez. |
 
 ## Especificación
 

@@ -1,5 +1,5 @@
 {{!
-    This file is part of Moodle - http://moodle.org/
+    This file is part of Moodle - https://moodle.org/
 
     Moodle is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -12,7 +12,7 @@
     GNU General Public License for more details.
 
     You should have received a copy of the GNU General Public License
-    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
     @template local_delegateaccount/activity/page
@@ -21,7 +21,7 @@
     local_delegateaccount/activity.
 
     @copyright  2026 Didactika.org
-    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
     Example context (json):
     {
@@ -40,73 +40,64 @@
     }
 }}
 <div class="lda">
-    <header class="d-grid gap-3 pb-3 border-bottom">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <header data-region="page-header" class="d-flex flex-column gap-3 pb-3 border-bottom">
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
             <div class="d-flex align-items-center gap-3">
                 {{#delegateduser}}{{> local_delegateaccount/shared/avatar }}{{/delegateduser}}
                 <div>
-                    <p class="h5 fw-bold mb-0">{{subtitle}}</p>
+                    <h2 class="h3 fw-bold mb-0">{{subtitle}}</h2>
                     <p class="text-muted mb-0">{{period}}</p>
                 </div>
             </div>
         </div>
     </header>
-    <section id="{{id}}" data-region="list" data-config="{{config}}">
-        <div class="card">
-            <div class="d-flex align-items-center justify-content-between gap-3 px-3 py-2 border-bottom" data-region="filters">
-                <div class="d-flex align-items-center gap-2 flex-grow-1">
-                    <div class="position-relative d-flex align-items-center" role="search">
-                        {{#pix}}a/search, core{{/pix}}
-                        <label class="sr-only visually-hidden" for="{{id}}-search">{{#str}}activity_search, local_delegateaccount{{/str}}</label>
-                        <input class="form-control" type="search" id="{{id}}-search" name="search" autocomplete="off"
-                            placeholder="{{#str}}activity_search, local_delegateaccount{{/str}}">
-                    </div>
-                    <div data-region="filter-menus">
-                        <div class="dropdown d-inline-flex" data-menu="date" data-min="{{mindate}}" data-max="{{maxdate}}">
-                            <button type="button" class="custom-select form-select" data-menu-toggle aria-haspopup="true" aria-expanded="false"
-                                aria-label="{{#str}}activity_filter_date, local_delegateaccount{{/str}}"><span data-region="menu-label"
-                                data-label="{{#str}}activity_filter_date, local_delegateaccount{{/str}}">{{#str}}activity_filter_date, local_delegateaccount{{/str}}</span></button>
-                            <button type="button" class="btn btn-link p-0" data-menu-clear hidden
-                                title="{{#str}}clear{{/str}}: {{#str}}activity_filter_date, local_delegateaccount{{/str}}"
-                                aria-label="{{#str}}clear{{/str}}: {{#str}}activity_filter_date, local_delegateaccount{{/str}}">{{#pix}}e/cancel, core{{/pix}}</button>
-                            <div class="dropdown-menu show" role="group" aria-label="{{#str}}activity_filter_date, local_delegateaccount{{/str}}" hidden>
-                                <button type="button" class="dropdown-item" data-preset="today">{{#str}}filter_date_today, local_delegateaccount{{/str}}</button>
-                                <button type="button" class="dropdown-item" data-preset="week">{{#str}}filter_date_week, local_delegateaccount{{/str}}</button>
-                                <button type="button" class="dropdown-item" data-preset="month">{{#str}}filter_date_month, local_delegateaccount{{/str}}</button>
-                                <button type="button" class="dropdown-item" data-preset="last30">{{#str}}filter_date_last30, local_delegateaccount{{/str}}</button>
-                                <hr>
-                                <div class="d-grid gap-2 px-3 pt-2 pb-3">
-                                    <div class="d-flex gap-2">
-                                        <div class="flex-fill">
-                                            <label class="form-label small mb-1" for="{{id}}-from">{{#str}}activity_filter_datefrom, local_delegateaccount{{/str}}</label>
-                                            <input class="form-control form-control-sm" type="date" id="{{id}}-from" name="datefrom" min="{{mindate}}" max="{{maxdate}}">
-                                        </div>
-                                        <div class="flex-fill">
-                                            <label class="form-label small mb-1" for="{{id}}-to">{{#str}}activity_filter_dateto, local_delegateaccount{{/str}}</label>
-                                            <input class="form-control form-control-sm" type="date" id="{{id}}-to" name="dateto" min="{{mindate}}" max="{{maxdate}}">
-                                        </div>
-                                    </div>
-                                </div>
+    <section id="{{id}}" data-region="list" data-config="{{config}}" class="d-grid gap-3">
+        <div class="table-toolbar" data-region="filters">
+            <div class="table-toolbar-start">
+                <div class="position-relative" role="search" aria-label="{{#str}}activity_search, local_delegateaccount{{/str}}">
+                    {{#pix}}a/search, core{{/pix}}
+                    <label class="visually-hidden" for="{{id}}-search">{{#str}}activity_search, local_delegateaccount{{/str}}</label>
+                    <input class="form-control" type="search" id="{{id}}-search" data-region="search" autocomplete="off"
+                        placeholder="{{#str}}activity_search, local_delegateaccount{{/str}}">
+                </div>
+                <div data-region="select-filter" data-menu="date">
+                    <button type="button" class="form-select" data-action="toggle-menu" aria-haspopup="true" aria-expanded="false"
+                        aria-label="{{#str}}activity_filter_date, local_delegateaccount{{/str}}"
+                        data-label="{{#str}}activity_filter_date, local_delegateaccount{{/str}}">{{#str}}activity_filter_date, local_delegateaccount{{/str}}</button>
+                    <button type="button" class="btn btn-link" data-action="clear-menu" data-menu-clear hidden
+                        title="{{#str}}clear{{/str}}: {{#str}}activity_filter_date, local_delegateaccount{{/str}}"
+                        aria-label="{{#str}}clear{{/str}}: {{#str}}activity_filter_date, local_delegateaccount{{/str}}">{{#pix}}e/cancel, core{{/pix}}</button>
+                    <div data-region="menu" role="group" aria-label="{{#str}}activity_filter_date, local_delegateaccount{{/str}}" hidden>
+                        <button type="button" class="dropdown-item" data-preset="today">{{#str}}filter_date_today, local_delegateaccount{{/str}}</button>
+                        <button type="button" class="dropdown-item" data-preset="week">{{#str}}filter_date_week, local_delegateaccount{{/str}}</button>
+                        <button type="button" class="dropdown-item" data-preset="month">{{#str}}filter_date_month, local_delegateaccount{{/str}}</button>
+                        <button type="button" class="dropdown-item" data-preset="last30">{{#str}}filter_date_last30, local_delegateaccount{{/str}}</button>
+                        <hr>
+                        <div class="d-flex flex-wrap gap-2 px-3 pt-2 pb-3">
+                            <div class="flex-fill">
+                                <label class="form-label mb-1" for="{{id}}-from">{{#str}}activity_filter_datefrom, local_delegateaccount{{/str}}</label>
+                                <input class="form-control form-control-sm" type="date" id="{{id}}-from" data-region="datefrom" min="{{mindate}}" max="{{maxdate}}">
+                            </div>
+                            <div class="flex-fill">
+                                <label class="form-label mb-1" for="{{id}}-to">{{#str}}activity_filter_dateto, local_delegateaccount{{/str}}</label>
+                                <input class="form-control form-control-sm" type="date" id="{{id}}-to" data-region="dateto" min="{{mindate}}" max="{{maxdate}}">
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                    <button type="button" class="btn btn-link btn-icon" data-action="reset-filters" disabled
-                        title="{{#str}}clear_filters, local_delegateaccount{{/str}}" aria-label="{{#str}}clear_filters, local_delegateaccount{{/str}}">{{#pix}}i/reload, core{{/pix}}</button>
-                </div>
             </div>
+            <div class="table-toolbar-end">
+                <button type="button" class="btn btn-link btn-icon" data-action="clearfilters" disabled
+                    title="{{#str}}clear_filters, local_delegateaccount{{/str}}"
+                    aria-label="{{#str}}clear_filters, local_delegateaccount{{/str}}">{{#pix}}i/reload, core{{/pix}}</button>
+            </div>
+        </div>
+        <div class="card">
             <div class="table-responsive" data-region="tablewrap" aria-busy="true">
-                <table class="table">
-                    <caption class="sr-only visually-hidden">{{#str}}list_caption_activity, local_delegateaccount{{/str}}</caption>
-                    <tbody>
-                        <tr aria-hidden="true"><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td></tr>
-                        <tr aria-hidden="true"><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td></tr>
-                    </tbody>
-                </table>
+                <div data-region="table">{{> local_delegateaccount/activity/table }}</div>
+                <div data-region="empty" hidden></div>
+                <div data-region="error" hidden></div>
             </div>
-            <div data-region="empty" hidden></div>
-            <div data-region="error" hidden></div>
             {{> local_delegateaccount/list/pager }}
         </div>
     </section>

@@ -9,17 +9,17 @@ state "revokeDelegations" as revokeDelegations {
   state " " as Revoking
   state " " as Done
 
-  [*] --> List : Administrator opens the delegations
-  List --> Confirming : Administrator chooses Revoke on one or many
-  Confirming --> List : Administrator cancels
-  Confirming --> Revoking : Administrator confirms
-  Revoking --> List : System refuses, for instance when the bulk limit is exceeded
-  Revoking --> Done : System marks them revoked, keeps them as history and ends their open sessions
-  Done --> [*] : System notifies the people involved and shows how many were revoked
+  [*] --> List : El administrador abre las delegaciones
+  List --> Confirming : El administrador elige Revocar en una o varias
+  Confirming --> List : El administrador cancela
+  Confirming --> Revoking : El administrador confirma
+  Revoking --> List : El sistema lo rechaza, por ejemplo si se supera el límite masivo
+  Revoking --> Done : El sistema las marca como revocadas, las conserva en el historial y cierra sus sesiones abiertas
+  Done --> [*] : El sistema notifica a las personas implicadas y muestra cuántas se revocaron
 
   note on link
-    Administrator: confirms
-    System: revokes, ends sessions, notifies
+    Administrador: confirma
+    Sistema: revoca, cierra sesiones, notifica
   end note
 }
 

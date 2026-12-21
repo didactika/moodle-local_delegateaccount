@@ -5,6 +5,51 @@ All notable changes to this plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [1.3.7-m405] - 2026-12-17
+
+### Added
+
+- The delegations can be sorted by when they were last used.
+- In the list of authorised users, the number beside the accounts in use opens the delegations of the person.
+
+### Changed
+
+- When an account was last used is kept with its delegation, so it no longer depends on the logs of the site or on how long they are kept. The upgrade takes it from the standard log. A page that stays open without being used does not count as a use.
+- The checkbox and the first column of the lists stay in view while the other columns scroll sideways, also on tablets and small laptops.
+- Each picture of the accounts in use shows the name of its own account, instead of the names of all of them, and rises over the others under the pointer.
+- The page of a person opens with their active delegations, or with all of them when none is active. The **Status** menu shows the rest.
+- The buttons of a row that cannot be used, such as the ones to edit or revoke a delegation that is already revoked, are shown disabled, in grey, instead of disappearing.
+- In the details of a delegation, the name of the authorised user opens their profile, as the name of the delegated account does.
+- The names of the buttons, the pictures and the cut texts are shown in the tooltip of the theme, at once, instead of in the grey box of the browser. A text that is read whole has no tooltip, and neither have the accounts of the user menu.
+- The four arrows of the pager are separate rounded squares, and the menu of the rows per page is as small as they are, as in the other plugins of Didactika.
+- The screens, the dialogs and the settings of the plugin use the components of the Didactika design system: search, filter menus, tables, pager, tabs, permission choices, empty and error states and the bar of the selected rows. Every colour comes from the theme of the site, and every screen works from 360 pixels.
+- Revoking delegations and lifting restrictions are confirmed in the same dialog, which says what happens and shows the error if the action fails.
+- The JavaScript follows the structure of Moodle: one entry module for each screen, and the requests, the selectors and the events of each feature in `amd/src/local/`.
+- The texts follow the writing guide of the Didactika design system in English, Spanish, French, Italian and Portuguese, with the words and the form of address of Moodle's own language packs. The notifications in Italian address the person as Moodle does.
+- The documentation describes the current screens, with new screenshots: the messages of each recipient, the session permissions of the site and of each delegation, and what cannot be done from a delegated session.
+- The **Message** and **Language** menus of the Messages tab only choose which subject and message the page shows. They were saved as settings of the site although nothing read them, and Moodle asked for their value on upgrade; now nothing is saved, and the upgrade deletes the values saved before.
+- Moodle no longer lists the empty subjects and messages of every action, recipient and language as new settings on upgrade or when a language is installed. Empty still uses the built-in text.
+
+### Removed
+
+- Language strings that nothing used.
+- The setting **Let authorised users enter the courses of the account** (`realusercourseaccess`). An authorised user always enters the courses the delegated account can enter while the delegated session lasts, also on sites that had turned the setting off.
+
+### Fixed
+
+- People are sorted by their name as the site shows it, in the lists, the user menu and the menus of the forms. They were sorted by last name under names that start with the first name, so the order looked wrong.
+- The guided tours can always be ended: the last step of the tour of My delegated accounts had no button.
+- Closing the dialog that creates or edits delegations before it finishes loading no longer leaves errors in the browser console, and a double click opens only one dialog.
+- A page no longer stops with an error in a delegated session with session permissions when another plugin checks permissions at the start of the page and developer debugging is on.
+- An end date before 1970 is rejected like any other that is earlier than the start date.
+- The pages of the site load while the files of the plugin are newer than its tables: the user menu waits for the upgrade to finish, and the controls of delegated sessions go on as soon as the plugin is installed.
+- The session permissions of a single delegation are announced in the singular, and the menus of the lists answer the keyboard without errors on Moodle 5.0 and later.
+- The **Date** menu of the delegated activity shows the period that was chosen. In a delegation shorter than the period, such as one that started today, it said **Today** whatever the choice.
+- The chosen permission of a row no longer shows over the name of its component while the list of capabilities scrolls, nor a picture under the pointer over the header of its table.
+- The icons that are wider than they are tall, such as the group of people of an empty list, are centred in their box.
+
 ## [1.3.6-m405] - 2026-12-10
 
 ### Changed

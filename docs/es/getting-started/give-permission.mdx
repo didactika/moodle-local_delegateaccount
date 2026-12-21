@@ -4,7 +4,7 @@ summary: Cree el rol que permite usar delegaciones y asígnelo.
 order: 11
 ---
 
-El plugin añade una capacidad, `local/delegateaccount:use` (**Acceder como una cuenta delegada**). Nadie la tiene por defecto, así que se concede mediante un rol propio.
+El plugin añade una capacidad, `local/delegateaccount:use` (**Iniciar sesión como una cuenta delegada**). Nadie la tiene por defecto, así que se concede mediante un rol propio.
 
 <Steps>
 1. Vaya a **Administración del sitio > Usuarios > Permisos > Definir roles** y añada un rol nuevo, por ejemplo *Usuario de cuentas delegadas*.
@@ -17,6 +17,6 @@ El plugin añade una capacidad, `local/delegateaccount:use` (**Acceder como una 
 Mientras ningún rol conceda la capacidad, la página de gestión recuerda estos dos pasos con enlaces a las dos páginas.
 
 > [!WARNING]
-> No conceda `local/delegateaccount:use` al rol **Usuario autenticado**. Todos los usuarios pasarían a contar como autorizados.
+> No conceda `local/delegateaccount:use` al rol **Usuario identificado**. Todos los usuarios pasarían a contar como autorizados.
 
 Las personas que tienen el rol son los **usuarios autorizados**: aquellos para los que se pueden crear delegaciones. [Cree su primera delegación](page:getting-started/quick-start).

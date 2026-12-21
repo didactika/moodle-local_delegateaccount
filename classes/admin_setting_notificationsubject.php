@@ -1,5 +1,5 @@
 <?php
-// This file is part of Moodle - http://moodle.org/
+// This file is part of Moodle - https://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -12,7 +12,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 namespace local_delegateaccount;
 
@@ -20,9 +20,8 @@ namespace local_delegateaccount;
  * A plain-text notification subject that may use the placeholders of the messages.
  *
  * @package    local_delegateaccount
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class admin_setting_notificationsubject extends \admin_setting_configtext {
     /**
@@ -35,6 +34,18 @@ class admin_setting_notificationsubject extends \admin_setting_configtext {
      */
     public function __construct($name, $visiblename, $description, $defaultsetting) {
         parent::__construct($name, $visiblename, $description, $defaultsetting, PARAM_TEXT, 80);
+    }
+
+    /**
+     * Returns the saved value, or empty when there is none.
+     *
+     * Empty means the built-in text, so Moodle does not need to ask for a value as it does for new settings. It would show the
+     * fields of every message and language at once, without the menus that choose one.
+     *
+     * @return string
+     */
+    public function get_setting() {
+        return parent::get_setting() ?? '';
     }
 
     /**

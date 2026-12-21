@@ -24,6 +24,7 @@ entity "local_delegateaccount" as delegation {
   activekey : int
   notificationmode : char(10)
   timenotified : int
+  timelastused : int
 }
 
 entity "local_delegateaccount_caps" as caps {
@@ -36,15 +37,24 @@ entity "local_delegateaccount_caps" as caps {
   * usermodified : int <<FK>>
 }
 
+entity "local_delegateaccount_sess" as sess {
+  * id : int <<PK>>
+  --
+  * delegationid : int <<FK>>
+  sid : char(128)
+  timecreated : int
+}
+
 user ||--o{ delegation : realuserid
 user ||--o{ delegation : delegateduserid
 user ||--o{ delegation : usercreated
 user ||--o{ caps : usermodified
-delegation ||--o{ caps : delegationid (0 = the site)
+delegation ||--o{ caps : delegationid (0 = el sitio)
+delegation ||--o{ sess : delegationid
 
 note bottom of delegation
-  Unique: realuserid, delegateduserid, activekey
-  (one active record per pair, revoked ones kept)
+  Único: realuserid, delegateduserid, activekey
+  (un registro en curso por par, los demás quedan como historial)
 end note
 
 @enduml

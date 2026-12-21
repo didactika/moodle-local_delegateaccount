@@ -1,5 +1,5 @@
 {{!
-    This file is part of Moodle - http://moodle.org/
+    This file is part of Moodle - https://moodle.org/
 
     Moodle is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -12,26 +12,26 @@
     GNU General Public License for more details.
 
     You should have received a copy of the GNU General Public License
-    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
     @template local_delegateaccount/list/pager
 
-    The foot of a list: rows per page, which rows are shown, and the arrows.
+    The foot of a list: rows per page, which rows are shown, and the arrows to the first, the previous, the next and the last page.
 
     @copyright  2026 Didactika.org
-    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
     Example context (json):
     {
         "id": "lda-list"
     }
 }}
-<div class="px-3 py-2 border-top" data-region="foot">
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 small text-muted">
-        <div class="d-none d-sm-flex align-items-center gap-2">
-            <label for="{{id}}-perpage" class="mb-0">{{#str}}rows_per_page, local_delegateaccount{{/str}}</label>
-            <select class="custom-select form-select form-select-sm custom-select-sm" id="{{id}}-perpage" data-region="perpage">
+<div class="table-foot" data-region="foot">
+    <div data-region="pager" class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-2">
+            <label for="{{id}}-perpage">{{#str}}rows_per_page, local_delegateaccount{{/str}}</label>
+            <select class="form-select form-select-sm" id="{{id}}-perpage" data-region="perpage">
                 <option value="12" selected>12</option>
                 <option value="24">24</option>
                 <option value="48">48</option>
@@ -39,11 +39,17 @@
                 <option value="0">{{#str}}all{{/str}}</option>
             </select>
         </div>
-        <div class="d-flex flex-wrap align-items-center gap-3 ms-auto">
-            <span class="text-body text-nowrap" role="status" data-region="range"></span>
-            <div class="d-flex gap-1">
-                <button type="button" class="btn btn-outline-secondary btn-sm btn-icon" data-action="prev" title="{{#str}}previous_page, local_delegateaccount{{/str}}" aria-label="{{#str}}previous_page, local_delegateaccount{{/str}}" disabled>{{#pix}}i/previous, core{{/pix}}</button>
-                <button type="button" class="btn btn-outline-secondary btn-sm btn-icon" data-action="next" title="{{#str}}next_page, local_delegateaccount{{/str}}" aria-label="{{#str}}next_page, local_delegateaccount{{/str}}" disabled>{{#pix}}i/next, core{{/pix}}</button>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+            <span class="text-nowrap" role="status" data-region="range"></span>
+            <div class="btn-group" role="group" aria-label="{{#str}}pagedcontentnavigation{{/str}}">
+                <button type="button" class="btn btn-outline-secondary btn-sm btn-icon" data-action="first" title="{{#str}}firstpage{{/str}}"
+                    aria-label="{{#str}}firstpage{{/str}}" disabled>{{#pix}}t/angles-left, core{{/pix}}</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm btn-icon" data-action="prev" title="{{#str}}previous_page, local_delegateaccount{{/str}}"
+                    aria-label="{{#str}}previous_page, local_delegateaccount{{/str}}" disabled>{{#pix}}i/previous, core{{/pix}}</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm btn-icon" data-action="next" title="{{#str}}next_page, local_delegateaccount{{/str}}"
+                    aria-label="{{#str}}next_page, local_delegateaccount{{/str}}" disabled>{{#pix}}i/next, core{{/pix}}</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm btn-icon" data-action="last" title="{{#str}}lastpage{{/str}}"
+                    aria-label="{{#str}}lastpage{{/str}}" disabled>{{#pix}}t/angles-right, core{{/pix}}</button>
             </div>
         </div>
     </div>

@@ -1,5 +1,5 @@
 {{!
-    This file is part of Moodle - http://moodle.org/
+    This file is part of Moodle - https://moodle.org/
 
     Moodle is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -12,16 +12,16 @@
     GNU General Public License for more details.
 
     You should have received a copy of the GNU General Public License
-    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
     @template local_delegateaccount/list/people
 
     The people of the management page: search and the menu of the statuses of their delegations, the table and the pager. The rows
-    are loaded by local_delegateaccount/people.
+    are loaded by local_delegateaccount/local/people/list.
 
     @copyright  2026 Didactika.org
-    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
     Example context (json):
     {
@@ -30,21 +30,14 @@
         "searchlabel": "Search people"
     }
 }}
-<section id="{{id}}" data-region="list" data-config="{{config}}" data-initial="{{initial}}">
+<section id="{{id}}" data-region="list" data-config="{{config}}" data-initial="{{initial}}" class="d-grid gap-3">
+    {{> local_delegateaccount/list/toolbar }}
     <div class="card">
-        {{> local_delegateaccount/list/toolbar }}
         <div class="table-responsive" data-region="tablewrap" aria-busy="true">
-            <table class="table">
-                <caption class="sr-only visually-hidden">{{#str}}list_caption_people, local_delegateaccount{{/str}}</caption>
-                <tbody>
-                    <tr aria-hidden="true"><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td></tr>
-                    <tr aria-hidden="true"><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td></tr>
-                    <tr aria-hidden="true"><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td></tr>
-                </tbody>
-            </table>
+            <div data-region="table">{{> local_delegateaccount/list/people_table }}</div>
+            <div data-region="empty" hidden></div>
+            <div data-region="error" hidden></div>
         </div>
-        <div data-region="empty" hidden></div>
-        <div data-region="error" hidden></div>
         {{> local_delegateaccount/list/pager }}
     </div>
 </section>

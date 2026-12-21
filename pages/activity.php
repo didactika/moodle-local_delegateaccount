@@ -18,9 +18,8 @@
  * What was done through one delegation, read from the site's log store.
  *
  * @package    local_delegateaccount
- * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require_once(__DIR__ . '/../../../config.php');
@@ -28,6 +27,7 @@ require_once($CFG->libdir . '/adminlib.php');
 
 use local_delegateaccount\manager;
 use local_delegateaccount\output\exporter;
+use local_delegateaccount\output\page;
 use local_delegateaccount\permission;
 
 admin_externalpage_setup('local_delegateaccount_manage');
@@ -74,6 +74,7 @@ echo $OUTPUT->render_from_template('local_delegateaccount/activity/page', [
     ]),
     'delegateduser' => exporter::user($delegateduser) + ['size' => 50],
     'mindate' => $day((int)$delegation->timestart),
+    'skeleton' => page::skeleton(),
     'maxdate' => $day($accessend > 0 ? min($accessend, time()) : time()),
 ]);
 echo $OUTPUT->footer();

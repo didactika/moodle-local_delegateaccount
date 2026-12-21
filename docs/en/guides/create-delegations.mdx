@@ -4,7 +4,7 @@ summary: Choose who may open which accounts, and when.
 order: 30
 ---
 
-Go to **Site administration > Users > Accounts > Delegated accounts**. The **Authorised users** tab lists everyone who holds the permission. For each person it shows the **accounts in use** now and the **next change** of their delegations: when one in use ends or one scheduled starts, and how long is left; an end within a week is highlighted. Search by name, username, email or ID number, and use the **Status** menu to see the people who have delegations in one or several statuses, or none.
+Go to **Site administration > Users > Accounts > Delegated accounts**. The **Authorised users** tab lists everyone who holds the permission. For each person it shows the **accounts in use** now and the **next change** of their delegations: when one in use ends or one scheduled starts, and how long is left; an end within a week is highlighted. Up to three accounts are shown, each with its name when you point at it; the number beside them opens the delegations of the person. Search by name, or by the identity fields that the site shows, such as the email address, and use the **Status** menu to show the people who have delegations in one or several statuses, or none.
 
 <Steps>
 1. Select **Create delegations** at the top of the page to choose several authorised users and several accounts at once, or the add icon on a user's row to create delegations for that user only.
@@ -22,8 +22,8 @@ Creating delegations for several people and several accounts creates every pair.
 The account picker only offers active accounts. It leaves out:
 
 - the authorised user themselves;
-- accounts they already have a delegation for that has not been revoked;
+- accounts they already have an active or scheduled delegation for;
 - the guest account;
 - site administrators, while they are protected.
 
-To give access again after a delegation expires, edit the expired delegation instead of creating a new one.
+When a delegation expires, the account is offered again: creating the delegation again starts a new one with the same session permissions, and the old one stays in the history as expired. You can also edit the period of the expired delegation.

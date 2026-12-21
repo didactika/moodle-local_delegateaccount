@@ -14,43 +14,28 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Creates delegations with the Moodle form of the plugin, for several people or for one, and tells the lists of the page.
+ * The buttons of a page that create delegations, for several people or for one.
  *
  * @module     local_delegateaccount/create
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import {getString} from 'core/str';
-import {openForm, toast} from 'local_delegateaccount/local/ui';
+import {openCreate} from 'local_delegateaccount/local/delegations/actions';
+import Selectors from 'local_delegateaccount/local/delegations/selectors';
+
+let registered = false;
 
 /**
- * Opens the form that creates delegations.
- *
- * @param {number} realuserid The authorised user they are for, or zero to choose several.
- * @param {HTMLElement} trigger Element that gets the focus back.
- */
-export const openCreate = (realuserid, trigger) => {
-    openForm({
-        formClass: 'local_delegateaccount\\form\\assign_dynamic_form',
-        args: {realuserid},
-        title: getString('create_delegations', 'local_delegateaccount'),
-        trigger,
-        onSubmitted: async(result) => {
-            document.dispatchEvent(new CustomEvent('local_delegateaccount:created', {detail: result}));
-            if (result.message) {
-                await toast(result.message, result.type || 'success');
-            }
-        },
-    });
-};
-
-/**
- * Wires the buttons of a page that create delegations.
+ * Wires the buttons.
  */
 export const init = () => {
+    if (registered) {
+        return;
+    }
+    registered = true;
     document.addEventListener('click', (event) => {
-        const button = event.target.closest('[data-action="local-delegateaccount-create"]');
+        const button = event.target.closest(Selectors.actions.create);
         if (button) {
             event.preventDefault();
             openCreate(Number(button.dataset.realuserid || 0), button);

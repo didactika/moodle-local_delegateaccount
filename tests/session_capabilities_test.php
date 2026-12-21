@@ -22,7 +22,7 @@ namespace local_delegateaccount;
  * @package    local_delegateaccount
  * @category   test
  * @copyright  2026 Didactika.org
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_delegateaccount\session_capabilities
  */
 final class session_capabilities_test extends \advanced_testcase {
@@ -381,24 +381,6 @@ final class session_capabilities_test extends \advanced_testcase {
 
         $this->assertTrue(is_viewing(\context_course::instance($course->id), $real->id));
         $this->expectException(\require_login_exception::class);
-        require_login($course, false, null, false, true);
-    }
-
-    /**
-     * With the setting disabled, Moodle keeps the authorised user out of the courses they could not enter themselves.
-     */
-    public function test_real_user_course_access_can_be_disabled(): void {
-        [$target, , $real] = $this->open_session();
-        $course = $this->getDataGenerator()->create_course();
-        $this->getDataGenerator()->enrol_user($target->id, $course->id, 'student');
-        set_config('realusercourseaccess', 0, 'local_delegateaccount');
-        reload_all_capabilities();
-        session_capabilities::apply();
-
-        $this->assertFalse(session_capabilities::real_user_course_access_enabled());
-        $this->assertFalse(is_viewing(\context_course::instance($course->id), $real->id));
-        $this->expectException(\require_login_exception::class);
-        $this->expectExceptionMessage('Invalid course login-as access');
         require_login($course, false, null, false, true);
     }
 

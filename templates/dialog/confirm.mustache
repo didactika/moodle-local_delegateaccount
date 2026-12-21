@@ -1,5 +1,5 @@
 {{!
-    This file is part of Moodle - http://moodle.org/
+    This file is part of Moodle - https://moodle.org/
 
     Moodle is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -12,24 +12,45 @@
     GNU General Public License for more details.
 
     You should have received a copy of the GNU General Public License
-    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
     @template local_delegateaccount/dialog/confirm
 
-    The body of the question asked before a destructive action: the danger tile, what is lost and what is kept, and the
-    place of the error if the action fails.
+    The question asked before an action that takes something away: the tile and the title with what is asked, what is lost and what
+    is kept, a box to tick first when the action needs it, and the place of the error if the action fails.
 
     @copyright  2026 Didactika.org
-    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
     Example context (json):
     {
+        "tone": "danger",
+        "icon": "i/risk_xss",
+        "title": "Revoke this delegation?",
+        "button": "Revoke delegation",
+        "acknowledge": "",
         "text": "Access ends at once, also in a session that is open now. The history and the activity are kept."
     }
 }}
-<div class="d-flex align-items-start">
-    <span class="icon-box text-danger mr-3 me-3">{{#pix}}t/delete, core{{/pix}}</span>
-    <p class="mb-0">{{text}}</p>
-</div>
-<div class="alert alert-danger mt-3 mb-0" role="alert" data-region="confirm-error" hidden></div>
+{{< core/modal }}
+    {{$classes}}modal-sm{{/classes}}
+    {{$header}}
+        <span class="icon-box text-{{tone}}">{{#pix}}{{icon}}, core{{/pix}}</span>
+        <h2 id="{{uniqid}}-modal-title" class="modal-title h5" data-region="title">{{title}}</h2>
+    {{/header}}
+    {{$body}}
+        <p class="mb-0">{{text}}</p>
+        {{#acknowledge}}
+            <div class="form-check mt-3">
+                <input class="form-check-input" type="checkbox" id="{{uniqid}}-acknowledge" data-region="acknowledge">
+                <label class="form-check-label" for="{{uniqid}}-acknowledge">{{acknowledge}}</label>
+            </div>
+        {{/acknowledge}}
+        <div class="alert alert-danger mt-3" role="alert" data-region="confirm-error" hidden></div>
+    {{/body}}
+    {{$footer}}
+        <button type="button" class="btn btn-link" data-action="cancel">{{#str}}cancel{{/str}}</button>
+        <button type="button" class="btn btn-{{tone}}" data-action="save"{{#acknowledge}} disabled{{/acknowledge}}>{{button}}</button>
+    {{/footer}}
+{{/ core/modal }}
