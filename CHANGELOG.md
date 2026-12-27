@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.8-m405] - 2026-12-27
+
 ### Fixed
 
 - The privacy registry lists the open delegated sessions, the time of each notification and the use of messaging.
