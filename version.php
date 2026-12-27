@@ -24,9 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version = 2026120908;
+$plugin->version = 2026120909;
 $plugin->requires = 2024100700;
 $plugin->component = 'local_delegateaccount';
-$plugin->release   = '1.3.7-m405';
+$plugin->release   = '1.3.8-m405';
 $plugin->supported = [405, 502];
 $plugin->maturity = MATURITY_STABLE;
