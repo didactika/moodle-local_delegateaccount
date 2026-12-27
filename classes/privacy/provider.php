@@ -51,6 +51,7 @@ class provider implements
             'timeend' => 'privacy:metadata:local_delegateaccount:timeend',
             'timelastused' => 'privacy:metadata:local_delegateaccount:timelastused',
             'timemodified' => 'privacy:metadata:local_delegateaccount:timemodified',
+            'timenotified' => 'privacy:metadata:local_delegateaccount:timenotified',
             'usermodified' => 'privacy:metadata:local_delegateaccount:usermodified',
             'timerevoked' => 'privacy:metadata:local_delegateaccount:timerevoked',
             'userrevoked' => 'privacy:metadata:local_delegateaccount:userrevoked',
@@ -63,6 +64,12 @@ class provider implements
             'timemodified' => 'privacy:metadata:local_delegateaccount_caps:timemodified',
             'usermodified' => 'privacy:metadata:local_delegateaccount_caps:usermodified',
         ], 'privacy:metadata:local_delegateaccount_caps');
+        $collection->add_database_table('local_delegateaccount_sess', [
+            'delegationid' => 'privacy:metadata:local_delegateaccount_sess:delegationid',
+            'sid' => 'privacy:metadata:local_delegateaccount_sess:sid',
+            'timecreated' => 'privacy:metadata:local_delegateaccount_sess:timecreated',
+        ], 'privacy:metadata:local_delegateaccount_sess');
+        $collection->add_subsystem_link('core_message', [], 'privacy:metadata:core_message');
 
         return $collection;
     }
@@ -180,7 +187,19 @@ class provider implements
             'timecreated ASC'
         );
 
-        $overrides = $DB->get_records('local_delegateaccount_caps', ['usermodified' => $userid], 'timemodified ASC');
+        $ownids = [];
+        foreach ($records as $record) {
+            if ((int) $record->realuserid === $userid || (int) $record->delegateduserid === $userid) {
+                $ownids[] = (int) $record->id;
+            }
+        }
+        [$insql, $params] = $DB->get_in_or_equal($ownids, SQL_PARAMS_NAMED, 'delegation', true, null);
+        $overrides = $DB->get_records_select(
+            'local_delegateaccount_caps',
+            "usermodified = :usermodified OR delegationid $insql",
+            ['usermodified' => $userid] + $params,
+            'timemodified ASC, id ASC'
+        );
         if (empty($records) && empty($overrides)) {
             return;
         }
@@ -190,6 +209,7 @@ class provider implements
                 continue;
             }
 
+            $sessions = self::get_session_times($ownids);
             $delegations = [];
             foreach ($records as $record) {
                 $roles = [];
@@ -209,7 +229,8 @@ class provider implements
                     $roles[] = get_string('privacy:role:revoker', 'local_delegateaccount');
                 }
 
-                $delegations[] = (object) [
+                $delegation = (object) [
+                    'delegationid' => (int) $record->id,
                     'roles' => implode(', ', $roles),
                     'timecreated' => transform::datetime((int) $record->timecreated),
                     'timestart' => transform::datetime((int) $record->timestart),
@@ -217,10 +238,16 @@ class provider implements
                     'timelastused' => (int) $record->timelastused > 0 ?
                         transform::datetime((int) $record->timelastused) : null,
                     'timemodified' => transform::datetime((int) $record->timemodified),
+                    'timenotified' => (int) $record->timenotified > 0 ?
+                        transform::datetime((int) $record->timenotified) : null,
                     'timerevoked' => (int) $record->timerevoked > 0 ?
                         transform::datetime((int) $record->timerevoked) : null,
                     'notificationmode' => $record->notificationmode,
                 ];
+                if (isset($sessions[(int) $record->id])) {
+                    $delegation->sessions = $sessions[(int) $record->id];
+                }
+                $delegations[] = $delegation;
             }
 
             if ($delegations) {
@@ -241,6 +268,32 @@ class provider implements
                 );
             }
         }
+    }
+
+    /**
+     * Gets when the open sessions of some delegations were remembered.
+     *
+     * The session identifiers are never read, because whoever holds one can take over the session.
+     *
+     * @param int[] $delegationids Delegations that give access to the user, or to their account.
+     * @return string[][] Times of the sessions by delegation identifier.
+     */
+    private static function get_session_times(array $delegationids): array {
+        global $DB;
+
+        $times = [];
+        $sessions = $DB->get_records_list(
+            'local_delegateaccount_sess',
+            'delegationid',
+            $delegationids,
+            'timecreated ASC, id ASC',
+            'id, delegationid, timecreated'
+        );
+        foreach ($sessions as $session) {
+            $times[(int) $session->delegationid][] = transform::datetime((int) $session->timecreated);
+        }
+
+        return $times;
     }
 
     /**
