@@ -1,0 +1,41 @@
+{
+  "name": "revoke-selected",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "manager01",
+    "passwordEnv": "DOCS_USER_PASSWORD"
+  },
+  "path": "/local/delegateaccount/pages/delegations.php?realuserid=3&lang={lang}",
+  "actions": [
+    {
+      "action": "waitFor",
+      "selector": "tr[data-id]"
+    },
+    {
+      "action": "click",
+      "selector": "tr:has-text(\"Aitana\") [data-region=selectrow]"
+    },
+    {
+      "action": "click",
+      "selector": "tr:has-text(\"Bruno\") [data-region=selectrow]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=floatbar]"
+    }
+  ],
+  "callouts": [
+    {
+      "selector": "tr:has-text(\"Aitana\") [data-region=selectrow]",
+      "side": "left"
+    },
+    {
+      "selector": "[data-action=bulk-revoke]",
+      "side": "top"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  }
+}

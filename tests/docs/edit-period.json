@@ -1,0 +1,38 @@
+{
+  "name": "edit-period",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "manager01",
+    "passwordEnv": "DOCS_USER_PASSWORD"
+  },
+  "path": "/local/delegateaccount/pages/delegations.php?realuserid=3&lang={lang}",
+  "actions": [
+    {
+      "action": "click",
+      "selector": "tr:has-text(\"Bruno\") button[data-action=edit]"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".modal select[name=notificationmode]"
+    }
+  ],
+  "crop": ".modal-content",
+  "callouts": [
+    {
+      "selector": ".modal .fdate_time_selector:has([name^=\"timestart[\"])",
+      "side": "left"
+    },
+    {
+      "selector": ".modal .fdate_time_selector:has([name^=\"timeend[\"])",
+      "side": "left"
+    },
+    {
+      "selector": ".modal [data-action=save]",
+      "side": "bottom"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  }
+}

@@ -1,30 +1,66 @@
 ---
 title: Instalación
-summary: Requisitos y cómo instalar el plugin desde una release o desde Git.
+summary: Requisitos y cómo instalar, actualizar y eliminar el plugin.
 order: 10
 ---
 
-**Requisitos:** Moodle 4.5 a 5.2, con la versión de PHP que requiera su versión de Moodle. Para Moodle 5.3 y posteriores, use la rama `main` y las releases `-m503`, que ofrecen las mismas funciones construidas con React y TypeScript.
+## Requisitos
+
+Moodle 4.5 a 5.2, con la versión de PHP que exija su Moodle. Para Moodle 5.3, usa la rama `main` y las versiones `-m503`.
 
 | Moodle | Rama | Releases |
 |---|---|---|
 | 4.5 a 5.2 | `MOODLE_405_STABLE` | `X.Y.Z-m405` |
 | 5.3 | `main` | `X.Y.Z-m503` |
 
-<Tabs>
-  <TabItem label="Desde una release">
-    Descargue el ZIP de la última release, vaya a **Administración del sitio > Extensiones > Instalar extensiones**, suba el archivo y siga las indicaciones.
-  </TabItem>
-  <TabItem label="Desde Git">
+Necesita ser administrador del sitio.
+
+## Instalar desde una release
+
+1. Descargue el ZIP de la última release para su versión de Moodle.
+2. Vaya a **Administración del sitio > Extensiones > Instalar extensiones**.
+3. Seleccione **Seleccione un archivo...** y elija el ZIP (1).
+4. Seleccione **Instalar extensión desde el archivo ZIP** (2) y siga las indicaciones.
+
+![El instalador de extensiones con el botón de elegir archivo (1) y el de instalar desde el archivo ZIP (2)](asset:es/install-zip.png)
+
+El plugin aparece en **Vista general de extensiones** como **Delegar cuenta**.
+
+> [!NOTE]
+> Las releases no incluyen el idioma español. La interfaz en español procede del paquete de idioma de Moodle.
+
+## Instalar desde Git
+
+El plugin va en `local/delegateaccount` en Moodle 4.5 y 5.0, y en `public/local/delegateaccount` en Moodle 5.1 y 5.2, que sirven su código desde la carpeta `public`.
+
 ```bash
 cd /path/to/moodle
-# Moodle 4.5 and 5.0
+# Moodle 4.5 y 5.0
 git clone -b MOODLE_405_STABLE https://github.com/didactika/moodle-local_delegateaccount.git local/delegateaccount
-# Moodle 5.1 and 5.2
+# Moodle 5.1 y 5.2
 git clone -b MOODLE_405_STABLE https://github.com/didactika/moodle-local_delegateaccount.git public/local/delegateaccount
 php admin/cli/upgrade.php
 ```
-  </TabItem>
-</Tabs>
 
-Tras la instalación, solo los administradores del sitio pueden usar cuentas delegadas. El siguiente paso es [dar permiso a las personas](page:getting-started/give-permission).
+## Actualizar
+
+1. Sustituya los archivos del plugin por los de la nueva release, subiendo su ZIP como arriba o con `git pull` en la carpeta del plugin.
+2. Complete la actualización desde **Administración del sitio** o con `php admin/cli/upgrade.php`.
+
+La actualización conserva las delegaciones y los ajustes. Si una página deja de funcionar tras cambiar los archivos, consulte [Solución de problemas](page:guides/troubleshooting).
+
+## Eliminar
+
+> [!CAUTION]
+> Al eliminar el plugin se borran sus delegaciones, sus permisos de sesión y sus ajustes. No se puede deshacer. Las sesiones delegadas abiertas terminan antes.
+
+1. Vaya a **Administración del sitio > Extensiones > Vista general de extensiones**.
+2. Busque **Delegar cuenta** y seleccione **Desinstalar** (1).
+3. Lea el aviso y seleccione **Continuar**.
+4. Elimine la carpeta `local/delegateaccount`, o `public/local/delegateaccount` en Moodle 5.1 y 5.2.
+
+![La fila de Delegar cuenta en la vista general de extensiones con el enlace Desinstalar (1)](asset:es/uninstall-plugin.png)
+
+## Siguiente paso
+
+[Dé permiso a las personas](page:getting-started/give-permission). Hasta entonces, solo los administradores del sitio pueden usar cuentas delegadas.

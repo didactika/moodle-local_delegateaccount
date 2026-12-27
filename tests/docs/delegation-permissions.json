@@ -1,0 +1,42 @@
+{
+  "name": "delegation-permissions",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "admin",
+    "passwordEnv": "DOCS_ADMIN_PASSWORD"
+  },
+  "path": "/local/delegateaccount/pages/delegation.php?realuserid=3&delegationid=1&tab=permissions&lang={lang}",
+  "actions": [
+    {
+      "action": "fill",
+      "selector": "input[data-region=search]",
+      "value": "editownprofile"
+    },
+    {
+      "action": "waitFor",
+      "selector": "text=moodle/user:editownprofile"
+    }
+  ],
+  "crop": "[data-region=delegation]",
+  "callouts": [
+    {
+      "selector": "[data-region=delegation] .nav-link.active",
+      "side": "top"
+    },
+    {
+      "selector": "input[data-region=search]",
+      "side": "left"
+    },
+    {
+      "selector": {
+        "en": "button:has-text(\"Prohibit\") >> nth=0",
+        "es": "button:has-text(\"Prohibir\") >> nth=0"
+      },
+      "side": "bottom"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  }
+}

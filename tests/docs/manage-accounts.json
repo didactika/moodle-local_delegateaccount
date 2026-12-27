@@ -1,0 +1,38 @@
+{
+  "name": "manage-accounts",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "manager01",
+    "passwordEnv": "DOCS_USER_PASSWORD"
+  },
+  "path": "/local/delegateaccount/pages/manage.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitFor",
+      "selector": "[data-action=local-delegateaccount-create]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "button[data-action=create]"
+    }
+  ],
+  "crop": "[data-region=lda-manage]",
+  "callouts": [
+    {
+      "selector": "a[data-tab=authorised]",
+      "side": "top"
+    },
+    {
+      "selector": "[data-action=local-delegateaccount-create]",
+      "side": "left"
+    },
+    {
+      "selector": "button[data-action=create] >> nth=1",
+      "side": "right"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  }
+}

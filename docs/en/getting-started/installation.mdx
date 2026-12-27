@@ -1,21 +1,35 @@
 ---
 title: Installation
-summary: Requirements, and how to install the plugin from a release or from Git.
+summary: Requirements, and how to install, update and remove the plugin.
 order: 10
 ---
 
-**Requirements:** Moodle 4.5 to 5.2, with the PHP version your Moodle release requires. For Moodle 5.3 and later, use the `main` branch and the `-m503` releases, which bring the same features built with React and TypeScript.
+## Requirements
+
+Moodle 4.5 to 5.2, with the PHP version your Moodle requires. For Moodle 5.3, use the `main` branch and the `-m503` releases.
 
 | Moodle | Branch | Releases |
 |---|---|---|
 | 4.5 to 5.2 | `MOODLE_405_STABLE` | `X.Y.Z-m405` |
 | 5.3 | `main` | `X.Y.Z-m503` |
 
-<Tabs>
-  <TabItem label="From a release">
-    Download the latest release ZIP, go to **Site administration > Plugins > Install plugins**, upload the file and follow the prompts.
-  </TabItem>
-  <TabItem label="From Git">
+You need to be a site administrator.
+
+## Install from a release
+
+1. Download the latest release ZIP for your Moodle version.
+2. Go to **Site administration > Plugins > Install plugins**.
+3. Select **Choose a file...** and pick the ZIP (1).
+4. Select **Install plugin from the ZIP file** (2) and follow the prompts.
+
+![The plugin installer with the Choose a file button (1) and the Install plugin from the ZIP file button (2)](asset:en/install-zip.png)
+
+The plugin appears in **Plugins overview** as **Delegate account**.
+
+## Install from Git
+
+The plugin goes in `local/delegateaccount` on Moodle 4.5 and 5.0, and in `public/local/delegateaccount` on Moodle 5.1 and 5.2, which serve their code from the `public` folder.
+
 ```bash
 cd /path/to/moodle
 # Moodle 4.5 and 5.0
@@ -24,7 +38,26 @@ git clone -b MOODLE_405_STABLE https://github.com/didactika/moodle-local_delegat
 git clone -b MOODLE_405_STABLE https://github.com/didactika/moodle-local_delegateaccount.git public/local/delegateaccount
 php admin/cli/upgrade.php
 ```
-  </TabItem>
-</Tabs>
 
-After installing, nobody but the site administrators can use delegated accounts yet. The next step is to [give people permission](page:getting-started/give-permission).
+## Update
+
+1. Replace the files of the plugin with those of the new release, by uploading its ZIP as above or with `git pull` in the plugin folder.
+2. Finish the upgrade with **Site administration** or with `php admin/cli/upgrade.php`.
+
+The upgrade keeps your delegations and settings. If a page stops working after the files change, see [Troubleshooting](page:guides/troubleshooting).
+
+## Remove
+
+> [!CAUTION]
+> Removing the plugin deletes its delegations, their session permissions and its settings. It cannot be undone. Open delegated sessions end first.
+
+1. Go to **Site administration > Plugins > Plugins overview**.
+2. Find **Delegate account** and select **Uninstall** (1).
+3. Read the warning and select **Continue**.
+4. Delete the folder `local/delegateaccount`, or `public/local/delegateaccount` on Moodle 5.1 and 5.2.
+
+![The row of Delegate account in the plugins overview with the Uninstall link (1)](asset:en/uninstall-plugin.png)
+
+## Next step
+
+[Give people permission](page:getting-started/give-permission). Until then, only site administrators can use delegated accounts.

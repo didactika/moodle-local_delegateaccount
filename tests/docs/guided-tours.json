@@ -1,0 +1,25 @@
+{
+  "name": "guided-tours",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "admin",
+    "passwordEnv": "DOCS_ADMIN_PASSWORD"
+  },
+  "path": "/admin/tool/usertours/configure.php?lang={lang}",
+  "actions": [],
+  "crop": "#region-main",
+  "callouts": [
+    {
+      "selector": "tr:has-text(\"/local/delegateaccount/pages/accounts.php\") td >> nth=3",
+      "side": "left"
+    },
+    {
+      "selector": "tr:has-text(\"/my/%\") td >> nth=3",
+      "side": "left"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 2000
+  }
+}

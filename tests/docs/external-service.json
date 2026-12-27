@@ -1,0 +1,25 @@
+{
+  "name": "external-service",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "admin",
+    "passwordEnv": "DOCS_ADMIN_PASSWORD"
+  },
+  "path": "/admin/settings.php?section=externalservices&lang={lang}",
+  "actions": [],
+  "crop": "#region-main",
+  "callouts": [
+    {
+      "selector": "tr:has-text(\"local_delegateaccount\") a[href*=\"service_users\"]",
+      "side": "left"
+    },
+    {
+      "selector": "tr:has-text(\"local_delegateaccount\") a[href*=\"external_service_form\"], tr:has-text(\"local_delegateaccount\") a[href*=\"service.php\"] >> nth=-1",
+      "side": "right"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "find-delegations",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "manager01",
+    "passwordEnv": "DOCS_USER_PASSWORD"
+  },
+  "path": "/local/delegateaccount/pages/manage.php?lang={lang}",
+  "actions": [
+    {
+      "action": "click",
+      "selector": "a[data-tab=delegations]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "tr[data-id]"
+    },
+    {
+      "action": "click",
+      "selector": "[data-menu=status] button[data-action=toggle-menu]"
+    }
+  ],
+  "crop": "[data-region=lda-manage]",
+  "callouts": [
+    {
+      "selector": "a[data-tab=delegations]",
+      "side": "top"
+    },
+    {
+      "selector": "input[data-region=search]",
+      "side": "left"
+    },
+    {
+      "selector": "[data-menu=status]",
+      "side": "right"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  }
+}
