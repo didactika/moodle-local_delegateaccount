@@ -1,0 +1,38 @@
+{
+  "name": "settings-notifications",
+  "baseUrl": "http://localhost:8503",
+  "session": {
+    "username": "admin",
+    "passwordEnv": "DOCS_ADMIN_PASSWORD"
+  },
+  "path": "/admin/settings.php?section=local_delegateaccount_settings&lang={lang}",
+  "actions": [
+    {
+      "action": "click",
+      "selector": "a[href='#local_delegateaccount_notifications']"
+    }
+  ],
+  "crop": "#local_delegateaccount_notifications",
+  "callouts": [
+    {
+      "selector": "#admin-notificationpolicy",
+      "side": "left"
+    },
+    {
+      "selector": "#admin-notificationrecipients",
+      "side": "left"
+    },
+    {
+      "selector": "#admin-notifyonrevocation",
+      "side": "left"
+    },
+    {
+      "selector": "#local_delegateaccount_notifications .form-item:has(a[href*=testnotification])",
+      "side": "left"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  }
+}

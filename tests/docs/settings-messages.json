@@ -1,0 +1,52 @@
+{
+  "name": "settings-messages",
+  "baseUrl": "http://localhost:8503",
+  "session": {
+    "username": "admin",
+    "passwordEnv": "DOCS_ADMIN_PASSWORD"
+  },
+  "path": "/admin/settings.php?section=local_delegateaccount_settings&lang={lang}",
+  "actions": [
+    {
+      "action": "click",
+      "selector": "a[href='#local_delegateaccount_messages']"
+    },
+    {
+      "action": "select",
+      "selector": "#id_s_local_delegateaccount_messagelanguage",
+      "value": {
+        "en": "en",
+        "es": "es"
+      }
+    }
+  ],
+  "crop": "#local_delegateaccount_messages",
+  "callouts": [
+    {
+      "selector": "#admin-messagevariant",
+      "side": "left"
+    },
+    {
+      "selector": "#admin-messagelanguage",
+      "side": "left"
+    },
+    {
+      "selector": {
+        "en": "#admin-notificationsubject_granted_authorised_en",
+        "es": "#admin-notificationsubject_granted_authorised_es"
+      },
+      "side": "left"
+    },
+    {
+      "selector": {
+        "en": "#admin-notificationtemplate_granted_authorised_en",
+        "es": "#admin-notificationtemplate_granted_authorised_es"
+      },
+      "side": "left"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  }
+}

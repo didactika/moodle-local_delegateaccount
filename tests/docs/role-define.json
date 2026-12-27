@@ -1,0 +1,57 @@
+{
+  "name": "role-define",
+  "baseUrl": "http://localhost:8503",
+  "session": {
+    "username": "admin",
+    "passwordEnv": "DOCS_ADMIN_PASSWORD"
+  },
+  "path": "/admin/roles/define.php?action=add&lang={lang}",
+  "actions": [
+    {
+      "action": "click",
+      "selector": {
+        "en": "input[type=submit][value=Continue]",
+        "es": "input[type=submit][value=Continuar]"
+      }
+    },
+    {
+      "action": "waitFor",
+      "selector": "#shortname"
+    },
+    {
+      "action": "fill",
+      "selector": "#shortname",
+      "value": "delegateuser"
+    },
+    {
+      "action": "fill",
+      "selector": "#name",
+      "value": {
+        "en": "Delegated account user",
+        "es": "Usuario de cuentas delegadas"
+      }
+    },
+    {
+      "action": "click",
+      "selector": "#cl10"
+    }
+  ],
+  "callouts": [
+    {
+      "selector": "#shortname",
+      "side": "left"
+    },
+    {
+      "selector": "#name",
+      "side": "left"
+    },
+    {
+      "selector": "#cl10",
+      "side": "left"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1200
+  }
+}

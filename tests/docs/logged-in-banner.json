@@ -1,0 +1,43 @@
+{
+  "name": "logged-in-banner",
+  "baseUrl": "http://localhost:8503",
+  "session": {
+    "username": "teacher01",
+    "passwordEnv": "DOCS_USER_PASSWORD"
+  },
+  "path": "/local/delegateaccount/pages/accounts.php?lang={lang}",
+  "actions": [
+    {
+      "action": "click",
+      "selector": {
+        "en": "a:has-text(\"Open account\") >> nth=1",
+        "es": "a:has-text(\"Abrir cuenta\") >> nth=0"
+      }
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=course-content] >> nth=0"
+    },
+    {
+      "action": "click",
+      "selector": "#user-menu-toggle"
+    }
+  ],
+  "callouts": [
+    {
+      "selector": "#user-menu-toggle",
+      "side": "left"
+    },
+    {
+      "selector": {
+        "en": ".dropdown-menu.show a:has-text(\"Log out\")",
+        "es": ".dropdown-menu.show a:has-text(\"Cerrar sesión\")"
+      },
+      "side": "left"
+    }
+  ],
+  "viewport": {
+    "width": 1000,
+    "height": 480
+  }
+}

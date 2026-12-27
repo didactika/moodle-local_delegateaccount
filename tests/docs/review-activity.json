@@ -1,0 +1,30 @@
+{
+  "name": "review-activity",
+  "baseUrl": "http://localhost:8503",
+  "session": {
+    "username": "manager01",
+    "passwordEnv": "DOCS_USER_PASSWORD"
+  },
+  "path": "/local/delegateaccount/pages/activity.php?realuserid=3&delegationid=1&lang={lang}",
+  "actions": [
+    {
+      "action": "waitFor",
+      "selector": "table tbody tr"
+    }
+  ],
+  "crop": "#region-main",
+  "callouts": [
+    {
+      "selector": "input[data-region=search]",
+      "side": "top"
+    },
+    {
+      "selector": "[data-menu] >> nth=0",
+      "side": "top"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  }
+}

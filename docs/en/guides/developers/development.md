@@ -1,10 +1,10 @@
 ---
 title: Development
 summary: How the screens of the Moodle 5.3 line are built, and how to rebuild and customise them.
-order: 40
+order: 60
 ---
 
-The screens of this line are React 19 components written in TypeScript, mounted by Moodle's own `core/react_autoinit` from `core\output\react_component_renderable` classes.
+The screens of this line are React 19 components written in TypeScript, mounted by Moodle's `core/react_autoinit` from `core\output\react_component_renderable` classes.
 
 - **Source and build:** the source is in `js/esm/src` and the build that Moodle serves is committed in `js/esm/build`. Rebuild it with `npx grunt esm` from the root of Moodle, and check the types with `npx tsc --project public/local/delegateaccount/tsconfig.json`.
 - **Structure:** the components that a page mounts are at the root of `js/esm/src`, one for each file, and the parts they share are in `components/`. The requests to the web services are in `repository.ts`, the types of their answers in `types.ts`, the hooks in `hooks/` and the functions without markup in `common/`.

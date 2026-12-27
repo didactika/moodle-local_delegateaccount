@@ -1,0 +1,19 @@
+{
+  "name": "tour-popup",
+  "baseUrl": "http://localhost:8503",
+  "session": {
+    "username": "teacher03",
+    "passwordEnv": "DOCS_USER_PASSWORD"
+  },
+  "path": "/my/?lang={lang}",
+  "actions": [
+    {
+      "action": "waitFor",
+      "selector": "[data-region=course-content] >> nth=0"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-flexitour=container]:not([style*=\"opacity\"])"
+    }
+  ]
+}

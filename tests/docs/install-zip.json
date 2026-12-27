@@ -1,0 +1,30 @@
+{
+  "name": "install-zip",
+  "baseUrl": "http://localhost:8503",
+  "session": {
+    "username": "admin",
+    "passwordEnv": "DOCS_ADMIN_PASSWORD"
+  },
+  "path": "/admin/tool/installaddon/index.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitFor",
+      "selector": "input[type=submit][name=submitbutton]"
+    }
+  ],
+  "crop": "#region-main",
+  "callouts": [
+    {
+      "selector": ".fp-btn-choose:visible",
+      "side": "right"
+    },
+    {
+      "selector": "input[type=submit][name=submitbutton]",
+      "side": "right"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  }
+}

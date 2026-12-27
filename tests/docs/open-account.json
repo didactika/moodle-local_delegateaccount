@@ -1,0 +1,30 @@
+{
+  "name": "open-account",
+  "baseUrl": "http://localhost:8503",
+  "session": {
+    "username": "teacher01",
+    "passwordEnv": "DOCS_USER_PASSWORD"
+  },
+  "path": "/user/preferences.php?lang={lang}",
+  "actions": [
+    {
+      "action": "click",
+      "selector": "#user-menu-toggle"
+    },
+    {
+      "action": "click",
+      "selector": {
+        "en": "text=Delegated accounts",
+        "es": "text=Cuentas delegadas"
+      }
+    },
+    {
+      "action": "click",
+      "selector": {
+        "en": "a.dropdown-item:has-text(\"Bruno Castañar\")",
+        "es": "a.dropdown-item:has-text(\"Aitana Vereda\")"
+      }
+    }
+  ],
+  "output": "video"
+}

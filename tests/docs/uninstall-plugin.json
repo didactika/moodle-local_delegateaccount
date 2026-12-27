@@ -1,0 +1,22 @@
+{
+  "name": "uninstall-plugin",
+  "baseUrl": "http://localhost:8503",
+  "session": {
+    "username": "admin",
+    "passwordEnv": "DOCS_ADMIN_PASSWORD"
+  },
+  "path": "/admin/plugins.php?plugintype=local&lang={lang}",
+  "actions": [
+    {
+      "action": "waitFor",
+      "selector": "tr:has-text(\"local_delegateaccount\")"
+    }
+  ],
+  "crop": "tr:has-text(\"local_delegateaccount\")",
+  "callouts": [
+    {
+      "selector": "tr:has-text(\"local_delegateaccount\") a[href*=\"uninstall\"]",
+      "side": "left"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 ---
 title: Desarrollo
 summary: Cómo se construyen las pantallas de la línea de Moodle 5.3, y cómo reconstruirlas y personalizarlas.
-order: 40
+order: 60
 ---
 
 Las pantallas de esta línea son componentes de React 19 escritos en TypeScript, montados por el propio `core/react_autoinit` de Moodle a partir de clases `core\output\react_component_renderable`.
