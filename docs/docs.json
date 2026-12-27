@@ -10,6 +10,7 @@
   "standard": {
     "actors": ["teachers", "managers", "administrators", "developers"],
     "brand": "didactika",
-    "languages": ["en", "es"]
+    "languages": ["en", "es"],
+    "base": "origin/MOODLE_405_STABLE"
   }
 }
