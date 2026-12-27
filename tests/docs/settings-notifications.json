@@ -15,19 +15,19 @@
   "crop": "#local_delegateaccount_notifications",
   "callouts": [
     {
-      "selector": "#admin-notificationpolicy",
-      "side": "left"
+      "selector": "#admin-notificationpolicy .form-setting",
+      "side": "right"
     },
     {
-      "selector": "#admin-notificationrecipients",
-      "side": "left"
+      "selector": "#admin-notificationrecipients .form-setting",
+      "side": "right"
     },
     {
-      "selector": "#admin-notifyonrevocation",
-      "side": "left"
+      "selector": "#admin-notifyonrevocation .form-setting",
+      "side": "right"
     },
     {
-      "selector": "#local_delegateaccount_notifications .form-item:has(a[href*=testnotification])",
+      "selector": "#local_delegateaccount_notifications a[href*=testnotification]",
       "side": "left"
     }
   ],

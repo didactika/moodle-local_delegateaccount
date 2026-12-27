@@ -46,7 +46,7 @@
       "side": "left"
     },
     {
-      "selector": "#cl10",
+      "selector": "div:has(> #cl10)",
       "side": "left"
     }
   ],

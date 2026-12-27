@@ -36,11 +36,11 @@
   "crop": "table:has(input[name=\"local/delegateaccount:use\"])",
   "callouts": [
     {
-      "selector": "#defineroletablecapabilitysearch",
+      "selector": "div:has(> #defineroletablecapabilitysearch)",
       "side": "left"
     },
     {
-      "selector": "input[type=checkbox][name=\"local/delegateaccount:use\"]",
+      "selector": "label:has(input[type=checkbox][name=\"local/delegateaccount:use\"])",
       "side": "left"
     },
     {

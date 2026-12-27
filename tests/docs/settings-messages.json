@@ -23,26 +23,26 @@
   "crop": "#local_delegateaccount_messages",
   "callouts": [
     {
-      "selector": "#admin-messagevariant",
-      "side": "left"
+      "selector": "#admin-messagevariant .form-setting",
+      "side": "right"
     },
     {
-      "selector": "#admin-messagelanguage",
-      "side": "left"
-    },
-    {
-      "selector": {
-        "en": "#admin-notificationsubject_granted_authorised_en",
-        "es": "#admin-notificationsubject_granted_authorised_es"
-      },
-      "side": "left"
+      "selector": "#admin-messagelanguage .form-setting",
+      "side": "right"
     },
     {
       "selector": {
-        "en": "#admin-notificationtemplate_granted_authorised_en",
-        "es": "#admin-notificationtemplate_granted_authorised_es"
+        "en": "#admin-notificationsubject_granted_authorised_en .form-setting",
+        "es": "#admin-notificationsubject_granted_authorised_es .form-setting"
       },
-      "side": "left"
+      "side": "right"
+    },
+    {
+      "selector": {
+        "en": "#admin-notificationtemplate_granted_authorised_en .form-setting",
+        "es": "#admin-notificationtemplate_granted_authorised_es .form-setting"
+      },
+      "side": "right"
     }
   ],
   "viewport": {

@@ -36,11 +36,11 @@
       "side": "left"
     },
     {
-      "selector": ".modal select[name=\"timestart[day]\"]",
+      "selector": ".modal .fdate_time_selector:has([name^=\"timestart[\"])",
       "side": "left"
     },
     {
-      "selector": ".modal input[name=\"timeend[enabled]\"]",
+      "selector": ".modal .fdate_time_selector:has([name^=\"timeend[\"])",
       "side": "left"
     },
     {

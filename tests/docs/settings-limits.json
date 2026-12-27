@@ -10,16 +10,16 @@
   "crop": "#local_delegateaccount_delegations",
   "callouts": [
     {
-      "selector": "#admin-maxdelegationsperuser",
-      "side": "left"
+      "selector": "#admin-maxdelegationsperuser .form-setting",
+      "side": "right"
     },
     {
-      "selector": "#admin-allowopenended",
-      "side": "left"
+      "selector": "#admin-allowopenended .form-setting",
+      "side": "right"
     },
     {
-      "selector": "#admin-protectprivilegedtargets",
-      "side": "left"
+      "selector": "#admin-protectprivilegedtargets .form-setting",
+      "side": "right"
     }
   ],
   "viewport": {
