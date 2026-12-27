@@ -1,16 +1,16 @@
 ---
 title: Solución de problemas
 summary: Qué comprobar cuando algo no funciona como se espera.
-order: 37
+order: 70
 ---
 
-| Problema | Causa posible |
-|---|---|
-| Una persona no aparece en **Usuarios autorizados** | No tiene `local/delegateaccount:use` en el contexto del sistema, o su cuenta está suspendida |
-| Una cuenta no se puede elegir como destino | Está suspendida, es la cuenta de invitado, es un administrador del sitio protegido o es el propio usuario autorizado, o ese usuario ya tiene una delegación activa o programada a ella. Edite esa delegación en su lugar |
-| Falta **Cuentas delegadas** en el menú de usuario | La persona no tiene ninguna delegación activa, no tiene el permiso, o ya ha accedido como otra persona. El menú también espera mientras hay una actualización del plugin pendiente |
-| La página de acceso dice que la sesión delegada ha terminado | La delegación se revocó o caducó, la persona perdió el permiso o la cuenta dejó de estar disponible mientras se usaba |
-| No se pueden cambiar las delegaciones ni la configuración, aunque la cuenta sea de un gestor | La sesión es delegada, y desde ella no se puede gestionar nada. Cierre sesión y use su propia cuenta |
-| El informe de actividad está vacío | Todavía no se ha hecho nada mediante esa delegación, no hay un almacén de registros SQL activado o los eventos son anónimos y usted no puede ver eventos anónimos |
-| El sitio no carga después de actualizar los archivos del plugin | Termine la actualización desde el servidor con `php admin/cli/upgrade.php`. Si una página sigue fallando, desactive el hook que falla con `$CFG->hooks_callback_overrides` en `config.php`, como [explica Moodle](https://moodledev.io/docs/apis/core/hooks#overriding-callbacks), e informe del problema |
-| Nadie recibe notificaciones | La política de notificaciones es **No notificar nunca**, se eligió **No enviar una notificación**, o los destinatarios desactivaron estas notificaciones en sus preferencias |
+| Síntoma | Causa | Solución |
+|---|---|---|
+| Una persona no aparece en **Usuarios autorizados** | No tiene `local/delegateaccount:use` en el contexto del sistema, o su cuenta está suspendida | [Dele el permiso](page:getting-started/give-permission) o restaure la cuenta |
+| No se puede elegir una cuenta como destino | Está suspendida, es la de invitado, un administrador protegido o el propio usuario autorizado, o ya tiene una delegación vigente a ella | Edite la delegación existente o elija otra cuenta |
+| Falta **Cuentas delegadas** en el menú de usuario | No hay delegación activa, falta el permiso, ya se está identificado como otra persona o hay una actualización del plugin pendiente | Revise la delegación y su periodo, y complete la actualización |
+| La página de acceso dice que la sesión delegada ha finalizado | La delegación se revocó o caducó, la persona perdió el permiso o la cuenta dejó de estar disponible | Acceda con su propia cuenta y revise la delegación |
+| Un gestor no puede cambiar delegaciones ni ajustes | La sesión es delegada y desde ella no se puede gestionar nada | Cierre sesión y use su propia cuenta |
+| El informe de actividad está vacío | No se hizo nada con la delegación, no hay almacén de registro habilitado, o los eventos son anónimos y no puede verlos | Revise los almacenes de registro y el periodo |
+| El sitio no carga tras cambiar los archivos del plugin | La actualización no está completa | Ejecute `php admin/cli/upgrade.php`. Si una página sigue fallando, desactive el hook que falla con `$CFG->hooks_callback_overrides` en `config.php`, como [explica Moodle](https://moodledev.io/docs/apis/core/hooks#overriding-callbacks), e informe del fallo |
+| Nadie recibe notificaciones | La política es **No notificar nunca**, se eligió no enviar la notificación o los destinatarios las desactivaron en sus preferencias | Revise los [ajustes de notificaciones](page:guides/administrators/set-up-notifications) |

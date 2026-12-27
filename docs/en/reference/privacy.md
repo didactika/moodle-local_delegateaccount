@@ -1,16 +1,34 @@
 ---
-title: Scheduled tasks, privacy and backup
-summary: What the plugin stores, what it exports and what it leaves out of backups.
-order: 43
+title: Privacy
+summary: What the plugin stores, when it is deleted and what leaves the site.
+order: 82
 ---
 
-## Scheduled tasks
+## Data stored
 
-None. Start and end dates are checked each time an account is opened and on every page of a delegated session, so delegations start and stop on time without cron.
+| Data | Why | Deleted |
+|---|---|---|
+| Authorised user, delegated account, period, notification choice | To decide access | When the data of the authorised user or the account is deleted |
+| Who created, changed or revoked a delegation, and when | History | The person's identity is removed when their data is deleted |
+| When the delegation was last used | Shown in the lists | With the delegation |
+| When a notification of the delegation was last sent | Record of the last notification | With the delegation |
+| Session permissions, and who last changed each one | To apply them | With the delegation, or on uninstall for those of the site. The identity of who changed them is removed when their data is deleted |
+| Identifier of each open delegated session | To end it when the delegation is revoked | When the session ends |
 
-## Privacy and backup
+The plugin implements the Privacy API: this data can be exported and deleted on request. The export of a person holds:
 
-- **Privacy:** the plugin implements the Privacy API. It stores, for each delegation, the authorised user, the delegated account, the period, when the account was last used, the notification choice and who created, changed or revoked it. This data can be exported. Deleting a user's data removes the delegations they are part of and removes their name from the ones they only created, changed or revoked. It also keeps who last changed each override of the session permissions.
-- **Open sessions:** while a delegated session is open, the plugin keeps its identifier to be able to end it when the delegation is revoked. It is deleted when the session ends.
-- **Activity:** the plugin keeps no activity of its own. The activity report reads the site's log store, so it follows your log retention settings.
-- **Backup:** delegations are site-level data and are not part of course backups.
+- the delegations they are part of, or that they created, changed or revoked, each with its number;
+- the session permissions of the delegations they are part of, without saying who set them, and the ones they changed;
+- when the open sessions of the delegations they are part of were recorded, never the identifiers of those sessions.
+
+## Activity
+
+The plugin keeps no activity of its own. The activity report reads the site log, so it follows your log retention settings.
+
+## What leaves the site
+
+Nothing is sent to any external service. Notifications are sent through Moodle messaging.
+
+## Backup and removal
+
+Delegations are site data and are not part of course backups. Uninstalling the plugin deletes them.

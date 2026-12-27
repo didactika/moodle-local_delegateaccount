@@ -1,0 +1,79 @@
+{
+  "name": "bulk-permissions",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "admin",
+    "passwordEnv": "DOCS_ADMIN_PASSWORD"
+  },
+  "path": "/local/delegateaccount/pages/delegations.php?realuserid=3&lang={lang}",
+  "actions": [
+    {
+      "action": "waitFor",
+      "selector": "tr[data-id]"
+    },
+    {
+      "action": "click",
+      "selector": "tr:has-text(\"Aitana\") [data-region=selectrow]"
+    },
+    {
+      "action": "click",
+      "selector": "tr:has-text(\"Bruno\") [data-region=selectrow]"
+    },
+    {
+      "action": "click",
+      "selector": "[data-action=bulk-permissions]"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".modal-content input[type=search], .modal-content input[type=text]"
+    },
+    {
+      "action": "fill",
+      "selector": ".modal-content input[type=search], .modal-content input[type=text]",
+      "value": "changeownpassword"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".modal-content :text(\"moodle/user:changeownpassword\")"
+    },
+    {
+      "action": "click",
+      "selector": {
+        "en": ".modal-content button:has-text(\"Add\") >> nth=0",
+        "es": ".modal-content button:has-text(\"Añadir\") >> nth=0"
+      }
+    },
+    {
+      "action": "click",
+      "selector": {
+        "en": ".modal-content button:has-text(\"Prohibit\")",
+        "es": ".modal-content button:has-text(\"Prohibir\")"
+      }
+    }
+  ],
+  "crop": ".modal-content",
+  "callouts": [
+    {
+      "selector": ".modal-content input[type=search], .modal-content input[type=text]",
+      "side": "left"
+    },
+    {
+      "selector": {
+        "en": ".modal-content button:has-text(\"Prohibit\")",
+        "es": ".modal-content button:has-text(\"Prohibir\")"
+      },
+      "side": "bottom"
+    },
+    {
+      "selector": {
+        "en": ".modal-content button:has-text(\"Apply\")",
+        "es": ".modal-content button:has-text(\"Aplicar\")"
+      },
+      "side": "top"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  }
+}

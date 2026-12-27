@@ -1,16 +1,34 @@
 ---
-title: Tareas programadas, privacidad y copias de seguridad
-summary: Qué guarda el plugin, qué exporta y qué deja fuera de las copias de seguridad.
-order: 43
+title: Privacidad
+summary: Qué guarda el plugin, cuándo se borra y qué sale del sitio.
+order: 82
 ---
 
-## Tareas programadas
+## Datos guardados
 
-Ninguna. Las fechas de inicio y de fin se comprueban cada vez que se abre una cuenta y en cada página de una sesión delegada, de modo que las delegaciones empiezan y terminan a tiempo sin cron.
+| Dato | Para qué | Cuándo se borra |
+|---|---|---|
+| Usuario autorizado, cuenta delegada, periodo y opción de aviso | Decidir el acceso | Al borrar los datos del usuario autorizado o de la cuenta |
+| Quién creó, cambió o revocó una delegación, y cuándo | Historial | La identidad de la persona se quita al borrar sus datos |
+| Cuándo se usó la delegación por última vez | Mostrarlo en las listas | Con la delegación |
+| Cuándo se envió la última notificación de la delegación | Constancia del último aviso | Con la delegación |
+| Permisos de sesión y quién cambió cada uno por última vez | Aplicarlos | Con la delegación, o al desinstalar los del sitio. La identidad de quien los cambió se quita al borrar sus datos |
+| Identificador de cada sesión delegada abierta | Terminarla al revocar la delegación | Al terminar la sesión |
 
-## Privacidad y copias de seguridad
+El plugin implementa la API de privacidad: estos datos se pueden exportar y borrar a petición. La exportación de una persona contiene:
 
-- **Privacidad:** el plugin implementa la API de privacidad. Guarda, para cada delegación, el usuario autorizado, la cuenta delegada, el periodo, el último uso de la cuenta, la elección de notificación y quién la creó, cambió o revocó. Estos datos se pueden exportar. Eliminar los datos de un usuario elimina las delegaciones de las que forma parte y quita su nombre de las que solo creó, cambió o revocó. También guarda quién cambió por última vez cada excepción de los permisos de sesión.
-- **Sesiones abiertas:** mientras una sesión delegada está abierta, el plugin guarda su identificador para poder cerrarla cuando se revoca la delegación. Se borra cuando la sesión termina.
-- **Actividad:** el plugin no guarda actividad propia. El informe de actividad lee el almacén de registros del sitio, de modo que sigue su configuración de retención de registros.
-- **Copia de seguridad:** las delegaciones son datos del sitio y no forman parte de las copias de seguridad de los cursos.
+- las delegaciones en las que participa, o que creó, cambió o revocó, cada una con su número;
+- los permisos de sesión de las delegaciones en las que participa, sin decir quién los puso, y los que cambió;
+- cuándo se registraron las sesiones abiertas de las delegaciones en las que participa, nunca los identificadores de esas sesiones.
+
+## Actividad
+
+El plugin no guarda actividad propia. El informe de actividad lee el registro del sitio, así que sigue su política de conservación de registros.
+
+## Qué sale del sitio
+
+No se envía nada a servicios externos. Las notificaciones se envían mediante la mensajería de Moodle.
+
+## Copias de seguridad y desinstalación
+
+Las delegaciones son datos del sitio y no forman parte de las copias de seguridad de los cursos. Al desinstalar el plugin se borran.

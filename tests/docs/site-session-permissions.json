@@ -1,0 +1,42 @@
+{
+  "name": "site-session-permissions",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "admin",
+    "passwordEnv": "DOCS_ADMIN_PASSWORD"
+  },
+  "path": "/admin/settings.php?section=local_delegateaccount_settings&lang={lang}",
+  "actions": [
+    {
+      "action": "click",
+      "selector": "a[href='#local_delegateaccount_permissions']"
+    },
+    {
+      "action": "fill",
+      "selector": "#local_delegateaccount_permissions input[type=text], #local_delegateaccount_permissions input[type=search]",
+      "value": "changeownpassword"
+    },
+    {
+      "action": "waitFor",
+      "selector": "text=moodle/user:changeownpassword"
+    }
+  ],
+  "crop": "#local_delegateaccount_permissions",
+  "callouts": [
+    {
+      "selector": "#local_delegateaccount_permissions input[data-region=search]",
+      "side": "left"
+    },
+    {
+      "selector": {
+        "en": "#local_delegateaccount_permissions button:has-text(\"Prohibit\") >> nth=0",
+        "es": "#local_delegateaccount_permissions button:has-text(\"Prohibir\") >> nth=0"
+      },
+      "side": "bottom"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  }
+}

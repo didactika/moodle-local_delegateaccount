@@ -1,0 +1,59 @@
+{
+  "name": "create-delegation",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "manager01",
+    "passwordEnv": "DOCS_USER_PASSWORD"
+  },
+  "path": "/local/delegateaccount/pages/manage.php?lang={lang}",
+  "actions": [
+    {
+      "action": "click",
+      "selector": "[data-action=local-delegateaccount-create]"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".modal input[data-fieldtype=autocomplete] >> nth=0"
+    },
+    {
+      "action": "click",
+      "selector": ".modal input[name=\"timeend[enabled]\"]"
+    },
+    {
+      "action": "select",
+      "selector": ".modal select[name=\"timeend[year]\"]",
+      "value": "2027"
+    }
+  ],
+  "crop": ".modal-content",
+  "callouts": [
+    {
+      "selector": ".modal div[data-fieldtype=autocomplete] >> nth=0",
+      "side": "left"
+    },
+    {
+      "selector": ".modal div[data-fieldtype=autocomplete] >> nth=1",
+      "side": "left"
+    },
+    {
+      "selector": ".modal .fdate_time_selector:has([name^=\"timestart[\"])",
+      "side": "left"
+    },
+    {
+      "selector": ".modal .fdate_time_selector:has([name^=\"timeend[\"])",
+      "side": "left"
+    },
+    {
+      "selector": ".modal select[name=notificationmode]",
+      "side": "right"
+    },
+    {
+      "selector": ".modal [data-action=save]",
+      "side": "bottom"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "user-menu",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "teacher01",
+    "passwordEnv": "DOCS_USER_PASSWORD"
+  },
+  "path": "/my/?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "#user-menu-toggle"
+    },
+    {
+      "action": "waitFor",
+      "selector": "a[data-carousel-target-id=carousel-item-delegatedaccounts]"
+    },
+    {
+      "action": "click",
+      "selector": {
+        "en": "text=Delegated accounts",
+        "es": "text=Cuentas delegadas"
+      }
+    },
+    {
+      "action": "waitFor",
+      "selector": "a.dropdown-item:has-text(\"Bruno Castañar\")"
+    }
+  ],
+  "callouts": [
+    {
+      "selector": "#user-menu-toggle",
+      "side": "left"
+    },
+    {
+      "selector": "a.dropdown-item:has-text(\"Bruno Castañar\")",
+      "side": "left"
+    }
+  ],
+  "viewport": {
+    "width": 1000,
+    "height": 420
+  }
+}

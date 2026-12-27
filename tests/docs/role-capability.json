@@ -1,0 +1,61 @@
+{
+  "name": "role-capability",
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "admin",
+    "passwordEnv": "DOCS_ADMIN_PASSWORD"
+  },
+  "path": "/admin/roles/define.php?action=add&lang={lang}",
+  "actions": [
+    {
+      "action": "click",
+      "selector": {
+        "en": "input[type=submit][value=Continue]",
+        "es": "input[type=submit][value=Continuar]"
+      }
+    },
+    {
+      "action": "waitFor",
+      "selector": "#shortname"
+    },
+    {
+      "action": "fill",
+      "selector": "#defineroletablecapabilitysearch",
+      "value": "delegateaccount:use"
+    },
+    {
+      "action": "press",
+      "selector": "#defineroletablecapabilitysearch",
+      "key": "End"
+    },
+    {
+      "action": "click",
+      "selector": "input[type=checkbox][name=\"local/delegateaccount:use\"]"
+    }
+  ],
+  "crop": [
+    "table:has(input[name=\"local/delegateaccount:use\"])",
+    "div:has(> #defineroletablecapabilitysearch)"
+  ],
+  "callouts": [
+    {
+      "selector": "#defineroletablecapabilitysearch",
+      "side": "left"
+    },
+    {
+      "selector": "label:has(input[type=checkbox][name=\"local/delegateaccount:use\"])",
+      "side": "left"
+    },
+    {
+      "selector": "input[name=savechanges] >> nth=1",
+      "side": "left"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 2800
+  },
+  "padding": {
+    "top": 44
+  }
+}
