@@ -1,0 +1,28 @@
+{
+  "name": "my-accounts",
+  "baseUrl": "http://localhost:8503",
+  "session": {
+    "username": "teacher01",
+    "passwordEnv": "DOCS_USER_PASSWORD"
+  },
+  "path": "/local/delegateaccount/pages/accounts.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitFor",
+      "selector": {
+        "en": "a:has-text(\"Open account\")",
+        "es": "a:has-text(\"Abrir cuenta\")"
+      }
+    }
+  ],
+  "crop": "#page",
+  "callouts": [
+    {
+      "selector": {
+        "en": "a:has-text(\"Open account\") >> nth=1",
+        "es": "a:has-text(\"Abrir cuenta\") >> nth=1"
+      },
+      "side": "right"
+    }
+  ]
+}

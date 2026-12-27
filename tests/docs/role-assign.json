@@ -1,0 +1,39 @@
+{
+  "name": "role-assign",
+  "baseUrl": "http://localhost:8503",
+  "session": {
+    "username": "admin",
+    "passwordEnv": "DOCS_ADMIN_PASSWORD"
+  },
+  "path": "/admin/roles/assign.php?contextid=1&lang={lang}",
+  "actions": [
+    {
+      "action": "click",
+      "selector": "a:has-text(\"Delegated account user\")"
+    },
+    {
+      "action": "waitFor",
+      "selector": "#addselect"
+    },
+    {
+      "action": "select",
+      "selector": "#addselect",
+      "value": "6"
+    }
+  ],
+  "crop": "#assignform",
+  "callouts": [
+    {
+      "selector": "#addselect",
+      "side": "top"
+    },
+    {
+      "selector": "#add",
+      "side": "top"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  }
+}

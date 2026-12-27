@@ -1,0 +1,29 @@
+{
+  "name": "settings-limits",
+  "baseUrl": "http://localhost:8503",
+  "session": {
+    "username": "admin",
+    "passwordEnv": "DOCS_ADMIN_PASSWORD"
+  },
+  "path": "/admin/settings.php?section=local_delegateaccount_settings&lang={lang}",
+  "actions": [],
+  "crop": "#local_delegateaccount_delegations",
+  "callouts": [
+    {
+      "selector": "#admin-maxdelegationsperuser .form-setting",
+      "side": "right"
+    },
+    {
+      "selector": "#admin-allowopenended .form-setting",
+      "side": "right"
+    },
+    {
+      "selector": "#admin-protectprivilegedtargets .form-setting",
+      "side": "right"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  }
+}

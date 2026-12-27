@@ -1,0 +1,25 @@
+{
+  "name": "test-notification",
+  "baseUrl": "http://localhost:8503",
+  "session": {
+    "username": "admin",
+    "passwordEnv": "DOCS_ADMIN_PASSWORD"
+  },
+  "path": "/local/delegateaccount/pages/testnotification.php?lang={lang}",
+  "actions": [],
+  "crop": "#region-main",
+  "callouts": [
+    {
+      "selector": "select[name=language]",
+      "side": "left"
+    },
+    {
+      "selector": "select[name=action]",
+      "side": "left"
+    },
+    {
+      "selector": "input[type=submit][name=submitbutton]",
+      "side": "left"
+    }
+  ]
+}
