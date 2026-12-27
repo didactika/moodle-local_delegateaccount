@@ -11,10 +11,15 @@ order: 82
 | Usuario autorizado, cuenta delegada, periodo y opción de aviso | Decidir el acceso | Al borrar los datos del usuario autorizado o de la cuenta |
 | Quién creó, cambió o revocó una delegación, y cuándo | Historial | La identidad de la persona se quita al borrar sus datos |
 | Cuándo se usó la delegación por última vez | Mostrarlo en las listas | Con la delegación |
+| Cuándo se envió la última notificación de la delegación | Constancia del último aviso | Con la delegación |
 | Permisos de sesión y quién cambió cada uno por última vez | Aplicarlos | Con la delegación, o al desinstalar los del sitio. La identidad de quien los cambió se quita al borrar sus datos |
 | Identificador de cada sesión delegada abierta | Terminarla al revocar la delegación | Al terminar la sesión |
 
-El plugin implementa la API de privacidad: estos datos se pueden exportar y borrar a petición.
+El plugin implementa la API de privacidad: estos datos se pueden exportar y borrar a petición. La exportación de una persona contiene:
+
+- las delegaciones en las que participa, o que creó, cambió o revocó, cada una con su número;
+- los permisos de sesión de las delegaciones en las que participa, sin decir quién los puso, y los que cambió;
+- cuándo se registraron las sesiones abiertas de las delegaciones en las que participa, nunca los identificadores de esas sesiones.
 
 ## Actividad
 
