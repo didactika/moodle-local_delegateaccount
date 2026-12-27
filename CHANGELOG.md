@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The privacy registry lists the open delegated sessions, the time of each notification and the use of messaging.
+- A data export says when the open delegated sessions were remembered, without their identifiers, and when each delegation was notified.
+- A data export includes the session permissions of the delegations the person is part of, matched to each one by its number.
+
 ## [1.3.7-m503] - 2026-12-17
 
 ### Added
