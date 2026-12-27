@@ -33,8 +33,8 @@ use local_delegateaccount\session_capabilities;
  * @category   test
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \local_delegateaccount\privacy\provider
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(provider::class)]
 final class provider_test extends provider_testcase {
     /** Time at which the remembered sessions of these tests were opened. */
     private const OPENED = 1700000000;
