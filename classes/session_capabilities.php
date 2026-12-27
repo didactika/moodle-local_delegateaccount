@@ -30,8 +30,9 @@ namespace local_delegateaccount;
  *   in "Define role", and also in every course or activity where the role is overridden, so no override gives it back.
  *
  * Moodle also lets the person behind a "Log in as" session into a course only when that person is enrolled in it, can view it
- * or is a site administrator. Unless the site turns it off, the authorised user is given moodle/course:view in the system
- * context, only in the access data of the request, so a delegated account enters the courses that the account itself can.
+ * or is a site administrator. So in every delegated session an authorised user who is not a site administrator is given
+ * moodle/course:view in the system context, only in the access data of the request, so a delegated account enters the courses
+ * that the account itself can.
  *
  * @package    local_delegateaccount
  * @copyright  2026 Didactika.org
