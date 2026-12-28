@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.3.9-m503] - 2026-12-28
+## [1.3.10-m503] - 2026-12-28
 
 ### Added
 
@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The usual periods of the date filter, such as **Today**, are counted from the current day in the time zone of the person in Moodle, not in the one of the browser: with different days in both, they listed nothing.
 - The labels of the risks of a permission read on their yellow tint: their contrast reaches the 4.5:1 that WCAG 2 AA asks for.
 
 ## [1.3.8-m503] - 2026-12-27

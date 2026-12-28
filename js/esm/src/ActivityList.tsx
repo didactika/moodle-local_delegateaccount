@@ -80,10 +80,10 @@ function Events({rows, perpage}: {rows: ActivityRow[] | null; perpage: number}) 
 /**
  * The report, once its texts are read.
  *
- * @param props The delegation and the days it covers.
+ * @param props The delegation, the days it covers and the time zone they are read in.
  * @returns The report.
  */
-function Activity({delegationid, mindate, maxdate}: Omit<ActivityListProps, 'icons'>) {
+function Activity({delegationid, mindate, maxdate, timezone}: Omit<ActivityListProps, 'icons'>) {
     const text = useText();
     const list = useList<ActivityRow>(DEFAULTS, (state) => getActivityList({delegationid, ...state}));
     const {state, page, update} = list;
@@ -97,7 +97,7 @@ function Activity({delegationid, mindate, maxdate}: Omit<ActivityListProps, 'ico
     return <section data-region="list" className="d-grid gap-3">
         <Toolbar search={search} onSearch={setSearch} label={text('activity_search')} filtered={filtered} onClear={reset}>
             <DateMenu label={text('activity_filter_date')} from={String(state.datefrom)} to={String(state.dateto)} min={mindate}
-                max={maxdate} onChange={([datefrom, dateto]) => update({datefrom, dateto})} />
+                max={maxdate} timezone={timezone} onChange={([datefrom, dateto]) => update({datefrom, dateto})} />
         </Toolbar>
         <div className="card">
             <ListBox busy={list.busy} error={list.error} onRetry={list.refresh} isEmpty={rows?.length === 0}
@@ -116,7 +116,7 @@ function Activity({delegationid, mindate, maxdate}: Omit<ActivityListProps, 'ico
 /**
  * The report.
  *
- * @param props The delegation, the days it covers and the icons.
+ * @param props The delegation, the days it covers, their time zone and the icons.
  * @returns The report.
  */
 export default function ActivityList({icons, placeholder, ...report}: ActivityListProps) {

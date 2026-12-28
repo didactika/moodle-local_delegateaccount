@@ -189,6 +189,7 @@ export interface ActivityListProps extends BaseProps {
     delegationid: number;
     mindate: string;
     maxdate: string;
+    timezone: string;
 }
 
 export interface MyAccountsProps extends BaseProps {

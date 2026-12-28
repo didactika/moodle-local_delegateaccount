@@ -14,12 +14,12 @@ import { jsxDEV } from "react/jsx-dev-runtime";
  */
 import { useState } from "react";
 import FilterMenu from "./FilterMenu";
-import { PRESETS, orderedDays, periodOf, periods } from "../common/period";
+import { PRESETS, orderedDays, periodOf, periods, today } from "../common/period";
 import useText from "../hooks/useText";
-function DateMenu({ label, from, to, min, max, onChange }) {
+function DateMenu({ label, from, to, min, max, timezone, onChange }) {
   const text = useText();
   const [chosen, setChosen] = useState("");
-  const preset = periodOf(from, to, chosen);
+  const preset = periodOf(from, to, chosen, today(timezone));
   let value = "";
   if (preset) {
     value = text(`filter_date_${preset}`);
@@ -32,22 +32,22 @@ function DateMenu({ label, from, to, min, max, onChange }) {
     PRESETS.map((key) => /* @__PURE__ */ jsxDEV("button", { type: "button", className: "dropdown-item", "data-preset": key, onClick: () => {
       close();
       setChosen(key);
-      onChange(periods()[key]);
+      onChange(periods(today(timezone))[key]);
     }, children: text(`filter_date_${key}`) }, key, false, {
       fileName: "public/local/delegateaccount/js/esm/src/components/DateMenu.tsx",
-      lineNumber: 51,
+      lineNumber: 53,
       columnNumber: 35
     }, this)),
     /* @__PURE__ */ jsxDEV("hr", {}, void 0, false, {
       fileName: "public/local/delegateaccount/js/esm/src/components/DateMenu.tsx",
-      lineNumber: 56,
+      lineNumber: 58,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-wrap gap-2 px-3 pt-2 pb-3", children: [
       /* @__PURE__ */ jsxDEV("div", { className: "flex-fill", children: [
         /* @__PURE__ */ jsxDEV("label", { className: "form-label mb-1", htmlFor: `${id}-from`, children: text("activity_filter_datefrom") }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/components/DateMenu.tsx",
-          lineNumber: 59,
+          lineNumber: 61,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV(
@@ -65,20 +65,20 @@ function DateMenu({ label, from, to, min, max, onChange }) {
           false,
           {
             fileName: "public/local/delegateaccount/js/esm/src/components/DateMenu.tsx",
-            lineNumber: 60,
+            lineNumber: 62,
             columnNumber: 21
           },
           this
         )
       ] }, void 0, true, {
         fileName: "public/local/delegateaccount/js/esm/src/components/DateMenu.tsx",
-        lineNumber: 58,
+        lineNumber: 60,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "flex-fill", children: [
         /* @__PURE__ */ jsxDEV("label", { className: "form-label mb-1", htmlFor: `${id}-to`, children: text("activity_filter_dateto") }, void 0, false, {
           fileName: "public/local/delegateaccount/js/esm/src/components/DateMenu.tsx",
-          lineNumber: 64,
+          lineNumber: 66,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV(
@@ -96,28 +96,28 @@ function DateMenu({ label, from, to, min, max, onChange }) {
           false,
           {
             fileName: "public/local/delegateaccount/js/esm/src/components/DateMenu.tsx",
-            lineNumber: 65,
+            lineNumber: 67,
             columnNumber: 21
           },
           this
         )
       ] }, void 0, true, {
         fileName: "public/local/delegateaccount/js/esm/src/components/DateMenu.tsx",
-        lineNumber: 63,
+        lineNumber: 65,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/delegateaccount/js/esm/src/components/DateMenu.tsx",
-      lineNumber: 57,
+      lineNumber: 59,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/delegateaccount/js/esm/src/components/DateMenu.tsx",
-    lineNumber: 50,
+    lineNumber: 52,
     columnNumber: 27
   }, this) }, void 0, false, {
     fileName: "public/local/delegateaccount/js/esm/src/components/DateMenu.tsx",
-    lineNumber: 49,
+    lineNumber: 51,
     columnNumber: 12
   }, this);
 }

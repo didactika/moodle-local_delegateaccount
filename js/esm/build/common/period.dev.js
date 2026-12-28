@@ -16,18 +16,31 @@ const iso = /* @__PURE__ */ __name((date) => [
   String(date.getMonth() + 1).padStart(2, "0"),
   String(date.getDate()).padStart(2, "0")
 ].join("-"), "iso");
-const periods = /* @__PURE__ */ __name((today = /* @__PURE__ */ new Date()) => {
-  const back = /* @__PURE__ */ __name((days) => iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() - days)), "back");
-  const until = iso(today);
+const today = /* @__PURE__ */ __name((timezone) => {
+  const now = /* @__PURE__ */ new Date();
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
+    const part = /* @__PURE__ */ __name((type) => Number(parts.find((item) => item.type === type)?.value), "part");
+    return new Date(part("year"), part("month") - 1, part("day"));
+  } catch (error) {
+    if (error instanceof RangeError) {
+      return now;
+    }
+    throw error;
+  }
+}, "today");
+const periods = /* @__PURE__ */ __name((today2) => {
+  const back = /* @__PURE__ */ __name((days) => iso(new Date(today2.getFullYear(), today2.getMonth(), today2.getDate() - days)), "back");
+  const until = iso(today2);
   return {
     today: [until, until],
     week: [back(6), until],
-    month: [iso(new Date(today.getFullYear(), today.getMonth(), 1)), until],
+    month: [iso(new Date(today2.getFullYear(), today2.getMonth(), 1)), until],
     last30: [back(29), until]
   };
 }, "periods");
-const periodOf = /* @__PURE__ */ __name((from, to, chosen, today = /* @__PURE__ */ new Date()) => {
-  const usual = periods(today);
+const periodOf = /* @__PURE__ */ __name((from, to, chosen, today2) => {
+  const usual = periods(today2);
   const same = PRESETS.filter((key) => usual[key][0] === from && usual[key][1] === to);
   return same.find((key) => key === chosen) ?? same[0];
 }, "periodOf");
@@ -41,6 +54,7 @@ export {
   PRESETS,
   orderedDays,
   periodOf,
-  periods
+  periods,
+  today
 };
 //# sourceMappingURL=period.dev.js.map

@@ -220,7 +220,7 @@ function Events({ rows, perpage }) {
   }, this);
 }
 __name(Events, "Events");
-function Activity({ delegationid, mindate, maxdate }) {
+function Activity({ delegationid, mindate, maxdate, timezone }) {
   const text = useText();
   const list = useList(DEFAULTS, (state2) => getActivityList({ delegationid, ...state2 }));
   const { state, page, update } = list;
@@ -240,6 +240,7 @@ function Activity({ delegationid, mindate, maxdate }) {
         to: String(state.dateto),
         min: mindate,
         max: maxdate,
+        timezone,
         onChange: ([datefrom, dateto]) => update({ datefrom, dateto })
       },
       void 0,

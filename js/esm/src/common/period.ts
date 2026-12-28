@@ -30,13 +30,35 @@ const iso = (date: Date): string => [
 ].join('-');
 
 /**
+ * The current day in a time zone, as a date whose local year, month and day are those of that day. A zone the browser
+ * does not know gives the day of the browser.
+ *
+ * @param timezone The name of the zone.
+ * @returns The day.
+ */
+export const today = (timezone: string): Date => {
+    const now = new Date();
+    try {
+        const parts = new Intl.DateTimeFormat('en-CA', {timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit'})
+            .formatToParts(now);
+        const part = (type: Intl.DateTimeFormatPartTypes): number => Number(parts.find((item) => item.type === type)?.value);
+        return new Date(part('year'), part('month') - 1, part('day'));
+    } catch (error) {
+        if (error instanceof RangeError) {
+            return now;
+        }
+        throw error;
+    }
+};
+
+/**
  * The usual periods, counted back from today. They keep their own days when the delegation is shorter: there is nothing
  * to list outside it, and the periods of a short one would all be the same otherwise.
  *
  * @param today The day they are counted from.
  * @returns The two days of each period.
  */
-export const periods = (today = new Date()): Record<Preset, Days> => {
+export const periods = (today: Date): Record<Preset, Days> => {
     const back = (days: number): string => iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() - days));
     const until = iso(today);
     return {
@@ -57,7 +79,7 @@ export const periods = (today = new Date()): Record<Preset, Days> => {
  * @param today The day they are counted from.
  * @returns The period, if they are one.
  */
-export const periodOf = (from: string, to: string, chosen: Preset | '', today = new Date()): Preset | undefined => {
+export const periodOf = (from: string, to: string, chosen: Preset | '', today: Date): Preset | undefined => {
     const usual = periods(today);
     const same = PRESETS.filter((key) => usual[key][0] === from && usual[key][1] === to);
     return same.find((key) => key === chosen) ?? same[0];
