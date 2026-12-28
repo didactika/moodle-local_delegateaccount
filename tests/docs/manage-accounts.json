@@ -17,6 +17,9 @@
     }
   ],
   "crop": "[data-region=lda-manage]",
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
   "callouts": [
     {
       "selector": "a[data-tab=authorised]",
