@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Tests of every upgrade step, of the filters of the lists and of the accessibility of the pages.
+
 ## [1.3.8-m405] - 2026-12-27
 
 ### Fixed
