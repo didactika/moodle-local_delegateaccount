@@ -217,11 +217,17 @@ Feature: Filter the lists of delegated accounts
     Given the following "local_delegateaccount > delegations" exist:
       | user | account |
       | ada  | tom     |
+    And the following "courses" exist:
+      | fullname | shortname |
+      | Course 1 | C1        |
+    And the following "course enrolments" exist:
+      | user | course | role    |
+      | tom  | C1     | student |
     And I log in as "ada"
     And I follow "Delegated accounts" in the user menu
     And I click on "Tom Target" "link" in the "#carousel-item-delegatedaccounts" "css_element"
     And I should see "You are logged in as Tom Target"
-    And I am on site homepage
+    And I am on "Course 1" course homepage
     And I visit "/user/profile.php"
     And I log out
     And I log in as "admin"

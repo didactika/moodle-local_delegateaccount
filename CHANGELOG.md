@@ -7,9 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.9-m405] - 2026-12-28
+
 ### Added
 
 - Tests of every upgrade step, of the filters of the lists and of the accessibility of the pages.
+
+### Fixed
+
+- The labels of the risks of a permission read on their yellow tint: their contrast reaches the 4.5:1 that WCAG 2 AA asks for.
 
 ## [1.3.8-m405] - 2026-12-27
 
