@@ -12,11 +12,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - The setting **Days to keep ended delegations** deletes every day the delegations that expired or were revoked longer ago than it says, with their session permissions. It keeps them forever unless changed, and never deletes current or scheduled delegations.
+- Subjects and messages accept three more placeholders: the first name of the recipient, and the name and the address of the support contact.
 
 ### Changed
 
 - The Spanish name of the plugin is **Cuentas delegadas**, the same as the name of its pages.
 - The upgrade adds an index to the delegations by when they were revoked and when they end.
+- Notification emails are sent by the support contact of the site, as Moodle's own forgotten-password email is, with the name and address of that contact as the signature. Without a support contact they come from the no-reply address under the name of the site, as before.
+- The built-in messages are shorter and greet the person by first name.
 
 ## [1.3.9-m503] - 2026-12-28
 

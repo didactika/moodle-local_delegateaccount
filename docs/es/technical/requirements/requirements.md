@@ -17,7 +17,7 @@ sourceOfTruth: code
 | RF-004 | Una sesión delegada termina por sí misma cuando su delegación deja de permitirla. | Debe | `classes/hook/after_config.php:39` | Responsable del producto | UC-010 |
 | RF-005 | Un administrador puede permitir, prevenir o prohibir capacidades en las sesiones delegadas, para una delegación o para todo el sitio. | Debería | `classes/session_capabilities.php:182` | Responsable del producto | UC-003 |
 | RF-006 | Un gestor puede revisar lo que se hizo con una delegación, por palabras y por fecha. | Debería | `classes/manager.php:1256` | Responsable del producto | UC-005 |
-| RF-007 | Las personas implicadas reciben, cada una en su idioma, el aviso de que un acceso se ha concedido o revocado. | Podría | `classes/notification_manager.php:60` | Responsable del producto | UC-001, UC-004, UC-012 |
+| RF-007 | Las personas implicadas reciben, cada una en su idioma, el aviso de que un acceso se ha concedido o revocado. | Podría | `classes/notification_manager.php:63` | Responsable del producto | UC-001, UC-004, UC-012 |
 | RF-008 | Un gestor puede enumerar los usuarios autorizados con las cuentas en uso y el próximo cambio, y todas las delegaciones, por palabras y por uno o varios estados. | Debería | `classes/local/listing.php:65`, `classes/local/listing.php:170` | Responsable del producto | UC-007 |
 | RF-009 | Un gestor puede ver los detalles de una delegación, su último uso y quién la creó, la cambió o la revocó. | Debería | `pages/delegation.php:36` | Responsable del producto | UC-008 |
 | RF-010 | Un gestor puede cambiar el periodo de una o varias delegaciones a la vez. | Debe | `classes/manager.php:800` | Responsable del producto | UC-006 |
@@ -26,7 +26,7 @@ sourceOfTruth: code
 | RF-013 | Un administrador puede cambiar o copiar los permisos de sesión de muchas delegaciones a la vez. | Debería | `classes/session_capabilities.php:221` | Responsable del producto | UC-011 |
 | RF-014 | Un administrador puede acotar cuántas delegaciones hay, cuánto duran y si se puede delegar a los administradores. | Debe | `classes/manager.php:1494` | Responsable del producto | UC-014 |
 | RF-015 | Un administrador puede decidir a quién se notifica y escribir cada mensaje en cada idioma. | Debería | `classes/admin_setting_notificationtemplate.php:26` | Responsable del producto | UC-015 |
-| RF-016 | Un administrador puede enviarse los mensajes a sí mismo como prueba. | Podría | `classes/notification_manager.php:126` | Responsable del producto | UC-013 |
+| RF-016 | Un administrador puede enviarse los mensajes a sí mismo como prueba. | Podría | `classes/notification_manager.php:129` | Responsable del producto | UC-013 |
 | RF-017 | Otro sistema puede gestionar delegaciones con servicios web, con las mismas reglas que las páginas. | Debería | `db/services.php:167` | Responsable del producto | UC-016 |
 | RF-018 | Los datos de una persona se exportan con las solicitudes de privacidad de Moodle. | Debe | `classes/privacy/provider.php:169` | Responsable del producto | UC-017 |
 | RF-019 | Los datos de una persona se eliminan con las solicitudes de privacidad de Moodle. | Debe | `classes/privacy/provider.php:351` | Responsable del producto | UC-018 |
