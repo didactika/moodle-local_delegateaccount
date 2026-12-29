@@ -1,20 +1,36 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Administrator" as user <<actor>>
-class "Delegations page" as screen <<boundary>>
-class "Delegation manager" as manager <<control>>
-class "Permission policy" as policy <<control>>
-class "Notifier" as notifier <<control>>
-class "Delegation" as delegation <<entity>>
+actor "Manager" as actor1
 
-user --> screen : 1: submits the dialog
-screen --> manager : 2: create(users, accounts, period, mode)
-manager --> policy : 3: may this user create?
-manager --> delegation : 4: validates, skips existing pairs, inserts
-manager --> notifier : 5: notifies
+package "Delegations" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "CreateDelegationsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DelegationController" as DelegationController
+    control "SessionPermissionController" as SessionPermissionController
+    control "NotificationController" as NotificationController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "SiteLimits" as SiteLimits
+    entity "DelegatedAccount" as DelegatedAccount
+    entity "Delegation" as Delegation
+    entity "SessionPermission" as SessionPermission
+  }
+}
+
+actor1 -down-> view : 1: people and period
+view -down-> DelegationController : 2: createDelegations(users, accounts, period)
+DelegationController -down-> SiteLimits : 3: checkPeriod(), checkLimits()
+DelegationController -down-> DelegatedAccount : 4: canTakePart() : boolean
+DelegationController -down-> Delegation : 5: findCurrent(), addDelegation()
+DelegationController -right-> SessionPermissionController : 6: renewDelegation(old, new)
+SessionPermissionController -down-> SessionPermission : 7: copyPermissions()
+DelegationController -right-> NotificationController : 8: notifyPeople(created)
 
 @enduml

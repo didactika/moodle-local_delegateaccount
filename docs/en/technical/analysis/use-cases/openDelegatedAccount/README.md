@@ -19,16 +19,24 @@ Requirements: [README](../../../requirements/use-cases/openDelegatedAccount/READ
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| My accounts page | boundary | Lists the accounts and starts the session. |
-| Delegation manager | control | Decides access and starts login-as. |
-| Session guard | control | Verifies the session on every request. |
-| Session permissions | control | Applies the overrides to the session. |
-| Delegation | entity | The record that allows the session. |
+| OpenDelegatedAccountView | boundary | The page that the actor uses. |
+| SessionController | control | Opens, verifies and ends the delegated sessions. |
+| DelegationController | control | Creates, changes, revokes and lists the delegations, and decides whether an access is allowed. |
+| SessionPermissionController | control | Keeps the session permissions and applies them to a session. |
+| Delegation | entity | The permission of one authorised user to open one account, for a period. |
+| DelegatedAccount | entity | The account that is opened: it exists, is active and, unless the site allows it, is not of a site administrator. |
+| AuthorisedUser | entity | A person who may open delegated accounts: a site administrator or someone with `local/delegateaccount:use`. |
+| DelegatedSession | entity | A session opened through a delegation. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `checkAccess` returns `unauthorised`. |
+| A2 | `checkAccess` returns `targetunavailable`. |
+| A3 | `checkAccess` returns `privilegedtarget`. |
+| A4 | `startSession` is not reached. |
 
 ## Collaboration
 
 ![Collaboration](./collaboration.svg)
-
-## Notes
-
-The marker of a delegated session lives in the user of the session (`$USER`), as the data of Moodle's own login-as does, and not in a session cache, because Moodle replaces the session when login-as starts. The same checks run when the session starts and on every later request.

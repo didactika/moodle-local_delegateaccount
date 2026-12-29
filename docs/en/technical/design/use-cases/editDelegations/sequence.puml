@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Manager" as A
+participant "bulk_edit_dynamic_form" as form
+participant "manager" as mgr
+A -> form : period and notification
+form -> mgr : get_period_error(), get_bulk_operation_error()
+form --> A : A1 error under the end
+form -> mgr : update_delegations()
+mgr --> A : A2 no longer current
+mgr -> mgr : validate_update(), A3 count the expired ones
+mgr -> mgr : trigger_event(delegation_updated)
+mgr --> A : number updated
+
+@enduml

@@ -1,23 +1,28 @@
 @startuml
 !theme plain
+skinparam linetype polyline
 hide empty members
 hide circle
-skinparam linetype polyline
+skinparam nodesep 45
+skinparam ranksep 60
 top to bottom direction
 
-class AuthorisedUser
-class DelegatedAccount
-class Delegation
-class SessionPermission
-class DelegatedSession
-class Notification
-class ActivityRecord
+class "Delegación" as Delegation
+class "Usuario autorizado" as AuthorisedUser
+class "Cuenta delegada" as DelegatedAccount
+class "Permiso de sesión" as SessionPermission
+class "Sesión delegada" as DelegatedSession
+class "Notificación" as Notification
+class "Límites del sitio" as SiteLimits
+class "Registro de actividad" as ActivityRecord
 
-AuthorisedUser "1" -- "0..*" Delegation
-DelegatedAccount "1" -- "0..*" Delegation
-Delegation "1" o-- "0..*" SessionPermission
-Delegation "1" o-- "0..*" DelegatedSession
-Delegation "1" o-- "0..*" Notification
-DelegatedSession "1" -- "0..*" ActivityRecord
+Delegation "0..*" -down- "1" AuthorisedUser : autoriza
+Delegation "0..*" -down- "1" DelegatedAccount : abre
+Delegation "1" *-down- "0..*" SessionPermission : establece
+AuthorisedUser "0..*" -down- "0..*" Notification : recibe
+DelegatedAccount "1" -down- "0..*" DelegatedSession : se usa en
+SessionPermission "0..*" -down- "0..*" DelegatedSession : se aplica a
+DelegatedSession "1" -down- "0..*" ActivityRecord : deja
+SiteLimits "1" .up.> "0..*" Delegation : acota
 
 @enduml

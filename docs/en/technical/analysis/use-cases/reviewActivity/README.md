@@ -1,13 +1,13 @@
 ---
 id: UC-005
 name: reviewActivity
-title: Review delegated activity
+title: Review the activity of a delegation
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-005 Review delegated activity — analysis realization
+# UC-005 Review the activity of a delegation — analysis realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,15 +19,19 @@ Requirements: [README](../../../requirements/use-cases/reviewActivity/README.md)
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Activity page | boundary | Collects the filters and shows the events. |
-| Delegation manager | control | Selects the events of the account in the period. |
-| Delegation | entity | Gives the period and the accounts. |
-| Moodle log | entity | Holds the events. |
+| ReviewActivityView | boundary | The page that the actor uses. |
+| ActivityRecordController | control | Reads the activity of a delegation from the log of Moodle. |
+| Delegation | entity | The permission of one authorised user to open one account, for a period. |
+| ActivityRecord | entity | An event of the log of Moodle made by the authorised user in the delegated account. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `hasLog` is false. |
+| A2 | `readEvents` keeps the limits of the delegation. |
+| A3 | `readEvents` filters them. |
 
 ## Collaboration
 
 ![Collaboration](./collaboration.svg)
-
-## Notes
-
-The plugin reads the log of Moodle and writes none of its own for this report.

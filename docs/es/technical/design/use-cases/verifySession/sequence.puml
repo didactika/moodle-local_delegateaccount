@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+participant "Moodle" as M
+participant "after_config" as hook
+participant "manager" as mgr
+participant "session_capabilities" as caps
+M -> hook : execute()
+hook -> mgr : end_invalid_delegated_session()
+mgr --> hook : A1 no delegada
+mgr -> mgr : get_delegated_access_error()
+opt A2 ya no permitido
+  mgr -> M : require_logout()
+  hook --> M : página de acceso; A3 sin redirigir
+end
+mgr -> mgr : A4 remember_session()
+hook -> caps : apply()
+caps -> caps : get_effective_permissions()
+hook -> mgr : record_use()
+
+@enduml

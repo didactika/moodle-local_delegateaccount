@@ -19,11 +19,11 @@ Analysis: [README](../../../analysis/use-cases/openDelegatedAccount/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `pages/loginas.php` | controller | `pages/loginas.php` |
-| `manager::get_delegated_access_error` | service | `classes/manager.php` |
-| `manager::start_delegated_session` | service | `classes/manager.php` |
-| `hook\after_config` | hook | `classes/hook/after_config.php` |
-| `hook\extend_user_menu` | hook | `classes/hook/extend_user_menu.php` |
+| `pages/loginas.php` | page | `pages/loginas.php:29` |
+| `before_top_of_body::execute` | method | `classes/hook/before_top_of_body.php:35` |
+| `extend_user_menu::execute` | method | `classes/hook/extend_user_menu.php:35` |
+| `manager::get_delegated_access_error` | method | `classes/manager.php:325` |
+| `manager::start_delegated_session` | method | `classes/manager.php:367` |
 
 ## Sequence
 
@@ -33,12 +33,11 @@ Analysis: [README](../../../analysis/use-cases/openDelegatedAccount/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `get_delegated_access_error(realuserid, targetuserid)` | two user ids | null, or a language string id | `error_unauthorised`, `error_targetunavailable`, `error_privilegedtarget` |
+| `pages/loginas.php` | `id`, `sesskey` | redirect to `/my/` | `error_unauthorised`, `error_targetunavailable`, `error_privilegedtarget`, `error_alreadyloggedinas` |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_delegateaccount` | read |
-| `user` | read |
-| `local_delegateaccount_caps` | read |
+| `local_delegateaccount_sess` | create |
+| `local_delegateaccount` | update `timelastused` |

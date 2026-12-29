@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+participant "Moodle" as M
+participant "provider" as prov
+database "tablas del plugin" as db
+M -> prov : export_user_data()
+prov -> db : delegaciones de la persona
+db --> prov : A1 ninguna
+prov -> db : A2 fechas de las sesiones abiertas
+prov -> M : delegaciones
+prov -> db : permisos, A3 los que cambió
+prov -> M : permisos de sesión
+
+@enduml

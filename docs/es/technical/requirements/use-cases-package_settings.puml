@@ -1,0 +1,21 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrador" as A_Administrator
+
+rectangle "local_delegateaccount" {
+  package "Ajustes" {
+    usecase "Establecer los límites del sitio" as UC_setSiteLimits
+  }
+}
+
+A_Administrator --> UC_setSiteLimits
+
+legend
+  No dibujados: 18 casos de uso de otros paquetes
+end legend
+
+@enduml

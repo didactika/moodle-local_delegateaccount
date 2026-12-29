@@ -9,41 +9,56 @@ sourceOfTruth: code
 
 ## Architecture
 
-Delegate Account is a Moodle local plugin with three layers:
+Delegate account is a Moodle local plugin with three layers:
 
-- **Entry points**: web-service functions (`classes/external/`), pages (`pages/`), three hooks (`after_config`, `extend_user_menu` and `before_top_of_body`), and an observer of the role changes and the deleted accounts.
-- **Services**: static classes in `classes/`. `manager` holds the rules of delegations, `session_capabilities` stores and applies overrides, `notification_manager` sends messages, `permission` maps actions to capabilities, `listing` reads the lists a page at a time, and `environment` says whether the tables of the plugin are ready, so that the site goes on loading while an upgrade is pending.
-- **Persistence**: three tables: `local_delegateaccount` (the delegations), `local_delegateaccount_caps` (the overrides) and `local_delegateaccount_sess` (the open sessions, so that a revocation ends them at once).
+- **Entry points**: seven pages, eighteen web services, three hooks, two forms in a window, an observer of the changes of roles and the deleted accounts, and the privacy class.
+- **Services**: `manager` holds the rules of the delegations, `session_capabilities` keeps and applies the session permissions, `notification_manager` sends the messages, `permission` says who may do each action, `listing` reads the lists page by page and `environment` says whether the tables are ready.
+- **Persistence**: three tables, the settings of the plugin and one cache (`db/caches.php:27`).
 
-Two decisions shape the design. First, access is **re-evaluated on every request** by a hook, so a revoked delegation ends its sessions without a background job. Second, session permissions are **applied to the access data of the session**, not stored in roles, so they can be changed while sessions are open and never leave a role behind.
+Each screen has one script in `amd/src` that calls the web services and draws the templates of the plugin. What the screens share is in `amd/src/local`.
+
+## How an access is decided
+
+1. The person is active and is a site administrator or holds `local/delegateaccount:use`.
+2. Their current delegation to the account is active.
+3. The account exists, is not suspended, is not the guest and is not of a protected administrator.
+
+The three are read together (`classes/manager.php:325`), when the account is opened and on every request of the session (`classes/manager.php:469`).
+
+## How the session permissions are applied
+
+1. The permissions of the site are joined with those of the delegation, which win (`classes/session_capabilities.php:96`).
+2. **Allow** and **Prohibit** go in a role that exists only in the session.
+3. **Prevent** goes in a copy of each role of the account, also in its courses (`classes/session_capabilities.php:422`).
+4. On the next request everything is taken off and applied again (`classes/session_capabilities.php:482`).
 
 ## Design classes
 
-![Design classes](./class-diagram.svg)
+![Packages](./class-diagram.svg)
+
+### Delegations
+
+![Delegations](./class-diagram-delegations.svg)
+
+### Sessions and permissions
+
+![Sessions and permissions](./class-diagram-sessions.svg)
 
 ## Components
 
 ![Components](./components/components.svg)
 
-The plugin sits on five parts of Moodle: login-as, the capability system, the event log, messaging and the database. It adds no table to them and no change to core.
-
-## Lists
-
-Every list (the authorised users, the delegations, the accounts of a person and the activity of a delegation) is drawn the same way, as the Didactika design system asks:
-
-| What | How | Code |
-| --- | --- | --- |
-| Height | The box of every table takes what the window leaves it from where it starts, less its pager, and never less than 18 rem, whatever it holds; the rows scroll inside, under a header that stays in view. On a phone, the box is as tall as its rows and the page scrolls. | `scss/_tables.scss`, `amd/src/local/ui/fit_height.js` |
-| Lines | The box always keeps the room of its scrollbar, so the columns do not move when the rows outgrow it, and the last row keeps its line. | `scss/_tables.scss` |
-| Columns | Each column says what it holds (a name, a status, a date, the actions) and takes the width of that kind, from the first paint and while the rows load. | `scss/_tables.scss` |
-| Pager | Rows per page offers the sizes smaller than the list, and All. | `templates/list/pager.mustache` |
-| Sideways scroll | When the columns do not fit, the checkbox and the first column stay in view while the others scroll. | `scss/_tables.scss` |
-| Row actions | Every row draws the same buttons. The ones that cannot be used, because of the status of the delegation or the permissions of the person, are disabled, in grey and without a tooltip. | `templates/list/delegations_table.mustache` |
-| Tooltips | One listener shows the titles of the page in the tooltip of the theme. A text that is read whole has none. | `amd/src/local/ui/tips.js` |
-
 ## Data model
 
 ![Data model](./data-model/data-model.svg)
+
+## Deployment
+
+![Deployment](./deployment/deployment.svg)
+
+## Project configuration
+
+[Languages, framework, tests and settings](./project-configuration.md)
 
 ## Use-case realizations
 
@@ -53,4 +68,18 @@ Every list (the authorised users, the delegations, the accounts of a person and 
 | UC-002 | [Open a delegated account](./use-cases/openDelegatedAccount/README.md) | [sequence](./use-cases/openDelegatedAccount/sequence.svg) |
 | UC-003 | [Edit session permissions](./use-cases/editSessionPermissions/README.md) | [sequence](./use-cases/editSessionPermissions/sequence.svg) |
 | UC-004 | [Revoke delegations](./use-cases/revokeDelegations/README.md) | [sequence](./use-cases/revokeDelegations/sequence.svg) |
-| UC-005 | [Review delegated activity](./use-cases/reviewActivity/README.md) | [sequence](./use-cases/reviewActivity/sequence.svg) |
+| UC-005 | [Review the activity of a delegation](./use-cases/reviewActivity/README.md) | [sequence](./use-cases/reviewActivity/sequence.svg) |
+| UC-006 | [Edit the period of delegations](./use-cases/editDelegations/README.md) | [sequence](./use-cases/editDelegations/sequence.svg) |
+| UC-007 | [Find people and delegations](./use-cases/findDelegations/README.md) | [sequence](./use-cases/findDelegations/sequence.svg) |
+| UC-008 | [Open a delegation](./use-cases/openDelegation/README.md) | [sequence](./use-cases/openDelegation/sequence.svg) |
+| UC-009 | [Find my delegated accounts](./use-cases/findAccounts/README.md) | [sequence](./use-cases/findAccounts/sequence.svg) |
+| UC-010 | [Verify a delegated session](./use-cases/verifySession/README.md) | [sequence](./use-cases/verifySession/sequence.svg) |
+| UC-011 | [Change the permissions of several delegations](./use-cases/changePermissions/README.md) | [sequence](./use-cases/changePermissions/sequence.svg) |
+| UC-012 | [Notify the people of a delegation](./use-cases/notifyPeople/README.md) | [sequence](./use-cases/notifyPeople/sequence.svg) |
+| UC-013 | [Send a test notification](./use-cases/testNotification/README.md) | [sequence](./use-cases/testNotification/sequence.svg) |
+| UC-014 | [Set the limits of the site](./use-cases/setSiteLimits/README.md) | [sequence](./use-cases/setSiteLimits/sequence.svg) |
+| UC-015 | [Configure the notifications](./use-cases/configureNotifications/README.md) | [sequence](./use-cases/configureNotifications/sequence.svg) |
+| UC-016 | [Sync delegations with another system](./use-cases/syncDelegations/README.md) | [sequence](./use-cases/syncDelegations/sequence.svg) |
+| UC-017 | [Export the data of a person](./use-cases/exportUserData/README.md) | [sequence](./use-cases/exportUserData/sequence.svg) |
+| UC-018 | [Delete the data of a person](./use-cases/deleteUserData/README.md) | [sequence](./use-cases/deleteUserData/sequence.svg) |
+| UC-019 | [Revoke the delegations of a deleted account](./use-cases/revokeDeletedAccount/README.md) | [sequence](./use-cases/revokeDeletedAccount/sequence.svg) |

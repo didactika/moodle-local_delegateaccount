@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrador" as A
+participant "testnotification.php" as page
+participant "notification_manager" as msg
+participant "Moodle" as M
+A -> page : idioma, notificación; A1 cancelar
+page -> msg : send_test()
+loop cada destinatario
+  msg -> msg : build_message()
+  msg -> M : message_send()
+end
+msg --> page : número de enviados
+page --> A : enviadas; A2 ninguna entregada
+
+@enduml

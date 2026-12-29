@@ -2,25 +2,27 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "revokeDelegations" as revokeDelegations {
-  state " " as List
-  state " " as Confirming
-  state " " as Revoking
-  state " " as Done
-
-  [*] --> List : El administrador abre las delegaciones
-  List --> Confirming : El administrador elige Revocar en una o varias
-  Confirming --> List : El administrador cancela
-  Confirming --> Revoking : El administrador confirma
-  Revoking --> List : El sistema lo rechaza, por ejemplo si se supera el límite masivo
-  Revoking --> Done : El sistema las marca como revocadas, las conserva en el historial y cierra sus sesiones abiertas
-  Done --> [*] : El sistema notifica a las personas implicadas y muestra cuántas se revocaron
-
-  note on link
-    Administrador: confirma
-    Sistema: revoca, cierra sesiones, notifica
-  end note
+  state "Delegaciones elegidas" as Chosen
+  state "¿Revocarlas?" as Asking
+  state "La revocada se omite" as Skipped
+  state "Revocadas, sesiones terminadas" as Revoked
+  state many <<choice>>
+  state open <<choice>>
+  [*] -down[bold]-> Chosen
+  Chosen -down[bold]-> Asking : selecciona Revocar
+  Asking -left[dashed]-> Chosen : cancela A1
+  Asking -down[bold]-> many : confirma
+  many -left[dashed]-> Chosen : error: [supera el límite] A2
+  many -down[bold]-> open : [dentro]
+  open -down[dashed]-> Skipped : [ya revocada] A3
+  Skipped -right-> Revoked : las demás
+  open -down[bold]-> Revoked : [vigentes] / notifica
+  Revoked -down[bold]-> [*]
 }
 
 @enduml

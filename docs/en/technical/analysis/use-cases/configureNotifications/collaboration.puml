@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrator" as actor1
+
+package "Notifications" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ConfigureNotificationsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "NotificationController" as NotificationController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Notification" as Notification
+  }
+}
+
+actor1 -down-> view : 1: policy and texts
+view -down-> NotificationController : 2: savePolicy(policy, recipients)
+NotificationController -down-> Notification : 3: isNever() : boolean
+view -down-> NotificationController : 4: saveText(message, language, text)
+NotificationController -down-> Notification : 5: checkPlaceholders(), readText()
+
+@enduml

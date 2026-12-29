@@ -1,0 +1,45 @@
+entity,operation,use_case,reason
+Delegation,list,findDelegations;syncDelegations,
+Delegation,open,openDelegation,
+Delegation,create,createDelegations;syncDelegations,
+Delegation,edit,editDelegations;syncDelegations,
+Delegation,delete,deleteUserData,A manager revokes it and it stays as history
+Delegation,relate AuthorisedUser,createDelegations,
+Delegation,unrelate AuthorisedUser,revokeDelegations;revokeDeletedAccount,
+Delegation,relate DelegatedAccount,createDelegations,
+Delegation,unrelate DelegatedAccount,revokeDelegations;revokeDeletedAccount,
+AuthorisedUser,list,findDelegations,
+AuthorisedUser,open,findDelegations,
+AuthorisedUser,create,,A role of Moodle gives the permission
+AuthorisedUser,edit,,It is a user of Moodle
+AuthorisedUser,delete,,It is a user of Moodle
+DelegatedAccount,list,findAccounts,
+DelegatedAccount,open,openDelegatedAccount,
+DelegatedAccount,create,,It is a user of Moodle
+DelegatedAccount,edit,,It is a user of Moodle
+DelegatedAccount,delete,,It is a user of Moodle
+SessionPermission,list,editSessionPermissions,
+SessionPermission,open,editSessionPermissions,
+SessionPermission,create,editSessionPermissions;changePermissions,
+SessionPermission,edit,editSessionPermissions;changePermissions,
+SessionPermission,delete,editSessionPermissions;changePermissions;deleteUserData,
+DelegatedSession,list,,The plugin only counts on their identifiers and shows none
+DelegatedSession,open,openDelegatedAccount,
+DelegatedSession,create,openDelegatedAccount,
+DelegatedSession,edit,verifySession,
+DelegatedSession,delete,verifySession;revokeDelegations;revokeDeletedAccount;deleteUserData,
+Notification,list,,Moodle keeps the messages
+Notification,open,,Moodle shows the messages
+Notification,create,notifyPeople;testNotification,
+Notification,edit,configureNotifications,
+Notification,delete,,Moodle keeps the messages
+SiteLimits,list,setSiteLimits,
+SiteLimits,open,setSiteLimits,
+SiteLimits,create,,They exist since the plugin is installed
+SiteLimits,edit,setSiteLimits,
+SiteLimits,delete,,Moodle removes them with the plugin
+ActivityRecord,list,reviewActivity;syncDelegations,
+ActivityRecord,open,reviewActivity,
+ActivityRecord,create,,Moodle writes its log
+ActivityRecord,edit,,The log of Moodle is not edited
+ActivityRecord,delete,,Moodle cleans its log

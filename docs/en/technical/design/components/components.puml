@@ -1,37 +1,37 @@
 @startuml
 !theme plain
 skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 55
 top to bottom direction
 
-package "Moodle core" {
-  component "Hooks (after_config, extend_user_menu, before_top_of_body)" as hooks
-  component "Login-as and sessions" as loginas
-  component "Capabilities and roles" as caps
-  component "Event log" as log
-  component "Messaging" as messaging
-  database "Database" as db
-}
-
 package "local_delegateaccount" {
-  component "Pages and screens" as screens
-  component "Web services" as services
-  component "manager" as manager
-  component "session_capabilities" as sessioncaps
-  component "notification_manager" as notifier
-  component "permission" as permission
+  component "Screens\namd/src, templates" as ui
+  component "Integration\nclasses/external" as Integration
+  component "Audit\npages/activity, delegation" as Audit
+  component "Delegations\nmanager, listing" as Delegations
+  component "Sessions\nhook, loginas" as Sessions
+  component "Permissions\nsession_capabilities" as Permissions
+  component "Notifications\nnotification_manager" as Notifications
+  component "Settings\nsettings, admin_setting" as Settings
+  component "Privacy\nprivacy/provider" as Privacy
+}
+package "Moodle" {
+  component "Log in as and capabilities" as access
+  component "Messaging" as messaging
+  database "Database, cache and log" as db
 }
 
-screens --> services : AJAX
-services --> manager
-services --> sessioncaps
-manager --> permission
-manager --> notifier
-manager --> loginas : starts and ends sessions
-manager --> log : triggers events
-manager --> db : local_delegateaccount, local_delegateaccount_sess
-sessioncaps --> db : local_delegateaccount_caps
-sessioncaps --> caps : edits the access data of the session
-notifier --> messaging
-hooks --> manager : verifies on every request
+ui -down-> Integration
+Integration -down-> Delegations
+Audit -down-> Delegations
+Sessions -down-> Delegations
+Sessions -down-> Permissions
+Privacy -down-> Delegations
+Delegations -down-> Notifications
+Settings -up-> Delegations
+Permissions -down-> access
+Notifications -down-> messaging
+Delegations -down-> db
 
 @enduml

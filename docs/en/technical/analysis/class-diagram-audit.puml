@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Audit" {
+  rectangle "Boundary" <<viewLayer>> {
+    boundary ReviewActivityView
+    boundary OpenDelegationView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ActivityRecordController
+    control DelegationController
+    control SessionPermissionController
+  }
+}
+
+ReviewActivityView --> ActivityRecordController
+OpenDelegationView --> DelegationController
+OpenDelegationView --> SessionPermissionController
+
+legend
+  Not drawn: the entities
+end legend
+
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrator" as A
+participant "settings.php" as set
+participant "admin_setting_notificationtemplate" as txt
+participant "Moodle" as M
+A -> set : policy; A1 never
+set -> M : save the policy
+A -> set : message, language, text
+set -> txt : validate()
+txt --> A : A2 unknown placeholder
+txt -> M : save; A3 empty is the built-in text
+
+@enduml

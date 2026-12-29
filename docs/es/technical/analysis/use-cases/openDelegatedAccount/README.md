@@ -19,16 +19,24 @@ Requisitos: [README](../../../requirements/use-cases/openDelegatedAccount/README
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Página Mis cuentas | frontera | Lista las cuentas e inicia la sesión. |
-| Gestor de delegaciones | control | Decide el acceso e inicia el acceso como otro usuario. |
-| Vigilante de sesión | control | Verifica la sesión en cada petición. |
-| Permisos de sesión | control | Aplica las excepciones a la sesión. |
-| Delegación | entidad | El registro que permite la sesión. |
+| OpenDelegatedAccountView | frontera | La página que usa el actor. |
+| SessionController | control | Abre, verifica y termina las sesiones delegadas. |
+| DelegationController | control | Crea, cambia, revoca y enumera las delegaciones, y decide si se permite un acceso. |
+| SessionPermissionController | control | Guarda los permisos de sesión y los aplica a una sesión. |
+| Delegación | entidad | El permiso de un usuario autorizado para abrir una cuenta, durante un periodo. |
+| Cuenta delegada | entidad | La cuenta que se abre: existe, está activa y, salvo que el sitio lo permita, no es de un administrador del sitio. |
+| Usuario autorizado | entidad | Una persona que puede abrir cuentas delegadas: un administrador del sitio o alguien con `local/delegateaccount:use`. |
+| Sesión delegada | entidad | Una sesión abierta con una delegación. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `checkAccess` devuelve `unauthorised`. |
+| A2 | `checkAccess` devuelve `targetunavailable`. |
+| A3 | `checkAccess` devuelve `privilegedtarget`. |
+| A4 | No se llega a `startSession`. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-La marca de una sesión delegada vive en el usuario de la sesión (`$USER`), como los datos del acceso como otro usuario de Moodle, y no en una caché de sesión, porque Moodle sustituye la sesión al iniciar el acceso como otro usuario. Las mismas comprobaciones se hacen al iniciar la sesión y en cada petición posterior.

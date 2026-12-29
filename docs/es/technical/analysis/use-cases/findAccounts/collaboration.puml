@@ -1,0 +1,31 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Usuario autorizado" as actor1
+
+package "Sesiones" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "FindAccountsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "SessionController" as SessionController
+    control "DelegationController" as DelegationController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Delegación" as Delegation
+    entity "Cuenta delegada" as DelegatedAccount
+  }
+}
+
+actor1 -down-> view : 1: búsqueda
+view -down-> SessionController : 2: isInsideAccount() : boolean
+view -down-> SessionController : 3: addMenuLink()
+view -down-> DelegationController : 4: listAccounts(user, search)
+DelegationController -down-> Delegation : 5: getStatus()
+DelegationController -down-> DelegatedAccount : 6: readNames()
+
+@enduml

@@ -1,70 +1,74 @@
 ---
 id: UC-005
 name: reviewActivity
-title: Review delegated activity
-actor: Administrator
+title: Review the activity of a delegation
+actor: Manager
 package: Audit
 status: draft
 origin: code
 sourceOfTruth: code
 requirement: RF-006
-includes: 
-extends: 
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
-# UC-005 Review delegated activity
+# UC-005 Review the activity of a delegation
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
-| [Use cases](../../use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/reviewActivity/README.md) | [Design](../../../design/use-cases/reviewActivity/README.md) | [Implementation](../../../implementation/use-cases/reviewActivity/README.md) | [Tests](../../../implementation/use-cases/reviewActivity/README.md#tests) |
+| [Use cases](../../../requirements/use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/reviewActivity/README.md) | [Design](../../../design/use-cases/reviewActivity/README.md) | [Implementation](../../../implementation/use-cases/reviewActivity/README.md) | [Tests](../../../implementation/use-cases/reviewActivity/README.md#tests) |
 
 ## Use-case information
 
 | Field | Value |
 | --- | --- |
-| Actor | Administrator |
+| Actor | Manager |
 | Package | Audit |
 | Goal | See what was done through a delegation. |
 | Type | Primary, essential |
 | Level | User goal |
 | Requirement | RF-006 |
-| Domain entities | Delegation, DelegatedSession, ActivityRecord |
+| Domain entities | ActivityRecord, Delegation |
 
 ## Context
 
-Whoever allows access has to be able to see how it was used. The report lists the events that Moodle recorded in the account while the delegation was valid, under both names.
+Whoever gives an access can see how it is used. The report reads the log of Moodle: the events of the account made by the authorised user while the delegation gave access.
+
+How it is done: [Review the activity](page:guides/managers/review-activity).
 
 ## Preconditions
 
-- The administrator holds `local/delegateaccount:viewactivity`.
-- An SQL log store is enabled.
+- The person holds `local/delegateaccount:viewactivity`, or `local/delegateaccount:manage` and no role denies them that one.
+- The person is not inside a delegated session.
 
 ## Postconditions
 
-- Success: the events of the account, inside the period of the delegation, are listed with date, component and action.
-- Failure: the report says that there is no log to read.
+- Success: The events are listed, the newest first.
+- Failure: The report says that there is nothing to show.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Opens the **Activity** of a delegation. | Shows the search, the menu of the date and the period of the delegation. |
-| 2 | Types words, or chooses a period in the menu of the date. | Reads the events of the account inside the period whose component, action or event has every word. |
-| 3 |  | Lists them page by page, newest first. |
+| 1 | Opens the activity of a delegation. | Lists the events of its period, page by page. |
+| 2 | Writes words, or chooses a date in the menu. | Lists the events that have every word in the component, the action or the name, inside those days. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 2 | No SQL log store is enabled. | Explains that there is nothing to read. | Step 1 |
-| A2 | 2 | The period chosen goes beyond the delegation. | Reads only the days inside the delegation; the report is empty when there are none. | Step 3 |
+| A1 | 1 | The site has no log that the report can read. | Says it. | End |
+| A2 | 2 | The days are outside the period of the delegation. | Shows an empty list. | Step 2 |
+| A3 | 1 | The person may not see anonymous events. | Leaves them out. | End |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
-| RN-012 | The results are limited to the start and the end of the delegation. |
-| RN-013 | The periods of the menu of the date count back from today, whatever the delegation lasted, and the menu shows the one that was chosen. Its two days never go the wrong way round: a day that passes the other moves the other one to it. |
+| RN-012 | The activity of a delegation goes from its start to the end or the revocation, whichever comes first. |
+| RN-013 | The activity is searched by words, each in the component, the action or the name of the event, and by days in the time zone of whoever looks. |
 
 ## Specification
 

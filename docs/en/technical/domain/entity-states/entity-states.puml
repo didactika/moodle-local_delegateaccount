@@ -2,27 +2,27 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 70
+top to bottom direction
 
-[*] --> Scheduled : created with a start in the future
-[*] --> Active : created, start reached
-Scheduled --> Active : start time reached
-Active --> Expired : end time reached
-Scheduled --> Revoked : revoked
-Active --> Revoked : revoked
-Expired --> Active : period extended
-Expired --> Revoked : revoked
-Expired --> [*]
-Revoked --> [*]
+state "Scheduled" as Scheduled
+state "Active" as Active
+state "Expired" as Expired
+state "Revoked" as Revoked
 
-note right of Revoked
-  A revoked delegation stays in the table
-  as history; its activekey becomes its own id,
-  so the same pair can be delegated again.
-end note
+[*] -down-> Scheduled : createDelegations
+[*] -down-> Active : createDelegations,\nsyncDelegations
+Scheduled -right-> Active : its start is reached
+Active -right-> Expired : its end is reached
+Expired -up-> Active : editDelegations
+Scheduled -down-> Revoked : revokeDelegations
+Active -down-> Revoked : revokeDelegations,\nrevokeDeletedAccount
+Expired -down-> Revoked : revokeDelegations
+Revoked -down-> [*] : deleteUserData
 
-note right of Expired
-  Creating it again starts a new delegation with
-  its session permissions; this one stays expired.
-end note
+legend
+  The status is worked out from the dates each time it is
+  read, so no task has to change it.
+end legend
 
 @enduml

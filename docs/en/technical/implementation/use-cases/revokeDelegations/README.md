@@ -19,14 +19,16 @@ Design: [README](../../../design/use-cases/revokeDelegations/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `manager::revoke_delegations` | service | `classes/manager.php` | yes |
-| `manager::end_sessions` | service | `classes/manager.php` | yes |
-| Revocation event | event | `classes/event/delegation_revoked.php` | yes |
+| `confirmRevoke` | script | `amd/src/local/delegations/actions.js:86` | yes |
+| `revoke_delegations::execute` | web service | `classes/external/revoke_delegations.php:56` | yes |
+| `manager::revoke_delegations` | method | `classes/manager.php:638` | yes |
+| `manager::end_sessions` | method | `classes/manager.php:435` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Revoking only affects the chosen delegations | main flow, RN-010 | `tests/manager_test.php` |
-| A revoked session ends | RN-011 | `tests/delegated_session_test.php` |
-| Behat journey of a revocation | main flow | `tests/behat/delegated_accounts.feature` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| An administrator revokes a delegation | main flow | `tests/behat/delegated_accounts.feature:56` | passing |
+| Revoking a delegation ends the session that is using it | main flow, RN-011 | `tests/behat/delegated_accounts.feature:71` | passing |
+| delegation_lifecycle_preserves_audit_evidence | A3, RN-010 | `tests/manager_test.php:91` | passing |
+| No automated test | A1, A2 |  | not run |

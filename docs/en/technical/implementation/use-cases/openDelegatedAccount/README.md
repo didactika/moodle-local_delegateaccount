@@ -19,16 +19,20 @@ Design: [README](../../../design/use-cases/openDelegatedAccount/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `manager::get_delegated_access_error` | service | `classes/manager.php` | yes |
-| `manager::start_delegated_session` | service | `classes/manager.php` | yes |
-| `manager::end_invalid_delegated_session` | service | `classes/manager.php` | yes |
-| `after_config::execute` | hook | `classes/hook/after_config.php` | yes |
-| User menu entry | hook | `classes/hook/extend_user_menu.php` | yes |
+| `pages/loginas.php` | page | `pages/loginas.php:29` | yes |
+| `before_top_of_body::execute` | method | `classes/hook/before_top_of_body.php:35` | yes |
+| `extend_user_menu::execute` | method | `classes/hook/extend_user_menu.php:35` | yes |
+| `manager::get_delegated_access_error` | method | `classes/manager.php:325` | yes |
+| `manager::start_delegated_session` | method | `classes/manager.php:367` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Access is refused for unavailable, administrator and guest targets | A2, A3, RN-003, RN-004 | `tests/delegated_session_test.php` |
-| The user menu offers the accounts | main flow | `tests/extend_user_menu_test.php` |
-| Behat journey of an authorised user | main flow | `tests/behat/delegated_accounts.feature` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| An authorised user opens a delegated account from the user menu | main flow | `tests/behat/delegated_accounts.feature:36` | passing |
+| access_is_allowed_for_valid_delegation | main flow, RN-003 | `tests/delegated_session_test.php:66` | passing |
+| access_is_refused_for_unavailable_targets | A2 | `tests/delegated_session_test.php:88` | passing |
+| access_is_refused_when_target_becomes_site_admin | A3 | `tests/delegated_session_test.php:73` | passing |
+| real_user_enters_the_courses_of_the_account | RN-026 | `tests/session_capabilities_test.php:357` | passing |
+| record_use | RN-027 | `tests/delegated_session_test.php:366` | passing |
+| No automated test | A1, A4 |  | not run |

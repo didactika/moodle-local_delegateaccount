@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Settings" {
+  rectangle "Boundary" <<viewLayer>> {
+    boundary SetSiteLimitsView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SiteLimitsController
+  }
+}
+
+SetSiteLimitsView --> SiteLimitsController
+
+legend
+  Not drawn: the entities
+end legend
+
+@enduml

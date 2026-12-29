@@ -2,31 +2,23 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Usuario autorizado" as actor
-participant "pages/loginas.php" as page
-participant "manager" as manager
-participant "Sesión de Moodle" as session
+actor "Usuario autorizado" as A
+participant "loginas.php" as page
+participant "manager" as mgr
+participant "Moodle" as M
 participant "session_capabilities" as caps
-participant "hook after_config" as hook
-
-actor -> page : elige una cuenta
-page -> manager : get_delegated_access_error(real, destino)
-manager --> page : null (permitido)
-page -> manager : start_delegated_session(destino)
-manager -> session : loginas(destino)
-manager -> caps : apply()
-caps --> manager : excepciones aplicadas
-manager --> page : hecho
-page --> actor : redirige como la cuenta
-
-== cada petición posterior ==
-hook -> manager : end_invalid_delegated_session()
-alt la delegación sigue siendo válida
-  manager --> hook : false
-else revocada, caducada o cuenta no disponible
-  manager -> session : require_logout()
-  manager --> hook : true (la página de acceso explica el motivo)
-end
+A -> page : id, sesskey
+page --> A : A4 ya ha iniciado sesión como otra persona
+page -> mgr : get_delegated_access_error()
+mgr --> A : A1 sin delegación activa
+mgr --> A : A2 cuenta no disponible
+mgr --> A : A3 administrador protegido
+page -> mgr : start_delegated_session()
+mgr -> M : loginas()
+mgr -> caps : apply()
+mgr -> mgr : remember_session(), record_use()
+page --> A : Área personal de la cuenta
 
 @enduml

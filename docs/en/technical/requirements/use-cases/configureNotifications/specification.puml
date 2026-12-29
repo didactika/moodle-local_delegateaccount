@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "configureNotifications" as configureNotifications {
+  state "Policy and recipients" as Policy
+  state "Other settings hidden" as Off
+  state "Writing a message" as Text
+  state "Built-in text used" as BuiltIn
+  state "Texts saved" as Saved
+  state never <<choice>>
+  state known <<choice>>
+  state empty <<choice>>
+  [*] -down[bold]-> Policy : opens Notifications
+  Policy -down[bold]-> never : policy, recipients
+  never -down[dashed]-> Off : [never notify] A1
+  Off -down-> [*]
+  never -down[bold]-> Text : [notify]
+  Text -down[bold]-> known : message, language, subject and text
+  known -left[dashed]-> Text : error: [unknown placeholder] A2
+  known -down[bold]-> empty : [known]
+  empty -left[dashed]-> BuiltIn : [empty text] A3
+  empty -down[bold]-> Saved : [own text]
+  BuiltIn -down-> Saved
+  Saved -down[bold]-> [*]
+}
+
+@enduml

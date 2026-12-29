@@ -19,16 +19,25 @@ Requisitos: [README](../../../requirements/use-cases/createDelegations/README.md
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Página de delegaciones | frontera | Recoge usuarios, cuentas, periodo y modo. |
-| Gestor de delegaciones | control | Valida, aplica los límites e inserta en una transacción. |
-| Política de permisos | control | Comprueba la capacidad de crear. |
-| Notificador | control | Envía los mensajes cuando la transacción se ha confirmado. |
-| Delegación | entidad | El registro guardado. |
+| CreateDelegationsView | frontera | La página que usa el actor. |
+| DelegationController | control | Crea, cambia, revoca y enumera las delegaciones, y decide si se permite un acceso. |
+| SessionPermissionController | control | Guarda los permisos de sesión y los aplica a una sesión. |
+| NotificationController | control | Escribe y envía los mensajes de una delegación. |
+| Límites del sitio | entidad | Los ajustes que acotan las delegaciones del sitio. |
+| Cuenta delegada | entidad | La cuenta que se abre: existe, está activa y, salvo que el sitio lo permita, no es de un administrador del sitio. |
+| Delegación | entidad | El permiso de un usuario autorizado para abrir una cuenta, durante un periodo. |
+| Permiso de sesión | entidad | El permiso de una capacidad dentro de las sesiones delegadas: permitir, prevenir o prohibir. Es de una delegación o de todo el sitio. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `checkPeriod` devuelve el motivo. |
+| A2 | `checkLimits` devuelve el límite. |
+| A3 | `canTakePart` es falso. |
+| A4 | `findCurrent` devuelve todas las parejas. |
+| A5 | `renewDelegation` copia los permisos. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-Omitir los pares que ya existen y las delegaciones de uno mismo es una regla del gestor, no de la pantalla. La notificación se envía después de confirmar, así que un mensaje fallido nunca deshace una delegación.

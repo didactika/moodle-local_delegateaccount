@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "testNotification" as testNotification {
+  state "Language and notification" as Choosing
+  state "None delivered" as Failed
+  state "Two messages to oneself" as Sent
+  state delivered <<choice>>
+  [*] -down[bold]-> Choosing : send a test notification
+  Choosing -right[dotted]-> [*] : cancel A1
+  Choosing -down[bold]-> delivered : language, notification
+  delivered -left[dashed]-> Failed : [none] A2
+  Failed -up-> Choosing
+  delivered -down[bold]-> Sent : [some]
+  Sent -down[bold]-> [*]
+}
+
+@enduml

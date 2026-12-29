@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "changePermissions" as changePermissions {
+  state "Choosing what to do" as Mode
+  state "Copied over what they have" as Merged
+  state "Copied instead of what they have" as Replaced
+  state "Not saved" as Refused
+  state "Second confirmation" as Again
+  state "Applied to all of them" as Applied
+  state safe <<choice>>
+  [*] -down[bold]-> Mode : session permissions of the selection
+  Mode -left[dashed]-> Merged : copy and add A1
+  Mode -down[dashed]-> Replaced : copy and replace A2
+  Mode -down[bold]-> safe : search capabilities and apply
+  safe -left[dashed]-> Refused : error: [Allow, not an administrator] A3
+  safe -down[dashed]-> Again : [lifts a restriction] A4
+  Again -left-> Refused : no
+  Again -down-> Applied : yes
+  safe -down[bold]-> Applied : [safe]
+  Merged -down-> Applied
+  Replaced -down-> Applied
+  Refused -down-> [*]
+  Applied -down[bold]-> [*]
+}
+
+@enduml

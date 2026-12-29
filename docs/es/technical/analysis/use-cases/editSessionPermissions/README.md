@@ -19,15 +19,21 @@ Requisitos: [README](../../../requirements/use-cases/editSessionPermissions/READ
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Editor de permisos | frontera | Muestra y edita las excepciones. |
-| Política de permisos | control | Comprueba `managepermissions`. |
-| Permisos de sesión | control | Valida, guarda y aplica las excepciones. |
-| Permiso de sesión | entidad | Una excepción de una capacidad. |
+| EditSessionPermissionsView | frontera | La página que usa el actor. |
+| SessionPermissionController | control | Guarda los permisos de sesión y los aplica a una sesión. |
+| Permiso de sesión | entidad | El permiso de una capacidad dentro de las sesiones delegadas: permitir, prevenir o prohibir. Es de una delegación o de todo el sitio. |
+| Sesión delegada | entidad | Una sesión abierta con una delegación. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `mayEdit` es falso. |
+| A2 | La vista no envía nada. |
+| A3 | `readPermissions` devuelve los del origen. |
+| A4 | `checkChanges` lo rechaza. |
+| A5 | `findLifted` devuelve las capacidades. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-Las excepciones se aplican a los datos de acceso de la sesión en cada petición, no se incorporan a un rol, así que un cambio llega a las sesiones abiertas desde su página siguiente.

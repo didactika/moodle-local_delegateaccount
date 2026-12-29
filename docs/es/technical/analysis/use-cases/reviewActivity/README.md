@@ -1,13 +1,13 @@
 ---
 id: UC-005
 name: reviewActivity
-title: Revisar la actividad delegada
+title: Revisar la actividad de una delegación
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-005 Revisar la actividad delegada — realización del análisis
+# UC-005 Revisar la actividad de una delegación — realización del análisis
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,15 +19,19 @@ Requisitos: [README](../../../requirements/use-cases/reviewActivity/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Página de actividad | frontera | Recoge los filtros y muestra los eventos. |
-| Gestor de delegaciones | control | Selecciona los eventos de la cuenta en el periodo. |
-| Delegación | entidad | Da el periodo y las cuentas. |
-| Registro de Moodle | entidad | Guarda los eventos. |
+| ReviewActivityView | frontera | La página que usa el actor. |
+| ActivityRecordController | control | Lee la actividad de una delegación del registro de Moodle. |
+| Delegación | entidad | El permiso de un usuario autorizado para abrir una cuenta, durante un periodo. |
+| Registro de actividad | entidad | Un evento del registro de Moodle hecho por el usuario autorizado en la cuenta delegada. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `hasLog` es falso. |
+| A2 | `readEvents` mantiene los límites de la delegación. |
+| A3 | `readEvents` los filtra. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-El plugin lee el registro de Moodle y no escribe ninguno propio para este informe.

@@ -1,14 +1,11 @@
 @startsalt
-{
-  {* Cuentas delegadas | Usuarios autorizados | Actividad }
-  ==
-  Lo que Marta Ruiz hizo como Carmen Vidal
-  --
-  { "Buscar eventos        " | ^Últimos 7 días^ }
+{+
+  <b>Lo que Alex Ejemplo hizo como Sam Muestra
+  {"Buscar eventos   " | ^Fecha^}
   {#
-    Hora | Evento | Componente
-    11 nov 09:12 | Curso visto | Curso
-    11 nov 09:14 | Usuario actualizado | Usuario
+    Fecha | Evento | Dónde | Dirección IP
+    28/12/2026 10:15 | Curso visto | Biología | 192.0.2.10
+    28/12/2026 10:12 | El usuario inició sesión como otro | Sistema | 192.0.2.10
   }
 }
 @endsalt

@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrador" as A
+participant "settings.php" as set
+participant "Moodle" as M
+participant "manager" as mgr
+A -> set : límites; A1 sin fin abierto
+set -> M : comprobar y guardar
+M --> A : A2 no es un número
+M --> A : guardado
+note over mgr : Siguiente delegación
+mgr -> M : get_config()
+mgr -> mgr : límites; A3 administradores permitidos
+
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrator" as actor1
+
+package "Settings" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "SetSiteLimitsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "SiteLimitsController" as SiteLimitsController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "SiteLimits" as SiteLimits
+  }
+}
+
+actor1 -down-> view : 1: limits
+view -down-> SiteLimitsController : 2: setLimits(values)
+SiteLimitsController -down-> SiteLimits : 3: needsEnd(), isProtected()
+SiteLimitsController -down-> SiteLimits : 4: saveLimits()
+
+@enduml

@@ -1,0 +1,35 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Sistema" as A_System
+
+rectangle "local_delegateaccount" {
+  package "Sesiones" {
+    usecase "Verificar una sesión delegada" as UC_verifySession
+  }
+  package "Notificaciones" {
+    usecase "Notificar a las personas de una delegación" as UC_notifyPeople
+  }
+  package "Privacidad" {
+    usecase "Exportar los datos de una persona" as UC_exportUserData
+    usecase "Eliminar los datos de una persona" as UC_deleteUserData
+  }
+  package "Delegaciones" {
+    usecase "Revocar las delegaciones de una cuenta eliminada" as UC_revokeDeletedAccount
+  }
+}
+
+A_System --> UC_verifySession
+A_System --> UC_notifyPeople
+A_System --> UC_exportUserData
+A_System --> UC_deleteUserData
+A_System --> UC_revokeDeletedAccount
+
+legend
+  No dibujados: 14 casos de uso de otros actores
+end legend
+
+@enduml

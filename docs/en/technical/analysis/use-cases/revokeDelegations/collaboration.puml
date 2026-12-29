@@ -1,20 +1,34 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Administrator" as user <<actor>>
-class "Delegations page" as screen <<boundary>>
-class "Delegation manager" as manager <<control>>
-class "Session guard" as guard <<control>>
-class "Notifier" as notifier <<control>>
-class "Delegation" as delegation <<entity>>
+actor "Manager" as actor1
 
-user --> screen : 1: confirms the revocation
-screen --> manager : 2: revoke(delegations)
-manager --> delegation : 3: marks them revoked, in one transaction
-manager --> guard : 4: ends the sessions open through them
-manager --> notifier : 5: notifies
+package "Delegations" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "RevokeDelegationsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DelegationController" as DelegationController
+    control "SessionController" as SessionController
+    control "NotificationController" as NotificationController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "SiteLimits" as SiteLimits
+    entity "Delegation" as Delegation
+    entity "DelegatedSession" as DelegatedSession
+  }
+}
+
+actor1 -down-> view : 1: delegations to revoke
+view -down-> DelegationController : 2: revokeDelegations(delegations)
+DelegationController -down-> SiteLimits : 3: checkLimits(count)
+DelegationController -down-> Delegation : 4: findCurrent(), revoke()
+DelegationController -right-> SessionController : 5: endSessions(delegations)
+SessionController -down-> DelegatedSession : 6: end()
+DelegationController -right-> NotificationController : 7: notifyPeople(revoked)
 
 @enduml

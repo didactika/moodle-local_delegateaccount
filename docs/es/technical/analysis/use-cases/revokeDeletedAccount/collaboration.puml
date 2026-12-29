@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Sistema" as actor1
+
+package "Delegaciones" as pkg {
+  rectangle "Entrada" <<externalLayer>> {
+    boundary "AccountDeleted" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DelegationController" as DelegationController
+    control "SessionController" as SessionController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Delegación" as Delegation
+    entity "Sesión delegada" as DelegatedSession
+  }
+}
+
+actor1 -down-> view : 1: cuenta eliminada
+view -down-> DelegationController : 2: isInstalled(), revokeOf(user)
+DelegationController -down-> Delegation : 3: findOwn(), revoke()
+DelegationController -right-> SessionController : 4: endSessions(delegations)
+SessionController -down-> DelegatedSession : 5: end()
+
+@enduml

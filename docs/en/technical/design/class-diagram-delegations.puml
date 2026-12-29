@@ -1,0 +1,52 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam nodesep 30
+skinparam ranksep 50
+top to bottom direction
+
+abstract class delegation_service {
+  {static} require_permission()
+  {static} validate_page()
+}
+class permission {
+  {static} has()
+  {static} require_action()
+}
+class assign_dynamic_form {
+  validation()
+}
+class bulk_edit_dynamic_form {
+  validation()
+}
+class listing {
+  {static} users()
+  {static} delegations()
+  {static} my_accounts()
+}
+class manager {
+  {static} create_delegations()
+  {static} update_delegations()
+  {static} revoke_delegations()
+  {static} get_delegation_status()
+  {static} get_delegated_access_error()
+}
+class notification_manager {
+  {static} notify()
+  {static} send_test()
+}
+
+delegation_service -down-> permission
+delegation_service -down-> manager
+assign_dynamic_form -down-> manager
+bulk_edit_dynamic_form -down-> manager
+listing -down-> manager
+manager -down-> notification_manager
+
+legend
+  Not drawn: the class of each web service
+end legend
+
+@enduml

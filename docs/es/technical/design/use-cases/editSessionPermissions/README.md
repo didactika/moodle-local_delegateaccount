@@ -19,10 +19,12 @@ Análisis: [README](../../../analysis/use-cases/editSessionPermissions/README.md
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| Funciones web `save_session_permissions` y `update_session_permissions` | servicio | `classes/external/` |
-| `session_capabilities::update`, `replace`, `update_many`, `copy` | servicio | `classes/session_capabilities.php` |
-| `session_capabilities::apply` | servicio | `classes/session_capabilities.php` |
-| Evento `session_permissions_updated` | evento | `classes/event/session_permissions_updated.php` |
+| `permission_editor` | script | `amd/src/permission_editor.js:33` |
+| `get_session_permissions::execute` | servicio web | `classes/external/get_session_permissions.php:62` |
+| `save_session_permissions::execute` | servicio web | `classes/external/save_session_permissions.php:60` |
+| `session_capabilities::update` | método | `classes/session_capabilities.php:182` |
+| `session_capabilities::get_weakened` | método | `classes/session_capabilities.php:320` |
+| `admin_setting_sessioncapabilities` | clase | `classes/admin_setting_sessioncapabilities.php:32` |
 
 ## Secuencia
 
@@ -32,11 +34,11 @@ Análisis: [README](../../../analysis/use-cases/editSessionPermissions/README.md
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `session_capabilities::update(delegationid, changes)` | id de delegación (0 es el sitio), mapa de capacidad a permiso | número de excepciones cambiadas | capacidad desconocida, permiso no válido |
+| `local_delegateaccount_get_session_permissions` | `delegationid` | `capabilities`, `overrides`, `site`, `canedit` | `nopermissions` |
+| `local_delegateaccount_save_session_permissions` | `delegationid`, `changes`, `confirmweaken` | `changed`, `overrides` | `error_cannotallow`, `error_weakensite`, `error_unknowncapability` |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_delegateaccount_caps` | inserción, actualización, borrado |
-| `capabilities` | lectura |
+| `local_delegateaccount_caps` | crear, actualizar, eliminar |

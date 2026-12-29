@@ -19,15 +19,21 @@ Requirements: [README](../../../requirements/use-cases/editSessionPermissions/RE
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Permission editor | boundary | Shows and edits the overrides. |
-| Permission policy | control | Checks `managepermissions`. |
-| Session permissions | control | Validates, stores and applies overrides. |
-| Session permission | entity | One override of one capability. |
+| EditSessionPermissionsView | boundary | The page that the actor uses. |
+| SessionPermissionController | control | Keeps the session permissions and applies them to a session. |
+| SessionPermission | entity | The permission of one capability inside delegated sessions: allow, prevent or prohibit. It belongs to one delegation or to the whole site. |
+| DelegatedSession | entity | A session opened through a delegation. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `mayEdit` is false. |
+| A2 | The view sends nothing. |
+| A3 | `readPermissions` returns those of the source. |
+| A4 | `checkChanges` refuses it. |
+| A5 | `findLifted` returns the capabilities. |
 
 ## Collaboration
 
 ![Collaboration](./collaboration.svg)
-
-## Notes
-
-Overrides are applied to the access data of the session on every request, not baked into a role, so a change reaches open sessions from their next page.

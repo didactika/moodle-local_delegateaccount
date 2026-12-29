@@ -1,0 +1,33 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Sesiones" {
+  rectangle "Frontera" <<viewLayer>> {
+    boundary OpenDelegatedAccountView
+    boundary FindAccountsView
+    boundary MoodleRequest
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SessionController
+    control DelegationController
+    control SessionPermissionController
+  }
+}
+
+OpenDelegatedAccountView --> SessionController
+SessionController --> DelegationController
+SessionController --> SessionPermissionController
+FindAccountsView --> SessionController
+FindAccountsView --> DelegationController
+MoodleRequest --> SessionController
+MoodleRequest --> SessionPermissionController
+
+legend
+  Sin dibujar: las entidades
+end legend
+
+@enduml

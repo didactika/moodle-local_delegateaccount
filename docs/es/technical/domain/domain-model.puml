@@ -1,48 +1,61 @@
 @startuml
 !theme plain
+skinparam linetype polyline
 hide empty members
 hide circle
-skinparam linetype polyline
-skinparam nodesep 60
-skinparam ranksep 70
+skinparam nodesep 70
+skinparam ranksep 60
 top to bottom direction
 
-package "Nivel 1 - Núcleo" <<level1>> {
-  class Delegation {
+package "Nivel 1 - Núcleo\n " <<level1>> {
+  class "Delegación" as Delegation {
     realuserid
     delegateduserid
     timestart
     timeend
     timerevoked
     notificationmode
+    timelastused
   }
 }
-
-package "Nivel 2 - Estructural" <<level2>> {
-  class AuthorisedUser
-  class DelegatedAccount
-  class SessionPermission {
+package "Nivel 2 - Estructurales\n " <<level2>> {
+  class "Usuario autorizado" as AuthorisedUser
+  class "Cuenta delegada" as DelegatedAccount
+  class "Permiso de sesión" as SessionPermission {
+    delegationid
     capability
     permission
   }
 }
-
-package "Nivel 3 - Detalle" <<level3>> {
-  class DelegatedSession
-  class Notification
+package "Nivel 3 - Detalle\n " <<level3>> {
+  class "Sesión delegada" as DelegatedSession {
+    delegationid
+    sid
+    timecreated
+  }
+  class "Notificación" as Notification
+}
+package "Nivel 4 - Apoyo\n " <<level4>> {
+  class "Límites del sitio" as SiteLimits {
+    maxdelegationsperuser
+    allowopenended
+    maximumdurationdays
+    maxbulkoperations
+    protectprivilegedtargets
+    usermenulimit
+  }
+  class "Registro de actividad" as ActivityRecord
 }
 
-package "Nivel 4 - Soporte" <<level4>> {
-  class SiteLimits
-  class ActivityRecord
-}
-
-AuthorisedUser "1" -down- "0..*" Delegation : tiene
-DelegatedAccount "1" -down- "0..*" Delegation : se abre por
-Delegation "1" o-down- "0..*" SessionPermission : restringe o amplía
-Delegation "1" o-down- "0..*" DelegatedSession : se usa en
-Delegation "1" o-down- "0..*" Notification : anuncia
+Delegation "0..*" -down- "1" AuthorisedUser : autoriza
+Delegation "0..*" -down- "1" DelegatedAccount : abre
+Delegation "1" *-down- "0..*" SessionPermission : establece
+AuthorisedUser "0..*" -down- "0..*" Notification : recibe
+DelegatedAccount "1" -down- "0..*" DelegatedSession : se usa en
+SessionPermission "0..*" -down- "0..*" DelegatedSession : se aplica a
 DelegatedSession "1" -down- "0..*" ActivityRecord : deja
-SiteLimits ..> Delegation : acota
+SiteLimits "1" .up.> "0..*" Delegation : acota
+Notification -[hidden]right- DelegatedSession
+Notification -[hidden]down- SiteLimits
 
 @enduml

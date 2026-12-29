@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Privacidad" {
+  rectangle "Frontera" <<viewLayer>> {
+    boundary PrivacyExport
+    boundary PrivacyDeletion
+  }
+  rectangle "Control" <<controlLayer>> {
+    control DelegationController
+    control SessionController
+    control SessionPermissionController
+  }
+}
+
+PrivacyExport --> DelegationController
+DelegationController --> SessionController
+DelegationController --> SessionPermissionController
+PrivacyDeletion --> DelegationController
+
+legend
+  Sin dibujar: las entidades
+end legend
+
+@enduml

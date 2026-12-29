@@ -2,32 +2,22 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Administrador" as actor
-participant "Editor de permisos" as js
-participant "external save_session_permissions" as service
+actor "Administrador" as A
+participant "editor" as ed
+participant "save_session_permissions" as ws
 participant "session_capabilities" as caps
-database "local_delegateaccount_caps" as table
-
-actor -> js : establece capacidades y guarda
-js -> service : save_session_permissions(delegación, cambios)
-service -> service : exige managepermissions
-opt los cambios levantan una restricción del sitio
-  service --> js : error_weakensite
-  js -> actor : pide una segunda confirmación
-  js -> service : save_session_permissions(..., confirmweaken)
-end
-service -> caps : update(delegación, cambios)
-caps -> caps : validate_changes
-caps -> table : escribe las excepciones
-caps -> caps : lanza session_permissions_updated
-caps --> service : cuántas cambiaron
-service --> js : resultado
-js --> actor : guardado
-
-note over caps
-  Las sesiones abiertas vuelven a leer las
-  excepciones en su siguiente petición (apply()).
-end note
+A -> ed : abrir; A1 solo a la vista
+A -> ed : permiso, A2 descartar, A3 copiar
+ed -> ws : execute(delegationid, changes)
+ws -> ws : changes_to_map()
+ws --> A : A4 solo los administradores permiten
+ws -> caps : get_weakened()
+ws --> A : A5 confirmar que se levantan restricciones
+A -> ws : confirmweaken
+ws -> caps : update()
+caps -> caps : write(), purge(), trigger()
+ws --> A : guardado
 
 @enduml

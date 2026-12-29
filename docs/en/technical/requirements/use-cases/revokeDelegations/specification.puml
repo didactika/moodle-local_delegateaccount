@@ -2,25 +2,27 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "revokeDelegations" as revokeDelegations {
-  state " " as List
-  state " " as Confirming
-  state " " as Revoking
-  state " " as Done
-
-  [*] --> List : Administrator opens the delegations
-  List --> Confirming : Administrator chooses Revoke on one or many
-  Confirming --> List : Administrator cancels
-  Confirming --> Revoking : Administrator confirms
-  Revoking --> List : System refuses, for instance when the bulk limit is exceeded
-  Revoking --> Done : System marks them revoked, keeps them as history and ends their open sessions
-  Done --> [*] : System notifies the people involved and shows how many were revoked
-
-  note on link
-    Administrator: confirms
-    System: revokes, ends sessions, notifies
-  end note
+  state "Delegations chosen" as Chosen
+  state "Revoke them?" as Asking
+  state "The revoked one is left out" as Skipped
+  state "Revoked, sessions ended" as Revoked
+  state many <<choice>>
+  state open <<choice>>
+  [*] -down[bold]-> Chosen
+  Chosen -down[bold]-> Asking : selects Revoke
+  Asking -left[dashed]-> Chosen : cancels A1
+  Asking -down[bold]-> many : confirms
+  many -left[dashed]-> Chosen : error: [over the limit] A2
+  many -down[bold]-> open : [within]
+  open -down[dashed]-> Skipped : [already revoked] A3
+  Skipped -right-> Revoked : the others
+  open -down[bold]-> Revoked : [current] / notify
+  Revoked -down[bold]-> [*]
 }
 
 @enduml

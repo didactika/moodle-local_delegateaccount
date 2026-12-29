@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Gestor" as actor1
+
+package "Delegaciones" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "EditDelegationsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DelegationController" as DelegationController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Límites del sitio" as SiteLimits
+    entity "Delegación" as Delegation
+  }
+}
+
+actor1 -down-> view : 1: periodo nuevo
+view -down-> DelegationController : 2: updateDelegations(delegations, period)
+DelegationController -down-> SiteLimits : 3: checkPeriod(), checkLimits()
+DelegationController -down-> Delegation : 4: findCurrent()
+DelegationController -down-> Delegation : 5: setPeriod(start, end)
+
+@enduml

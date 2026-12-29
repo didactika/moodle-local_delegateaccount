@@ -19,16 +19,20 @@ Diseño: [README](../../../design/use-cases/openDelegatedAccount/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `manager::get_delegated_access_error` | servicio | `classes/manager.php` | sí |
-| `manager::start_delegated_session` | servicio | `classes/manager.php` | sí |
-| `manager::end_invalid_delegated_session` | servicio | `classes/manager.php` | sí |
-| `after_config::execute` | hook | `classes/hook/after_config.php` | sí |
-| Entrada del menú de usuario | hook | `classes/hook/extend_user_menu.php` | sí |
+| `pages/loginas.php` | página | `pages/loginas.php:29` | sí |
+| `before_top_of_body::execute` | método | `classes/hook/before_top_of_body.php:35` | sí |
+| `extend_user_menu::execute` | método | `classes/hook/extend_user_menu.php:35` | sí |
+| `manager::get_delegated_access_error` | método | `classes/manager.php:325` | sí |
+| `manager::start_delegated_session` | método | `classes/manager.php:367` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| El acceso se rechaza para destinos no disponibles, administradores e invitado | A2, A3, RN-003, RN-004 | `tests/delegated_session_test.php` |
-| El menú de usuario ofrece las cuentas | flujo principal | `tests/extend_user_menu_test.php` |
-| Recorrido Behat de una persona autorizada | flujo principal | `tests/behat/delegated_accounts.feature` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| An authorised user opens a delegated account from the user menu | flujo principal | `tests/behat/delegated_accounts.feature:36` | pasa |
+| access_is_allowed_for_valid_delegation | flujo principal, RN-003 | `tests/delegated_session_test.php:66` | pasa |
+| access_is_refused_for_unavailable_targets | A2 | `tests/delegated_session_test.php:88` | pasa |
+| access_is_refused_when_target_becomes_site_admin | A3 | `tests/delegated_session_test.php:73` | pasa |
+| real_user_enters_the_courses_of_the_account | RN-026 | `tests/session_capabilities_test.php:357` | pasa |
+| record_use | RN-027 | `tests/delegated_session_test.php:366` | pasa |
+| Sin prueba automática | A1, A4 |  | sin ejecutar |

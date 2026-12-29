@@ -22,7 +22,7 @@ El estado se calcula a partir de las fechas, no se guarda.
 | Caducada | La fecha de fin ha pasado |
 | Revocada | Alguien la ha terminado. Las delegaciones revocadas se conservan |
 
-Para volver a dar acceso cuando una delegación caduca, [créela de nuevo](page:guides/managers/create-delegations) o [edite su periodo](page:guides/managers/edit-delegation-period). La nueva delegación conserva los permisos de sesión de la que sustituye, y la antigua queda en el historial como caducada.
+Para volver a dar acceso cuando una delegación caduca, [créala de nuevo](page:guides/managers/create-delegations) o [edita su periodo](page:guides/managers/edit-delegation-period). La nueva delegación conserva los permisos de sesión de la que sustituye, y la antigua queda en el historial como caducada.
 
 ## Cuándo termina una sesión delegada
 

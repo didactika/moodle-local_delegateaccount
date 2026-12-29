@@ -2,26 +2,30 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
 
 state "openDelegatedAccount" as openDelegatedAccount {
-  state " " as Menu
-  state " " as Checking
-  state " " as Working
-  state " " as Ended
-
-  [*] --> Menu
-  Menu --> Checking : El usuario autorizado elige una cuenta
-  Checking --> Menu : El sistema lo rechaza y dice por qué
-  Checking --> Working : El sistema abre la cuenta con Entrar como y aplica los permisos de sesión
-  Working --> Working : El sistema verifica la delegación en cada petición
-  Working --> Ended : El usuario autorizado cierra sesión
-  Working --> Ended : El sistema cierra una sesión que ya no es válida
-  Ended --> [*]
-
-  note on link
-    Usuario autorizado: elige una cuenta
-    Sistema: comprueba el derecho de uso, la delegación y el estado de la cuenta
-  end note
+  state "Menú de cuentas delegadas" as Menu
+  state "Cuenta propia, con el motivo" as Own
+  state "Trabajando en la cuenta delegada" as Session
+  state inside <<choice>>
+  state access <<choice>>
+  state account <<choice>>
+  state admin <<choice>>
+  [*] -down[bold]-> Menu : abre el menú de usuario
+  Menu -down[bold]-> inside : elige una cuenta
+  inside -left[dashed]-> Own : error: [ya como otra persona] A4
+  inside -down[bold]-> access : [cuenta propia]
+  access -left[dashed]-> Own : error: [no activa o sin permiso] A1
+  access -down[bold]-> account : [activa]
+  account -left[dashed]-> Own : error: [no disponible] A2
+  account -down[bold]-> admin : [disponible]
+  admin -left[dashed]-> Own : error: [administrador protegido] A3
+  admin -down[bold]-> Session : [permitido] / inicia la sesión, registra el uso
+  Session -down[bold]-> [*] : cierra la sesión
+  Own -down-> [*]
 }
 
 @enduml

@@ -2,23 +2,27 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
 
 state "reviewActivity" as reviewActivity {
-  state " " as Filters
-  state " " as Reading
-  state " " as Results
-
-  [*] --> Filters : Administrator opens the activity of a delegation
-  Filters --> Reading : Administrator types words or chooses a period
-  Reading --> Filters : System explains that there is no log to read
-  Reading --> Results : System reads the events of the delegation
-  Results --> Filters : Administrator changes the filters
-  Results --> [*] : Administrator leaves the report
-
-  note on link
-    Administrator: filters
-    System: selects the events of the delegation
-  end note
+  state "No log to read" as NoLog
+  state "Events of the delegation" as Report
+  state "Without the anonymous ones" as Named
+  state "No activity" as Empty
+  state log <<choice>>
+  state found <<choice>>
+  [*] -down[bold]-> log : opens the activity
+  log -left[dashed]-> NoLog : [no log] A1
+  NoLog -down-> [*]
+  log -down[bold]-> Report : [log enabled]
+  log -right[dashed]-> Named : [may not see anonymous events] A3
+  Named -down-> Report
+  Report -down[bold]-> found : search events or date
+  found -left[dashed]-> Empty : [outside the period] A2
+  Empty -up-> Report
+  found -down[bold]-> [*] : [events listed]
 }
 
 @enduml

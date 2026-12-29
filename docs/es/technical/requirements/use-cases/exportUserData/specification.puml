@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "exportUserData" as exportUserData {
+  state "Leyendo las delegaciones de la persona" as Reading
+  state "Nada del plugin" as Nothing
+  state "Fechas de las sesiones abiertas" as Times
+  state "Escribiendo los permisos" as Permissions
+  state "Datos en la exportación" as Written
+  state "Solo los que cambió" as Mine
+  state part <<choice>>
+  [*] -down[bold]-> part : solicitud de datos
+  part -left[dashed]-> Nothing : [sin papel] A1
+  Nothing -down-> [*]
+  part -down[bold]-> Reading : [algún papel]
+  Reading -right[dashed]-> Times : [sesiones abiertas] A2
+  Times -down-> Permissions
+  Reading -down[bold]-> Permissions
+  Permissions -left[dashed]-> Mine : [de otras personas] A3
+  Mine -down-> Written
+  Permissions -down[bold]-> Written : [de la persona]
+  Written -down[bold]-> [*]
+}
+
+@enduml

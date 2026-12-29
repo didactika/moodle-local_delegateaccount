@@ -9,14 +9,14 @@ order: 84
 | 4.5 a 5.2 | `MOODLE_405_STABLE` | `X.Y.Z-m405` |
 | 5.3 | `main` | `X.Y.Z-m503` |
 
-La versión de PHP es la que requiera su Moodle.
+La versión de PHP es la que requiera tu Moodle.
 
 ## Pasar a Moodle 5.3
 
-1. Actualice Moodle siguiendo sus notas de actualización.
-2. Sustituya el plugin por una release `-m503` en `public/local/delegateaccount`.
-3. Ejecute la actualización.
+1. Actualiza Moodle siguiendo sus notas de actualización.
+2. Sustituye el plugin por una release `-m503` en `public/local/delegateaccount`.
+3. Ejecuta la actualización.
 
-Sus delegaciones y ajustes se conservan.
+Tus delegaciones y ajustes se conservan.
 
 Las pantallas de la línea 5.3 están hechas con React; las funciones son las mismas en ambas líneas.

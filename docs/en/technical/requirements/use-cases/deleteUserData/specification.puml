@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "deleteUserData" as deleteUserData {
+  state "Ending the open sessions" as Ending
+  state "Deleting delegations and permissions" as Deleting
+  state "Others without the name of the person" as Anonymous
+  state "Only in those of others" as Others
+  state "Not a user context" as Ignored
+  state context <<choice>>
+  state own <<choice>>
+  [*] -down[bold]-> context : deletion approved
+  context -left[dashed]-> Ignored : [another context] A1
+  Ignored -down-> [*]
+  context -down[bold]-> own : [of a user]
+  own -left[dashed]-> Others : [none of their own] A2
+  Others -down-> Anonymous
+  own -down[bold]-> Ending : [some]
+  Ending -down[bold]-> Deleting
+  Deleting -down[bold]-> Anonymous
+  Anonymous -down[bold]-> [*]
+}
+
+@enduml

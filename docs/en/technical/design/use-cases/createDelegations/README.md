@@ -19,11 +19,12 @@ Analysis: [README](../../../analysis/use-cases/createDelegations/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `create_delegations` external function | service | `classes/external/create_delegations.php` |
-| `manager::create_delegations` | service | `classes/manager.php` |
-| `manager::validate_users`, `validate_period`, `validate_delegation_limit` | validation | `classes/manager.php` |
-| `notification_manager::notify` | service | `classes/notification_manager.php` |
-| `delegation_created` event | event | `classes/event/delegation_created.php` |
+| `create` | script | `amd/src/create.js:32` |
+| `assign_dynamic_form::validation` | method | `classes/form/assign_dynamic_form.php:100` |
+| `assign_dynamic_form::process_dynamic_submission` | method | `classes/form/assign_dynamic_form.php:164` |
+| `manager::create_delegations` | method | `classes/manager.php:516` |
+| `get_authorised_user_options::execute` | web service | `classes/external/get_authorised_user_options.php:54` |
+| `get_delegated_account_options::execute` | web service | `classes/external/get_delegated_account_options.php:54` |
 
 ## Sequence
 
@@ -33,12 +34,11 @@ Analysis: [README](../../../analysis/use-cases/createDelegations/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `create_delegations(realuserids, delegateduserids, options)` | user ids, `timestart`, `timeend`, `notificationmode` | number of delegations created | invalid period, invalid users, bulk limit, limit per person |
+| `local_delegateaccount_create_delegations` | `realuserids`, `delegateduserids`, `timestart`, `timeend`, `notificationmode` | one result for each pair | `error_invalidperiod`, `error_maxbulkoperations`, `error_maxdelegations`, `error_ineligibleuser`, `error_privilegedtarget` |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_delegateaccount` | insert |
-| `user` | read |
-| `logstore_standard_log` | insert (one event per delegation) |
+| `local_delegateaccount` | create; close the expired one |
+| `local_delegateaccount_caps` | create the copy |

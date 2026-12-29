@@ -40,4 +40,4 @@ order: 80
 
 ## Permisos de sesión
 
-Las capacidades de todas las sesiones delegadas. Consulte [Restringir todas las sesiones delegadas](page:guides/administrators/restrict-delegated-sessions).
+Las capacidades de todas las sesiones delegadas. Consulta [Restringir todas las sesiones delegadas](page:guides/administrators/restrict-delegated-sessions).

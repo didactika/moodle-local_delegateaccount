@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Sistema" as actor1
+
+package "Privacidad" as pkg {
+  rectangle "Entrada" <<externalLayer>> {
+    boundary "PrivacyExport" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DelegationController" as DelegationController
+    control "SessionController" as SessionController
+    control "SessionPermissionController" as SessionPermissionController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Delegación" as Delegation
+    entity "Sesión delegada" as DelegatedSession
+    entity "Permiso de sesión" as SessionPermission
+  }
+}
+
+actor1 -down-> view : 1: persona
+view -down-> DelegationController : 2: exportData(user)
+DelegationController -down-> Delegation : 3: findRoles(user)
+DelegationController -right-> SessionController : 4: readSessionTimes(delegations)
+SessionController -down-> DelegatedSession : 5: readTimes()
+DelegationController -right-> SessionPermissionController : 6: exportPermissions(user)
+SessionPermissionController -down-> SessionPermission : 7: readPermissions()
+
+@enduml

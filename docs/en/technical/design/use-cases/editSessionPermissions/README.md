@@ -19,10 +19,12 @@ Analysis: [README](../../../analysis/use-cases/editSessionPermissions/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `save_session_permissions` and `update_session_permissions` external functions | service | `classes/external/` |
-| `session_capabilities::update`, `replace`, `update_many`, `copy` | service | `classes/session_capabilities.php` |
-| `session_capabilities::apply` | service | `classes/session_capabilities.php` |
-| `session_permissions_updated` event | event | `classes/event/session_permissions_updated.php` |
+| `permission_editor` | script | `amd/src/permission_editor.js:33` |
+| `get_session_permissions::execute` | web service | `classes/external/get_session_permissions.php:62` |
+| `save_session_permissions::execute` | web service | `classes/external/save_session_permissions.php:60` |
+| `session_capabilities::update` | method | `classes/session_capabilities.php:182` |
+| `session_capabilities::get_weakened` | method | `classes/session_capabilities.php:320` |
+| `admin_setting_sessioncapabilities` | class | `classes/admin_setting_sessioncapabilities.php:32` |
 
 ## Sequence
 
@@ -32,11 +34,11 @@ Analysis: [README](../../../analysis/use-cases/editSessionPermissions/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `session_capabilities::update(delegationid, changes)` | delegation id (0 is the site), capability to permission map | number of overrides changed | unknown capability, invalid permission |
+| `local_delegateaccount_get_session_permissions` | `delegationid` | `capabilities`, `overrides`, `site`, `canedit` | `nopermissions` |
+| `local_delegateaccount_save_session_permissions` | `delegationid`, `changes`, `confirmweaken` | `changed`, `overrides` | `error_cannotallow`, `error_weakensite`, `error_unknowncapability` |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_delegateaccount_caps` | insert, update, delete |
-| `capabilities` | read |
+| `local_delegateaccount_caps` | create, update, delete |

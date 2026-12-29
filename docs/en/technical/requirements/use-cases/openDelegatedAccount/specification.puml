@@ -2,26 +2,30 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
 
 state "openDelegatedAccount" as openDelegatedAccount {
-  state " " as Menu
-  state " " as Checking
-  state " " as Working
-  state " " as Ended
-
-  [*] --> Menu
-  Menu --> Checking : Authorised user chooses an account
-  Checking --> Menu : System refuses and says why
-  Checking --> Working : System starts login-as and applies the session permissions
-  Working --> Working : System verifies the delegation on every request
-  Working --> Ended : Authorised user logs out
-  Working --> Ended : System ends a session that is no longer valid
-  Ended --> [*]
-
-  note on link
-    Authorised user: chooses an account
-    System: checks use right, delegation, state of the account
-  end note
+  state "Menu of delegated accounts" as Menu
+  state "Own account, with the reason" as Own
+  state "Working in the delegated account" as Session
+  state inside <<choice>>
+  state access <<choice>>
+  state account <<choice>>
+  state admin <<choice>>
+  [*] -down[bold]-> Menu : opens the user menu
+  Menu -down[bold]-> inside : chooses an account
+  inside -left[dashed]-> Own : error: [already as someone else] A4
+  inside -down[bold]-> access : [own account]
+  access -left[dashed]-> Own : error: [not active or no permission] A1
+  access -down[bold]-> account : [active]
+  account -left[dashed]-> Own : error: [not available] A2
+  account -down[bold]-> admin : [available]
+  admin -left[dashed]-> Own : error: [protected administrator] A3
+  admin -down[bold]-> Session : [allowed] / start the session, record the use
+  Session -down[bold]-> [*] : logs out
+  Own -down-> [*]
 }
 
 @enduml

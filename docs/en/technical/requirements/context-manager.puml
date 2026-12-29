@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 70
+skinparam ranksep 45
+top to bottom direction
+title Context - Manager
+
+state "DELEGATIONS_LISTED" as DELEGATIONS_LISTED
+state "DELEGATION_SAVED" as DELEGATION_SAVED
+state "DELEGATION_OPEN" as DELEGATION_OPEN
+state "ACTIVITY_OPEN" as ACTIVITY_OPEN
+state "DELEGATION_REVOKED" as DELEGATION_REVOKED
+
+[*] -down-> DELEGATIONS_LISTED : findDelegations
+DELEGATIONS_LISTED -down-> DELEGATION_SAVED : createDelegations
+DELEGATIONS_LISTED -right-> DELEGATION_OPEN : openDelegation
+DELEGATION_OPEN -down-> ACTIVITY_OPEN : reviewActivity
+DELEGATION_OPEN -down-> DELEGATION_SAVED : editDelegations
+DELEGATION_SAVED -down-> DELEGATION_REVOKED : revokeDelegations
+DELEGATION_REVOKED -down-> [*]
+ACTIVITY_OPEN -down-> [*]
+
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 120
+skinparam ranksep 45
+top to bottom direction
+
+state "editDelegations" as editDelegations {
+  state "Cambiando el periodo" as Period
+  state "Contada en el límite de la persona" as Counted
+  state "Ninguna delegación cambiada" as Untouched
+  state "Periodo nuevo en todas" as Updated
+  state valid <<choice>>
+  state current <<choice>>
+  state again <<choice>>
+  [*] -down[bold]-> Period : editar periodo, o editar las seleccionadas
+  Period -down[bold]-> valid : guarda inicio del acceso, fin del acceso y notificar a los usuarios afectados
+  valid -right[dashed]-> Period : error: [no válido] A1
+  valid -down[bold]-> current : [permitido]
+  current -left[dashed]-> Untouched : error: [una no está vigente] A2
+  Untouched -down-> [*]
+  current -down[bold]-> again : [todas vigentes]
+  again -right[dashed]-> Counted : [había caducado] A3
+  Counted -down-> Updated : dentro del límite
+  again -down[bold]-> Updated : [aún en plazo]
+  Updated -down[bold]-> [*]
+}
+
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrador" as A_Administrator
+
+rectangle "local_delegateaccount" {
+  package "Permisos" {
+    usecase "Editar los permisos de sesión" as UC_editSessionPermissions
+    usecase "Cambiar los permisos de varias delegaciones" as UC_changePermissions
+  }
+}
+
+A_Administrator --> UC_editSessionPermissions
+A_Administrator --> UC_changePermissions
+
+legend
+  No dibujados: 17 casos de uso de otros paquetes
+end legend
+
+@enduml

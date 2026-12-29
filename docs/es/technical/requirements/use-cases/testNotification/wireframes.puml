@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Enviar una notificación de prueba
+  {
+    Idioma | ^Español^
+    Notificación | ^Acceso concedido^
+  }
+  {[Enviar una notificación de prueba] | [Cancelar]}
+}
+@endsalt

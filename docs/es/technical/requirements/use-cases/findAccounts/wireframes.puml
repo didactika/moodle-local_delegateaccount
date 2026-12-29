@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Mis cuentas delegadas
+  {"Buscar cuentas   "}
+  {#
+    Sam Muestra | Termina el 15 de enero | [Abrir cuenta]
+    Robin Doe | Sin fecha de fin | [Abrir cuenta]
+  }
+}
+@endsalt

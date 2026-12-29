@@ -1,0 +1,33 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Gestor" as A_Manager
+
+rectangle "local_delegateaccount" {
+  package "Delegaciones" {
+    usecase "Crear delegaciones" as UC_createDelegations
+    usecase "Revocar delegaciones" as UC_revokeDelegations
+    usecase "Editar el periodo de delegaciones" as UC_editDelegations
+    usecase "Buscar personas y delegaciones" as UC_findDelegations
+  }
+  package "Auditoría" {
+    usecase "Revisar la actividad de una delegación" as UC_reviewActivity
+    usecase "Abrir una delegación" as UC_openDelegation
+  }
+}
+
+A_Manager --> UC_createDelegations
+A_Manager --> UC_revokeDelegations
+A_Manager --> UC_reviewActivity
+A_Manager --> UC_editDelegations
+A_Manager --> UC_findDelegations
+A_Manager --> UC_openDelegation
+
+legend
+  No dibujados: 13 casos de uso de otros actores
+end legend
+
+@enduml

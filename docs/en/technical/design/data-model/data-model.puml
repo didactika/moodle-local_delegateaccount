@@ -1,60 +1,62 @@
 @startuml
 !theme plain
-hide circle
 skinparam linetype polyline
+hide empty members
+hide circle
+skinparam nodesep 30
+skinparam ranksep 60
 top to bottom direction
 
-entity "user (Moodle)" as user {
-  * id : int <<PK>>
-}
-
-entity "local_delegateaccount" as delegation {
+entity "local_delegateaccount" as d {
   * id : int <<PK>>
   --
   * realuserid : int <<FK>>
   * delegateduserid : int <<FK>>
+  * timecreated : int
   * usercreated : int <<FK>>
-  timecreated : int
-  timestart : int
-  timeend : int
-  timemodified : int
-  usermodified : int
-  timerevoked : int
-  userrevoked : int
-  activekey : int
-  notificationmode : char(10)
-  timenotified : int
-  timelastused : int
+  * timestart : int
+  * timeend : int
+  * timemodified : int
+  * usermodified : int
+  * timerevoked : int
+  * userrevoked : int
+  * activekey : int
+  * notificationmode : char(10)
+  * timenotified : int
+  * timelastused : int
 }
-
-entity "local_delegateaccount_caps" as caps {
+entity "local_delegateaccount_caps" as c {
   * id : int <<PK>>
   --
-  delegationid : int
-  capability : char(255)
-  permission : int
-  timemodified : int
+  * delegationid : int
+  * capability : char(255)
+  * permission : int
+  * timemodified : int
   * usermodified : int <<FK>>
 }
-
-entity "local_delegateaccount_sess" as sess {
+entity "local_delegateaccount_sess" as s {
   * id : int <<PK>>
   --
   * delegationid : int <<FK>>
-  sid : char(128)
-  timecreated : int
+  * sid : char(128)
+  * timecreated : int
+}
+entity "user (of Moodle)" as u {
+  * id : int <<PK>>
 }
 
-user ||--o{ delegation : realuserid
-user ||--o{ delegation : delegateduserid
-user ||--o{ delegation : usercreated
-user ||--o{ caps : usermodified
-delegation ||--o{ caps : delegationid (0 = the site)
-delegation ||--o{ sess : delegationid
+u ||-down-o{ d : opens or is opened by
+d |o-down-o{ c : sets
+d ||-down-o{ s : opens
 
-note bottom of delegation
+note right of d
   Unique: realuserid, delegateduserid, activekey
-  (one current record per pair, the others kept as history)
+  activekey 0: the current delegation of the pair
+  timeend 0: no end
+end note
+note bottom of c
+  Unique: delegationid, capability
+  delegationid 0: the whole site
 end note
 
 @enduml

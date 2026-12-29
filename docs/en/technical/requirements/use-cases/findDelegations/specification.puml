@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "findDelegations" as findDelegations {
+  state "Tab with its first page" as Tab
+  state "How to give the permission" as Help
+  state "Delegations of one person" as Person
+  state "No results" as NoRows
+  state "Matching rows" as Rows
+  state role <<choice>>
+  state match <<choice>>
+  [*] -down[bold]-> role : opens Delegated accounts
+  role -left[dashed]-> Help : [no role has it] A1
+  Help -up-> role : gives it
+  role -down[bold]-> Tab : [a role has it]
+  Tab -right[dashed]-> Person : opens a person A3
+  Tab -down[bold]-> match : search people and accounts, status
+  Person -down-> match : search, status
+  match -left[dashed]-> NoRows : [none] A2
+  NoRows -up-> Tab : clears the filters
+  match -down[bold]-> Rows : [some]
+  Rows -down[bold]-> [*]
+}
+
+@enduml

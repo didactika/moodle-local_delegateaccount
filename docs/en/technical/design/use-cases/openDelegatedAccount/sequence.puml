@@ -2,31 +2,23 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Authorised user" as actor
-participant "pages/loginas.php" as page
-participant "manager" as manager
-participant "Moodle session" as session
+actor "Authorised user" as A
+participant "loginas.php" as page
+participant "manager" as mgr
+participant "Moodle" as M
 participant "session_capabilities" as caps
-participant "hook after_config" as hook
-
-actor -> page : choose an account
-page -> manager : get_delegated_access_error(real, target)
-manager --> page : null (allowed)
-page -> manager : start_delegated_session(target)
-manager -> session : loginas(target)
-manager -> caps : apply()
-caps --> manager : overrides applied
-manager --> page : done
-page --> actor : redirect as the account
-
-== every later request ==
-hook -> manager : end_invalid_delegated_session()
-alt delegation still valid
-  manager --> hook : false
-else revoked, expired or account unavailable
-  manager -> session : require_logout()
-  manager --> hook : true (login page explains why)
-end
+A -> page : id, sesskey
+page --> A : A4 already logged in as another person
+page -> mgr : get_delegated_access_error()
+mgr --> A : A1 no active delegation
+mgr --> A : A2 account not available
+mgr --> A : A3 protected administrator
+page -> mgr : start_delegated_session()
+mgr -> M : loginas()
+mgr -> caps : apply()
+mgr -> mgr : remember_session(), record_use()
+page --> A : Dashboard of the account
 
 @enduml

@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Mensajes
+  {
+    Mensaje | ^Acceso concedido: al usuario autorizado^
+    Idioma | ^Español^
+    Asunto | "Puedes usar una cuenta"
+    Texto | "Hola..."
+  }
+  [Guardar cambios]
+}
+@endsalt

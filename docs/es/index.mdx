@@ -1,0 +1,48 @@
+---
+title: Cuentas delegadas
+summary: Permite que personas elegidas accedan como otras cuentas, solo cuando y durante el tiempo que lo permitas.
+order: 1
+---
+
+Delegar cuenta (`local_delegateaccount`) es un plugin local de Moodle que da a personas concretas acceso a cuentas concretas. Un gestor o un administrador decide quién puede actuar como quién y durante qué periodo. La persona abre entonces la cuenta desde su menú de usuario mediante la función **Entrar como** de Moodle, y todo lo que hace queda registrado en el registro del sitio con ambos nombres.
+
+![La página Cuentas delegadas con los usuarios autorizados, las cuentas que usa cada uno y el próximo cambio](asset:es/manage-accounts.png)
+
+> [!IMPORTANT]
+> Solo los administradores del sitio pueden usar cuentas delegadas hasta que se dé el permiso a otras personas. Consulta [Dar permiso a las personas](page:getting-started/give-permission).
+
+## Encuentra tu camino
+
+Elige la ruta que corresponda a lo que quieres hacer. Cada una enumera las páginas que debes leer, en orden.
+
+<div class="d-paths">
+<Path title="Administro el sitio" icon="admin-panel-settings-rounded" time="20 min" goal="Instalar el plugin, dar permiso a las personas y ajustar sus límites y notificaciones." pages={['getting-started/installation', 'getting-started/give-permission', 'guides/administrators/set-delegation-limits', 'guides/administrators/set-up-notifications', 'guides/administrators/restrict-delegated-sessions']} />
+<Path title="Gestiono delegaciones" icon="manage-accounts-rounded" time="15 min" goal="Crear, encontrar, cambiar y revocar delegaciones, y revisar lo que se hizo mediante ellas." pages={['getting-started/first-delegation', 'guides/managers/create-delegations', 'guides/managers/find-delegations', 'guides/managers/edit-delegation-period', 'guides/managers/revoke-delegations', 'guides/managers/review-activity']} />
+<Path title="Trabajo en la cuenta de otra persona" icon="school-rounded" time="5 min" goal="Abrir una cuenta que te han delegado, trabajar en ella y salir." pages={['guides/teachers/use-a-delegated-account', 'concepts/how-access-is-decided']} />
+<Path title="Desarrollo sobre él o lo reviso" icon="code-rounded" time="30 min" goal="Conectar otro sistema, cambiar las pantallas y entender cómo está construido el plugin." pages={['guides/developers/connect-an-integration', 'reference/web-services', 'concepts/security-model', 'guides/developers/development', 'technical/index']} />
+</div>
+
+## Para quién es
+
+- Los **gestores** crean, editan, revocan y revisan delegaciones.
+- Los **administradores** instalan el plugin, dan permisos y ajustan sus límites, notificaciones y permisos de sesión.
+- Los **profesores y demás usuarios autorizados** abren las cuentas que les han delegado, por ejemplo para sustituir a un colega.
+- Los **desarrolladores** conectan otros sistemas mediante el servicio web o cambian las pantallas.
+
+## Qué hace
+
+- Delegaciones con fecha de inicio, fecha de fin opcional y revocación explícita, con historial.
+- Varios usuarios autorizados y varias cuentas a la vez, y edición y revocación en bloque.
+- Permisos de sesión que permiten, previenen o prohíben capacidades mientras alguien trabaja mediante una delegación.
+- Un informe de la actividad registrada a través de cada delegación.
+- Límites del sitio, notificaciones opcionales en el idioma de cada destinatario, dos tours para usuario, eventos y un servicio web restringido.
+
+## Versiones de Moodle
+
+Moodle 4.5 a 5.3. Consulta [Compatibilidad](page:reference/compatibility).
+
+## Por dónde empezar
+
+1. [Instala el plugin](page:getting-started/installation).
+2. [Da permiso a las personas](page:getting-started/give-permission).
+3. [Crea tu primera delegación](page:getting-started/first-delegation).

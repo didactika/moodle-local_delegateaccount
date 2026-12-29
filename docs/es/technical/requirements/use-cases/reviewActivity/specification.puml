@@ -2,23 +2,27 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
 
 state "reviewActivity" as reviewActivity {
-  state " " as Filters
-  state " " as Reading
-  state " " as Results
-
-  [*] --> Filters : El administrador abre la actividad de una delegación
-  Filters --> Reading : El administrador escribe palabras o elige un periodo
-  Reading --> Filters : El sistema explica que no hay registro que leer
-  Reading --> Results : El sistema lee los eventos de la delegación
-  Results --> Filters : El administrador cambia los filtros
-  Results --> [*] : El administrador sale del informe
-
-  note on link
-    Administrador: filtra
-    Sistema: selecciona los eventos de la delegación
-  end note
+  state "Sin registro que leer" as NoLog
+  state "Eventos de la delegación" as Report
+  state "Sin los anónimos" as Named
+  state "Sin actividad" as Empty
+  state log <<choice>>
+  state found <<choice>>
+  [*] -down[bold]-> log : abre la actividad
+  log -left[dashed]-> NoLog : [sin registro] A1
+  NoLog -down-> [*]
+  log -down[bold]-> Report : [registro activado]
+  log -right[dashed]-> Named : [no puede ver eventos anónimos] A3
+  Named -down-> Report
+  Report -down[bold]-> found : buscar eventos o fecha
+  found -left[dashed]-> Empty : [fuera del periodo] A2
+  Empty -up-> Report
+  found -down[bold]-> [*] : [eventos a la vista]
 }
 
 @enduml

@@ -1,18 +1,29 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Administrator" as user <<actor>>
-class "Activity page" as screen <<boundary>>
-class "Delegation manager" as manager <<control>>
-class "Delegation" as delegation <<entity>>
-class "Moodle log" as log <<entity>>
+actor "Manager" as actor1
 
-user --> screen : 1: sets the filters
-screen --> manager : 2: activity(delegation, filters)
-manager --> delegation : 3: its period and its accounts
-manager --> log : 4: the events of the account, inside the period
+package "Audit" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ReviewActivityView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ActivityRecordController" as ActivityRecordController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Delegation" as Delegation
+    entity "ActivityRecord" as ActivityRecord
+  }
+}
+
+actor1 -down-> view : 1: words and dates
+view -down-> ActivityRecordController : 2: listActivity(delegation, search, days)
+ActivityRecordController -down-> Delegation : 3: getPeriod()
+ActivityRecordController -down-> ActivityRecord : 4: hasLog() : boolean
+ActivityRecordController -down-> ActivityRecord : 5: readEvents(period, words)
 
 @enduml

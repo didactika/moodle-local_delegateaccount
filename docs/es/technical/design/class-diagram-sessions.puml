@@ -1,0 +1,46 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam nodesep 30
+skinparam ranksep 50
+top to bottom direction
+
+class after_config {
+  {static} execute()
+}
+class extend_user_menu {
+  {static} execute()
+}
+class before_top_of_body {
+  {static} execute()
+}
+class observer {
+  {static} access_changed()
+  {static} user_deleted()
+}
+class environment {
+  {static} installed()
+  {static} ready()
+}
+class manager {
+  {static} start_delegated_session()
+  {static} end_invalid_delegated_session()
+  {static} end_sessions()
+}
+class session_capabilities {
+  {static} apply()
+  {static} update()
+  {static} copy()
+}
+
+extend_user_menu -down-> environment
+before_top_of_body -down-> environment
+after_config -down-> environment
+after_config -down-> manager
+observer -down-> manager
+manager -down-> session_capabilities
+observer -down-> session_capabilities
+
+@enduml

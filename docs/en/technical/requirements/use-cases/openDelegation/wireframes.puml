@@ -1,0 +1,14 @@
+@startsalt
+{+
+  <b>Alex Sample as Sam Example
+  {/ <b>Summary | Session permissions }
+  {
+    Status | Active
+    Period | 29/12/2026 - 15/01/2027
+    Last used | 28/12/2026 10:15
+  }
+  <b>History
+  Created by Robin Doe
+  {[Edit period] | [View delegated activity] | [Revoke]}
+}
+@endsalt
