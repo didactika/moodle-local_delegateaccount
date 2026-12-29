@@ -17,7 +17,7 @@ sourceOfTruth: code
 | RF-004 | A delegated session ends by itself when its delegation no longer allows it. | Must | `classes/hook/after_config.php:39` | Product owner | UC-010 |
 | RF-005 | An administrator can allow, prevent or prohibit capabilities in delegated sessions, for one delegation or for the whole site. | Should | `classes/session_capabilities.php:182` | Product owner | UC-003 |
 | RF-006 | A manager can review what was done through a delegation, by words and by date. | Should | `classes/manager.php:1256` | Product owner | UC-005 |
-| RF-007 | The people involved are told, each in their language, that an access was granted or revoked. | Could | `classes/notification_manager.php:60` | Product owner | UC-001, UC-004, UC-012 |
+| RF-007 | The people involved are told, each in their language, that an access was granted or revoked. | Could | `classes/notification_manager.php:63` | Product owner | UC-001, UC-004, UC-012 |
 | RF-008 | A manager can list the authorised users with the accounts in use and the next change, and every delegation, by words and by one or several statuses. | Should | `classes/local/listing.php:65`, `classes/local/listing.php:170` | Product owner | UC-007 |
 | RF-009 | A manager can see the details of a delegation, its last use and who created, changed or revoked it. | Should | `pages/delegation.php:34` | Product owner | UC-008 |
 | RF-010 | A manager can change the period of one or many delegations at once. | Must | `classes/manager.php:800` | Product owner | UC-006 |
@@ -26,7 +26,7 @@ sourceOfTruth: code
 | RF-013 | An administrator can change or copy the session permissions of many delegations at once. | Should | `classes/session_capabilities.php:221` | Product owner | UC-011 |
 | RF-014 | An administrator can bound how many delegations there are, how long they last and whether administrators can be delegated. | Must | `classes/manager.php:1494` | Product owner | UC-014 |
 | RF-015 | An administrator can decide who is notified and write each message in each language. | Should | `classes/admin_setting_notificationtemplate.php:26` | Product owner | UC-015 |
-| RF-016 | An administrator can send the messages to themselves as a test. | Could | `classes/notification_manager.php:126` | Product owner | UC-013 |
+| RF-016 | An administrator can send the messages to themselves as a test. | Could | `classes/notification_manager.php:129` | Product owner | UC-013 |
 | RF-017 | Another system can manage delegations with web services, with the same rules as the pages. | Should | `db/services.php:167` | Product owner | UC-016 |
 | RF-018 | The data of a person is exported with the privacy requests of Moodle. | Must | `classes/privacy/provider.php:169` | Product owner | UC-017 |
 | RF-019 | The data of a person is deleted with the privacy requests of Moodle. | Must | `classes/privacy/provider.php:351` | Product owner | UC-018 |

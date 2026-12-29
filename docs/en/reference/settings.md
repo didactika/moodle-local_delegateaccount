@@ -39,7 +39,7 @@ The age is counted from the revocation or, when there was none, from the end dat
 | Subject | `notificationsubject_<action>_<audience>_<language>` | Empty | Plain text. Empty uses the built-in subject |
 | Message text | `notificationtemplate_<action>_<audience>_<language>` | Empty | HTML. Empty uses the built-in message |
 
-`<action>` is `granted` or `revoked`, and `<audience>` is `authorised` or `target`, for every installed language. The placeholders are `{$a->recipient}`, `{$a->authoriseduser}`, `{$a->delegateduser}`, `{$a->actor}`, `{$a->timestart}`, `{$a->timeend}`, `{$a->sitefullname}`, `{$a->siteurl}` and `{$a->accountsurl}`.
+`<action>` is `granted` or `revoked`, and `<audience>` is `authorised` or `target`, for every installed language. The placeholders are `{$a->recipient}`, `{$a->recipientfirstname}`, `{$a->authoriseduser}`, `{$a->delegateduser}`, `{$a->actor}`, `{$a->timestart}`, `{$a->timeend}`, `{$a->sitefullname}`, `{$a->siteurl}`, `{$a->accountsurl}`, `{$a->supportname}` and `{$a->supportemail}`.
 
 ## Session permissions
 

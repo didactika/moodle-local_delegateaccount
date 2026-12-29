@@ -63,7 +63,7 @@ The vertical position of an entity expresses its importance to the project objec
 | RN-018 | Only a site administrator sets a session permission to **Allow**. | SessionPermission | `classes/external/list_service.php:188` |
 | RN-019 | The permission of a delegation wins over the one of the site for the same capability. | SessionPermission, Delegation | `classes/session_capabilities.php:96` |
 | RN-020 | The period of an expired delegation can be changed while nothing has replaced it; that of a revoked one cannot. | Delegation | `classes/manager.php:800` |
-| RN-021 | The policy of the site decides before the choice of a delegation, and a revocation is notified only when the site says so. | Notification, Delegation | `classes/manager.php:1400`, `classes/notification_manager.php:250` |
+| RN-021 | The policy of the site decides before the choice of a delegation, and a revocation is notified only when the site says so. | Notification, Delegation | `classes/manager.php:1400`, `classes/notification_manager.php:253` |
 | RN-022 | A period ends after it starts. It has no end only where the site allows it, and the maximum duration applies where it does not. | Delegation, SiteLimits | `classes/manager.php:1323` |
 | RN-023 | `local/delegateaccount:manage` gives every management action except those that a role denies to the person, and never the session permissions. | AuthorisedUser, SessionPermission | `classes/permission.php:60` |
 | RN-024 | The data of a person is in the export of that person only, and deleting it removes their delegations and their name from the others. | Delegation, SessionPermission | `classes/privacy/provider.php:351` |

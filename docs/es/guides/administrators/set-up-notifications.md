@@ -41,4 +41,4 @@ La página lista los marcadores que puedes usar, como `{$a->delegateduser}`. Cad
 
 ## Resultado
 
-Recibes el mensaje dos veces, como lo recibiría cada uno de los dos destinatarios. Las notificaciones usan el proveedor **Notificaciones de cuentas delegadas**, enviadas por la web y por correo por defecto, y cada persona puede cambiarlo en sus preferencias de notificación.
+Recibes el mensaje dos veces, como lo recibiría cada uno de los dos destinatarios. Las notificaciones usan el proveedor **Notificaciones de cuentas delegadas**, enviadas por la web y por correo por defecto, y cada persona puede cambiarlo en sus preferencias de notificación. Los correos los envía el contacto de soporte del sitio, que se configura en **Administración del sitio > Servidor > Contacto de soporte**, y el mensaje predeterminado va firmado por él; si no hay ninguno, salen de la dirección de no respuesta con el nombre del sitio.

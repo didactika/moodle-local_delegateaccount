@@ -19,9 +19,9 @@ Análisis: [README](../../../analysis/use-cases/notifyPeople/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `notification_manager::notify` | método | `classes/notification_manager.php:60` |
-| `notification_manager::should_notify` | método | `classes/notification_manager.php:250` |
-| `notification_manager::render_message` | método | `classes/notification_manager.php:371` |
+| `notification_manager::notify` | método | `classes/notification_manager.php:63` |
+| `notification_manager::should_notify` | método | `classes/notification_manager.php:253` |
+| `notification_manager::render_message` | método | `classes/notification_manager.php:419` |
 | `messageproviders` | declaración | `db/messages.php:27` |
 
 ## Secuencia

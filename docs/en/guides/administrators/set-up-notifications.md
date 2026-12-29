@@ -41,4 +41,4 @@ The page lists the placeholders you can use, such as `{$a->delegateduser}`. Each
 
 ## Result
 
-You receive the message twice, as each of the two recipients would. Notifications use the **Delegated account notifications** provider, sent as web and email notifications by default, which each person can change in their notification preferences.
+You receive the message twice, as each of the two recipients would. Notifications use the **Delegated account notifications** provider, sent as web and email notifications by default, which each person can change in their notification preferences. The emails are sent by the support contact of the site, set in **Site administration > Server > Support contact**, and the built-in message is signed by that contact; without one they come from the no-reply address under the name of the site.

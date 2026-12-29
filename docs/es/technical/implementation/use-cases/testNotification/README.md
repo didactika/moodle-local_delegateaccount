@@ -21,7 +21,7 @@ Diseño: [README](../../../design/use-cases/testNotification/README.md)
 | --- | --- | --- | --- |
 | `pages/testnotification.php` | página | `pages/testnotification.php:32` | sí |
 | `test_notification_form` | clase | `classes/form/test_notification_form.php:32` | sí |
-| `notification_manager::send_test` | método | `classes/notification_manager.php:126` | sí |
+| `notification_manager::send_test` | método | `classes/notification_manager.php:129` | sí |
 
 ## Pruebas
 

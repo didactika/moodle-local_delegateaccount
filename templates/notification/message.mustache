@@ -17,7 +17,7 @@
 {{!
     @template local_delegateaccount/notification/message
 
-    HTML message sent for a delegated account lifecycle action, laid out like the notifications Moodle sends.
+    HTML message sent for a delegated account lifecycle action, short and plain like the forgotten-password email of Moodle.
 
     @copyright  2026 Didactika.org
     @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -30,31 +30,34 @@
     * detail - What granted access means for this recipient, HTML with escaped names; empty when access is revoked.
     * isgranted - Whether access was granted, which adds the validity period.
     * accessstarts, timestart, accessends, timeend - Validity period labels and dates.
-    * buttonurl, buttontext - Where the recipient can see the change.
+    * linkurl, linktext - Where the recipient can see the change.
     * supportmessage - Where to ask about the change.
-    * footer - Which site sent the message, HTML with escaped values.
+    * hassignature - Whether the site has a support contact, which signs the built-in text.
+    * supportname, supportemail - Name and address of that contact; the address is empty when it is not shown.
     * preferencesurl, preferences - Link to the notification preferences.
 
     Example context (json):
     {
         "hascustomcontent": false,
-        "greeting": "Dear Jane Doe,",
-        "summary": "We would like to inform you that you have been granted delegated access to the account of <strong>John Doe</strong> on Example Moodle.",
+        "greeting": "Hi Jane,",
+        "summary": "You have been granted delegated access to the account of <strong>John Doe</strong> on Example Moodle.",
         "detail": "You can access this account from My delegated accounts during the period shown below.",
         "isgranted": true,
         "accessstarts": "Access starts:",
         "timestart": "Friday, 21 August 2026, 10:00 AM",
         "accessends": "Access ends:",
         "timeend": "Never",
-        "buttonurl": "https://moodle.example/local/delegateaccount/pages/accounts.php",
-        "buttontext": "View my delegated accounts",
-        "supportmessage": "If you have any questions about this change, contact the site administrator.",
-        "footer": "This message was sent to you by <a href=\"https://moodle.example\">Example Moodle</a>.",
+        "linkurl": "https://moodle.example/local/delegateaccount/pages/accounts.php",
+        "linktext": "View my delegated accounts",
+        "supportmessage": "If you need help, please contact the site administrator.",
+        "hassignature": true,
+        "supportname": "Example Support",
+        "supportemail": "support@moodle.example",
         "preferencesurl": "https://moodle.example/message/notificationpreferences.php",
         "preferences": "Change your notification preferences"
     }
 }}
-<div style="font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 15px; line-height: 1.5; color: #1d2125;">
+<div>
 {{#hascustomcontent}}
     {{{customcontent}}}
 {{/hascustomcontent}}
@@ -65,14 +68,13 @@
     <p>{{{detail}}}</p>
     {{/detail}}
     {{#isgranted}}
-    <table role="presentation" style="border-collapse: collapse; margin: 0 0 16px;">
-        <tr><td style="padding: 2px 16px 2px 0;"><strong>{{accessstarts}}</strong></td><td style="padding: 2px 0;">{{timestart}}</td></tr>
-        <tr><td style="padding: 2px 16px 2px 0;"><strong>{{accessends}}</strong></td><td style="padding: 2px 0;">{{timeend}}</td></tr>
-    </table>
+    <p>{{accessstarts}} {{timestart}}<br>{{accessends}} {{timeend}}</p>
     {{/isgranted}}
-    <p style="margin: 0 0 16px;"><a href="{{buttonurl}}" style="display: inline-block; padding: 8px 16px; border-radius: 6px; background-color: #0f6cbf; color: #ffffff; text-decoration: none;">{{buttontext}}</a></p>
+    <p><a href="{{linkurl}}">{{linktext}}</a></p>
     <p>{{supportmessage}}</p>
+    {{#hassignature}}
+    <p>{{supportname}}{{#supportemail}}<br><a href="mailto:{{supportemail}}">{{supportemail}}</a>{{/supportemail}}</p>
+    {{/hassignature}}
 {{/hascustomcontent}}
-    <hr style="border: 0; border-top: 1px solid #dee2e6; margin: 24px 0 12px;">
-    <p style="font-size: 12px; color: #6a737b; margin: 0;">{{{footer}}}<br><a href="{{preferencesurl}}" style="color: #6a737b;">{{preferences}}</a></p>
+    <p><a href="{{preferencesurl}}">{{preferences}}</a></p>
 </div>

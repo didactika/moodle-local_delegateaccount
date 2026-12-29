@@ -63,7 +63,7 @@ La posición vertical de una entidad expresa su importancia para el objetivo del
 | RN-018 | Solo un administrador del sitio pone un permiso de sesión en **Permitir**. | Permiso de sesión | `classes/external/list_service.php:188` |
 | RN-019 | El permiso de una delegación prevalece sobre el del sitio para la misma capacidad. | Permiso de sesión, Delegación | `classes/session_capabilities.php:96` |
 | RN-020 | El periodo de una delegación caducada se puede cambiar mientras nada la haya reemplazado; el de una revocada no. | Delegación | `classes/manager.php:800` |
-| RN-021 | La política del sitio decide antes que la elección de una delegación, y una revocación se notifica solo cuando el sitio lo indica. | Notificación, Delegación | `classes/manager.php:1400`, `classes/notification_manager.php:250` |
+| RN-021 | La política del sitio decide antes que la elección de una delegación, y una revocación se notifica solo cuando el sitio lo indica. | Notificación, Delegación | `classes/manager.php:1400`, `classes/notification_manager.php:253` |
 | RN-022 | Un periodo termina después de empezar. No tiene fin solo donde el sitio lo permite, y la duración máxima se aplica donde no. | Delegación, Límites del sitio | `classes/manager.php:1323` |
 | RN-023 | `local/delegateaccount:manage` da todas las acciones de gestión salvo las que un rol niega a la persona, y nunca los permisos de sesión. | Usuario autorizado, Permiso de sesión | `classes/permission.php:60` |
 | RN-024 | Los datos de una persona están solo en la exportación de esa persona, y al eliminarlos se quitan sus delegaciones y su nombre de las demás. | Delegación, Permiso de sesión | `classes/privacy/provider.php:351` |

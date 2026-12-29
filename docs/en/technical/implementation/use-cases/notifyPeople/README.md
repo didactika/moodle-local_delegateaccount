@@ -19,9 +19,9 @@ Design: [README](../../../design/use-cases/notifyPeople/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `notification_manager::notify` | method | `classes/notification_manager.php:60` | yes |
-| `notification_manager::should_notify` | method | `classes/notification_manager.php:250` | yes |
-| `notification_manager::render_message` | method | `classes/notification_manager.php:371` | yes |
+| `notification_manager::notify` | method | `classes/notification_manager.php:63` | yes |
+| `notification_manager::should_notify` | method | `classes/notification_manager.php:253` | yes |
+| `notification_manager::render_message` | method | `classes/notification_manager.php:419` | yes |
 | `messageproviders` | declaration | `db/messages.php:27` | yes |
 
 ## Tests

@@ -39,7 +39,7 @@ La antigüedad se cuenta desde la revocación o, si no se revocó, desde la fech
 | Asunto | `notificationsubject_<action>_<audience>_<language>` | Vacío | Texto sin formato. Vacío usa el asunto predeterminado |
 | Mensaje | `notificationtemplate_<action>_<audience>_<language>` | Vacío | HTML. Vacío usa el mensaje predeterminado |
 
-`<action>` es `granted` o `revoked`, y `<audience>` es `authorised` o `target`, para cada idioma instalado. Los marcadores son `{$a->recipient}`, `{$a->authoriseduser}`, `{$a->delegateduser}`, `{$a->actor}`, `{$a->timestart}`, `{$a->timeend}`, `{$a->sitefullname}`, `{$a->siteurl}` y `{$a->accountsurl}`.
+`<action>` es `granted` o `revoked`, y `<audience>` es `authorised` o `target`, para cada idioma instalado. Los marcadores son `{$a->recipient}`, `{$a->recipientfirstname}`, `{$a->authoriseduser}`, `{$a->delegateduser}`, `{$a->actor}`, `{$a->timestart}`, `{$a->timeend}`, `{$a->sitefullname}`, `{$a->siteurl}`, `{$a->accountsurl}`, `{$a->supportname}` y `{$a->supportemail}`.
 
 ## Permisos de sesión
 
