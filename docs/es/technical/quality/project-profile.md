@@ -11,7 +11,7 @@ sourceOfTruth: code
 | --- | --- |
 | Proyecto | `local_delegateaccount` |
 | Idioma de la documentación | Inglés y español |
-| Versión | 1.3.10-m503 (`version.php:30`) |
+| Versión | 1.3.9-m503 (`version.php:30`) |
 | Moodle | Moodle 5.3 |
 
 ## Objetivo del proyecto

@@ -27,6 +27,6 @@ defined('MOODLE_INTERNAL') || die();
 $plugin->version = 2026121010;
 $plugin->requires = 2026100500; // Moodle 5.3.
 $plugin->component = 'local_delegateaccount';
-$plugin->release   = '1.3.10-m503';
+$plugin->release   = '1.3.9-m503';
 $plugin->supported = [503, 503];
 $plugin->maturity = MATURITY_STABLE;
