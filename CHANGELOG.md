@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The Spanish name of the plugin is **Cuentas delegadas**, the same as the name of its pages.
 - The upgrade adds an index to the delegations by when they were revoked and when they end.
+- The Spanish texts use the same words as Moodle for the permissions and for **Log in as**: No ajustado, Prevenir and Entrar como.
 - Notification emails are sent by the support contact of the site, as Moodle's own forgotten-password email is, with the name and address of that contact as the signature. Without a support contact they come from the no-reply address under the name of the site, as before.
 - The built-in messages are shorter and greet the person by first name.
 
