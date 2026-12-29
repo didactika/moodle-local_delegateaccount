@@ -261,5 +261,16 @@ function xmldb_local_delegateaccount_upgrade(int $oldversion): bool {
         upgrade_plugin_savepoint(true, 2026121007, 'local', 'delegateaccount');
     }
 
+    if ($oldversion < 2026121012) {
+        // The old history is found by when it ended, to delete it once it passes its retention.
+        $table = new xmldb_table('local_delegateaccount');
+        $index = new xmldb_index('ended', XMLDB_INDEX_NOTUNIQUE, ['timerevoked', 'timeend']);
+        if (!$dbman->index_exists($table, $index)) {
+            $dbman->add_index($table, $index);
+        }
+
+        upgrade_plugin_savepoint(true, 2026121012, 'local', 'delegateaccount');
+    }
+
     return true;
 }

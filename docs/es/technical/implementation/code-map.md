@@ -10,21 +10,21 @@ sourceOfTruth: code
 | Elemento del modelo | Tipo | Ubicación en el código | Verificado |
 | --- | --- | --- | --- |
 | Delegación | entidad | `db/install.xml:2` | sí |
-| Usuario autorizado | entidad | `classes/manager.php:61` | sí |
-| Cuenta delegada | entidad | `classes/manager.php:165` | sí |
+| Usuario autorizado | entidad | `classes/manager.php:64` | sí |
+| Cuenta delegada | entidad | `classes/manager.php:168` | sí |
 | Permiso de sesión | entidad | `classes/session_capabilities.php:41` | sí |
-| Sesión delegada | entidad | `classes/manager.php:367` | sí |
+| Sesión delegada | entidad | `classes/manager.php:370` | sí |
 | Notificación | entidad | `classes/notification_manager.php:26` | sí |
 | Límites del sitio | entidad | `settings.php:39` | sí |
-| Registro de actividad | entidad | `classes/manager.php:1218` | sí |
+| Registro de actividad | entidad | `classes/manager.php:1256` | sí |
 | DelegationController | clase | `classes/manager.php:26` | sí |
 | SessionController | clase | `classes/hook/after_config.php:30` | sí |
 | SessionPermissionController | clase | `classes/session_capabilities.php:41` | sí |
 | NotificationController | clase | `classes/notification_manager.php:26` | sí |
 | ActivityRecordController | clase | `classes/external/get_activity_list.php:35` | sí |
 | SiteLimitsController | clase | `settings.php:34` | sí |
-| Estado de una delegación | método | `classes/manager.php:815` | sí |
-| Decisión de acceso | método | `classes/manager.php:325` | sí |
+| Estado de una delegación | método | `classes/manager.php:853` | sí |
+| Decisión de acceso | método | `classes/manager.php:328` | sí |
 | Permisos de gestión | clase | `classes/permission.php:34` | sí |
 | Listas | clase | `classes/local/listing.php:30` | sí |
 | Filas de las listas | clase | `classes/output/exporter.php:33` | sí |

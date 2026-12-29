@@ -51,6 +51,9 @@ class manager {
     /** Table that keeps the sessions open through each delegation. */
     public const SESSIONS_TABLE = 'local_delegateaccount_sess';
 
+    /** @var int Delegations deleted in one batch of the history purge. */
+    private const PURGE_BATCH = 500;
+
     /**
      * Returns active users who currently have permission to use delegated accounts.
      *
@@ -710,6 +713,41 @@ class manager {
         }
 
         return $count;
+    }
+
+    /**
+     * Deletes the delegations that ended longer ago than the retention of the site, with their session permissions.
+     *
+     * A delegation ended when it was revoked or, if it was not, on its end date. Current and scheduled delegations are never
+     * deleted, and a retention of zero keeps everything. The log entries are not touched.
+     *
+     * @return int Number of deleted delegations.
+     */
+    public static function purge_history(): int {
+        global $DB;
+
+        $days = self::get_config_int('historyretentiondays', 0);
+        if ($days <= 0) {
+            return 0;
+        }
+        $before = time() - $days * DAYSECS;
+        $select = '(timerevoked > 0 AND timerevoked < :revokedbefore)
+            OR (timerevoked = 0 AND timeend > 0 AND timeend < :endedbefore)';
+        $params = ['revokedbefore' => $before, 'endedbefore' => $before];
+        $deleted = 0;
+        do {
+            $ids = array_map('intval', array_keys(
+                $DB->get_records_select('local_delegateaccount', $select, $params, 'id', 'id', 0, self::PURGE_BATCH)
+            ));
+            if ($ids) {
+                self::end_sessions($ids);
+                session_capabilities::delete_for_delegations($ids);
+                $DB->delete_records_list('local_delegateaccount', 'id', $ids);
+                $deleted += count($ids);
+            }
+        } while (count($ids) === self::PURGE_BATCH);
+
+        return $deleted;
     }
 
     /**

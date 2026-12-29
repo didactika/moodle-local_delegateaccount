@@ -17,6 +17,7 @@ local_delegateaccount_revoke_delegations,web service,classes/external/revoke_del
 local_delegateaccount_save_session_permissions,web service,classes/external/save_session_permissions.php:60,editSessionPermissions,
 local_delegateaccount_update_delegations,web service,classes/external/update_delegations.php:67,syncDelegations,
 local_delegateaccount_update_session_permissions,web service,classes/external/update_session_permissions.php:72,changePermissions,
+purge_history,task,classes/task/purge_history.php:41,purgeHistory,
 assign_dynamic_form,form,classes/form/assign_dynamic_form.php:33,createDelegations,
 bulk_edit_dynamic_form,form,classes/form/bulk_edit_dynamic_form.php:33,editDelegations,
 after_config,event,classes/hook/after_config.php:39,verifySession,

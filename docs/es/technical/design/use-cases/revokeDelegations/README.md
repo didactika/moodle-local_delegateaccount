@@ -21,8 +21,8 @@ Análisis: [README](../../../analysis/use-cases/revokeDelegations/README.md)
 | --- | --- | --- |
 | `RevokeDialog` | componente | `js/esm/src/components/RevokeDialog.tsx:24` |
 | `revoke_delegations::execute` | servicio web | `classes/external/revoke_delegations.php:56` |
-| `manager::revoke_delegations` | método | `classes/manager.php:638` |
-| `manager::end_sessions` | método | `classes/manager.php:435` |
+| `manager::revoke_delegations` | método | `classes/manager.php:641` |
+| `manager::end_sessions` | método | `classes/manager.php:438` |
 
 ## Secuencia
 

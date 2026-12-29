@@ -22,7 +22,7 @@ Design: [README](../../../design/use-cases/createDelegations/README.md)
 | `CreateButton` | component | `js/esm/src/CreateButton.tsx:38` | yes |
 | `assign_dynamic_form::validation` | method | `classes/form/assign_dynamic_form.php:100` | yes |
 | `assign_dynamic_form::process_dynamic_submission` | method | `classes/form/assign_dynamic_form.php:164` | yes |
-| `manager::create_delegations` | method | `classes/manager.php:516` | yes |
+| `manager::create_delegations` | method | `classes/manager.php:519` | yes |
 | `get_authorised_user_options::execute` | web service | `classes/external/get_authorised_user_options.php:54` | yes |
 | `get_delegated_account_options::execute` | web service | `classes/external/get_delegated_account_options.php:54` | yes |
 
