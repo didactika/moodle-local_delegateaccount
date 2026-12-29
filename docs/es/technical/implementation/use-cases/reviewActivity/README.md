@@ -1,13 +1,13 @@
 ---
 id: UC-005
 name: reviewActivity
-title: Revisar la actividad delegada
+title: Revisar la actividad de una delegación
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-005 Revisar la actividad delegada — implementación
+# UC-005 Revisar la actividad de una delegación — implementación
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,13 +19,16 @@ Diseño: [README](../../../design/use-cases/reviewActivity/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `manager::get_delegation_activity_page` | servicio | `classes/manager.php` | sí |
-| Página de actividad | página | `pages/activity.php` | sí |
-| Pantalla de actividad | React | `js/esm/src/ActivityList.tsx`, `js/esm/src/common/period.ts` | sí |
+| `pages/activity.php` | página | `pages/activity.php:33` | sí |
+| `ActivityList` | componente | `js/esm/src/ActivityList.tsx:122` | sí |
+| `get_activity_list::execute` | servicio web | `classes/external/get_activity_list.php:67` | sí |
+| `manager::get_delegation_activity_page` | método | `classes/manager.php:1218` | sí |
+| `manager::get_delegation_log_selector` | método | `classes/manager.php:1182` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Actividad de una delegación dentro de su periodo | flujo principal, RN-012 | `tests/manager_test.php` |
-| Recorrido Behat del informe | flujo principal | `tests/behat/delegated_accounts.feature` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| The activity of a delegation is filtered by search and by date | flujo principal, RN-013 | `tests/behat/list_filters.feature:216` | pasa |
+| delegation_end_boundaries_are_unambiguous | RN-012 | `tests/manager_test.php:331` | pasa |
+| Sin prueba automática | A1, A2, A3 |  | sin ejecutar |

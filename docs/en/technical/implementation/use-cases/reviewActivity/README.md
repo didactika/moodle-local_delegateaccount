@@ -1,13 +1,13 @@
 ---
 id: UC-005
 name: reviewActivity
-title: Review delegated activity
+title: Review the activity of a delegation
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-005 Review delegated activity — implementation
+# UC-005 Review the activity of a delegation — implementation
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,13 +19,16 @@ Design: [README](../../../design/use-cases/reviewActivity/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `manager::get_delegation_activity_page` | service | `classes/manager.php` | yes |
-| Activity page | page | `pages/activity.php` | yes |
-| Activity screen | React | `js/esm/src/ActivityList.tsx`, `js/esm/src/common/period.ts` | yes |
+| `pages/activity.php` | page | `pages/activity.php:33` | yes |
+| `ActivityList` | component | `js/esm/src/ActivityList.tsx:122` | yes |
+| `get_activity_list::execute` | web service | `classes/external/get_activity_list.php:67` | yes |
+| `manager::get_delegation_activity_page` | method | `classes/manager.php:1218` | yes |
+| `manager::get_delegation_log_selector` | method | `classes/manager.php:1182` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Activity of a delegation inside its period | main flow, RN-012 | `tests/manager_test.php` |
-| Behat journey of the report | main flow | `tests/behat/delegated_accounts.feature` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| The activity of a delegation is filtered by search and by date | main flow, RN-013 | `tests/behat/list_filters.feature:216` | passing |
+| delegation_end_boundaries_are_unambiguous | RN-012 | `tests/manager_test.php:331` | passing |
+| No automated test | A1, A2, A3 |  | not run |

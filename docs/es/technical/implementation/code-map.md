@@ -9,29 +9,29 @@ sourceOfTruth: code
 
 | Elemento del modelo | Tipo | Ubicación en el código | Verificado |
 | --- | --- | --- | --- |
-| Delegation | tabla | `db/install.xml` (`local_delegateaccount`) | sí |
-| SessionPermission | tabla | `db/install.xml` (`local_delegateaccount_caps`) | sí |
-| DelegatedSession | tabla | `db/install.xml` (`local_delegateaccount_sess`) | sí |
-| Estado de una delegación (programada, activa, caducada, revocada) | método | `classes/manager.php` (`get_delegation_status`) | sí |
-| Decisión de acceso | método | `classes/manager.php` (`get_delegated_access_error`) | sí |
-| Inicio y fin de la sesión delegada | métodos | `classes/manager.php` (`start_delegated_session`, `end_invalid_delegated_session`, `end_sessions`) | sí |
-| Creación masiva | método | `classes/manager.php` (`create_delegations`) | sí |
-| Revocación | método | `classes/manager.php` (`revoke_delegations`) | sí |
-| SiteLimits | métodos | `classes/manager.php` (`get_delegation_limit_error`, `get_bulk_operation_error`) | sí |
-| Excepciones de sesión | clase | `classes/session_capabilities.php` | sí |
-| Notificador | clase | `classes/notification_manager.php` | sí |
-| Capacidades del plugin | archivo | `db/access.php` | sí |
-| Servicios web | archivo | `db/services.php` | sí |
-| Eventos | clases | `classes/event/` | sí |
-| Verificación en cada petición | hook | `classes/hook/after_config.php` | sí |
-| Entrada del menú de usuario | hook | `classes/hook/extend_user_menu.php` | sí |
-| Cuentas del menú de usuario | hook | `classes/hook/before_top_of_body.php` | sí |
-| Listas | clase | `classes/local/listing.php` | sí |
-| Protección durante la instalación y la actualización | clase | `classes/environment.php` | sí |
-| Cambios de roles y cuentas eliminadas | observador | `classes/observer.php` | sí |
-| Configuración | archivo | `settings.php` | sí |
-| Pantallas | React | `js/esm/src/`, un componente por pantalla | sí |
-| Lo que PHP da a cada componente | clase | `classes/output/component.php` | sí |
-| Peticiones de las pantallas | módulo | `js/esm/src/repository.ts` | sí |
-| Partes, hooks y funciones compartidas de las pantallas | React | `js/esm/src/components/`, `js/esm/src/hooks/`, `js/esm/src/common/` | sí |
-| Privacidad | clase | `classes/privacy/provider.php` | sí |
+| Delegación | entidad | `db/install.xml:2` | sí |
+| Usuario autorizado | entidad | `classes/manager.php:61` | sí |
+| Cuenta delegada | entidad | `classes/manager.php:165` | sí |
+| Permiso de sesión | entidad | `classes/session_capabilities.php:41` | sí |
+| Sesión delegada | entidad | `classes/manager.php:367` | sí |
+| Notificación | entidad | `classes/notification_manager.php:26` | sí |
+| Límites del sitio | entidad | `settings.php:39` | sí |
+| Registro de actividad | entidad | `classes/manager.php:1218` | sí |
+| DelegationController | clase | `classes/manager.php:26` | sí |
+| SessionController | clase | `classes/hook/after_config.php:30` | sí |
+| SessionPermissionController | clase | `classes/session_capabilities.php:41` | sí |
+| NotificationController | clase | `classes/notification_manager.php:26` | sí |
+| ActivityRecordController | clase | `classes/external/get_activity_list.php:35` | sí |
+| SiteLimitsController | clase | `settings.php:34` | sí |
+| Estado de una delegación | método | `classes/manager.php:815` | sí |
+| Decisión de acceso | método | `classes/manager.php:325` | sí |
+| Permisos de gestión | clase | `classes/permission.php:34` | sí |
+| Listas | clase | `classes/local/listing.php:30` | sí |
+| Filas de las listas | clase | `classes/output/exporter.php:33` | sí |
+| Instalación y actualización | clase | `classes/environment.php:29` | sí |
+| Eventos de Moodle | clase | `classes/observer.php:26` | sí |
+| Hooks de Moodle | declaración | `db/hooks.php:27` | sí |
+| Capacidades | declaración | `db/access.php:27` | sí |
+| Servicios web | declaración | `db/services.php:27` | sí |
+| Caché de los permisos de sesión | declaración | `db/caches.php:27` | sí |
+| Pantallas en React | clase | `classes/output/component.php:32` | sí |

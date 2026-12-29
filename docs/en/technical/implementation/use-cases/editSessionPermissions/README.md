@@ -19,13 +19,19 @@ Design: [README](../../../design/use-cases/editSessionPermissions/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `session_capabilities::update` | service | `classes/session_capabilities.php` | yes |
-| `session_capabilities::apply` | service | `classes/session_capabilities.php` | yes |
-| Permission editor | React | `js/esm/src/PermissionEditor.tsx`, `js/esm/src/common/capabilities.ts` | yes |
+| `PermissionEditor` | component | `js/esm/src/PermissionEditor.tsx:253` | yes |
+| `get_session_permissions::execute` | web service | `classes/external/get_session_permissions.php:62` | yes |
+| `save_session_permissions::execute` | web service | `classes/external/save_session_permissions.php:60` | yes |
+| `session_capabilities::update` | method | `classes/session_capabilities.php:182` | yes |
+| `session_capabilities::get_weakened` | method | `classes/session_capabilities.php:320` | yes |
+| `admin_setting_sessioncapabilities` | class | `classes/admin_setting_sessioncapabilities.php:32` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Overrides are stored and applied | main flow, RN-007 | `tests/session_capabilities_test.php` |
-| Web services | main flow, A1 | `tests/external/session_permissions_test.php` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| An override of a delegation applies to the session it opens | main flow | `tests/behat/delegated_accounts.feature:86` | passing |
+| only_administrators_can_allow | A4, RN-018 | `tests/external/session_permissions_test.php:139` | passing |
+| Lifting a restriction of the site for one delegation asks for a second confirmation | A5, RN-016 | `tests/behat/delegated_accounts.feature:122` | passing |
+| delegation_overrides_win_over_site | RN-019 | `tests/session_capabilities_test.php:81` | passing |
+| No automated test | A1, A2, A3 |  | not run |

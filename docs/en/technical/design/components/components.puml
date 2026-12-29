@@ -1,0 +1,37 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 55
+top to bottom direction
+
+package "local_delegateaccount" {
+  component "Screens\njs/esm/src" as ui
+  component "Integration\nclasses/external" as Integration
+  component "Audit\npages/activity, delegation" as Audit
+  component "Delegations\nmanager, listing" as Delegations
+  component "Sessions\nhook, loginas" as Sessions
+  component "Permissions\nsession_capabilities" as Permissions
+  component "Notifications\nnotification_manager" as Notifications
+  component "Settings\nsettings, admin_setting" as Settings
+  component "Privacy\nprivacy/provider" as Privacy
+}
+package "Moodle" {
+  component "Log in as and capabilities" as access
+  component "Messaging" as messaging
+  database "Database, cache and log" as db
+}
+
+ui -down-> Integration
+Integration -down-> Delegations
+Audit -down-> Delegations
+Sessions -down-> Delegations
+Sessions -down-> Permissions
+Privacy -down-> Delegations
+Delegations -down-> Notifications
+Settings -up-> Delegations
+Permissions -down-> access
+Notifications -down-> messaging
+Delegations -down-> db
+
+@enduml
