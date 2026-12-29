@@ -68,3 +68,4 @@ Each use case has one boundary. Each main concept has a control, the only one th
 | UC-017 | [Export the data of a person](./use-cases/exportUserData/README.md) | [collaboration](./use-cases/exportUserData/collaboration.svg) |
 | UC-018 | [Delete the data of a person](./use-cases/deleteUserData/README.md) | [collaboration](./use-cases/deleteUserData/collaboration.svg) |
 | UC-019 | [Revoke the delegations of a deleted account](./use-cases/revokeDeletedAccount/README.md) | [collaboration](./use-cases/revokeDeletedAccount/collaboration.svg) |
+| UC-020 | [Delete old ended delegations](./use-cases/purgeHistory/README.md) | [collaboration](./use-cases/purgeHistory/collaboration.svg) |

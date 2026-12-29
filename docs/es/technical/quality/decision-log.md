@@ -11,13 +11,13 @@ sourceOfTruth: code
 
 | ID | Decisión | Motivo | Código |
 | --- | --- | --- | --- |
-| DEC-001 | El plugin usa el **Entrar como** de Moodle. | Moodle registra cada acción con los dos nombres, y no hay una segunda entrada que proteger. | `classes/manager.php:367` |
+| DEC-001 | El plugin usa el **Entrar como** de Moodle. | Moodle registra cada acción con los dos nombres, y no hay una segunda entrada que proteger. | `classes/manager.php:370` |
 | DEC-002 | El acceso se comprueba en cada petición en lugar de con una tarea. | Una sesión termina cuando lo hace su delegación, aunque el cron no se ejecute. | `classes/hook/after_config.php:39` |
 | DEC-003 | Los permisos de sesión se aplican a los datos de la sesión y no crean ningún rol. | Cambian con la sesión abierta y no dejan nada atrás. | `classes/session_capabilities.php:357` |
-| DEC-004 | Los identificadores de las sesiones abiertas tienen una tabla. | Una revocación las termina de inmediato, sin esperar a su siguiente petición. | `classes/manager.php:412` |
-| DEC-005 | El estado de una delegación no se guarda. | Sale de sus fechas, así que nunca está desfasado. | `classes/manager.php:815` |
-| DEC-006 | Una delegación revocada se conserva. | Tiene que poder saberse quién tuvo acceso a una cuenta y cuándo. | `classes/manager.php:638` |
-| DEC-007 | El último uso se guarda con la delegación. | No depende de cuánto tiempo guarda Moodle su registro. | `classes/manager.php:391` |
+| DEC-004 | Los identificadores de las sesiones abiertas tienen una tabla. | Una revocación las termina de inmediato, sin esperar a su siguiente petición. | `classes/manager.php:415` |
+| DEC-005 | El estado de una delegación no se guarda. | Sale de sus fechas, así que nunca está desfasado. | `classes/manager.php:853` |
+| DEC-006 | Una delegación revocada se conserva mientras el sitio no fije un plazo para eliminarla. | Tiene que poder saberse quién tuvo acceso a una cuenta y cuándo. | `classes/manager.php:641` |
+| DEC-007 | El último uso se guarda con la delegación. | No depende de cuánto tiempo guarda Moodle su registro. | `classes/manager.php:394` |
 
 ## Descartadas
 

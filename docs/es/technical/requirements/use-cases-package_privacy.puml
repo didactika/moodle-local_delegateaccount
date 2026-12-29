@@ -17,7 +17,7 @@ A_System --> UC_exportUserData
 A_System --> UC_deleteUserData
 
 legend
-  No dibujados: 17 casos de uso de otros paquetes
+  No dibujados: 18 casos de uso de otros paquetes
 end legend
 
 @enduml

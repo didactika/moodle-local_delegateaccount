@@ -22,7 +22,7 @@ Analysis: [README](../../../analysis/use-cases/createDelegations/README.md)
 | `create` | script | `amd/src/create.js:32` |
 | `assign_dynamic_form::validation` | method | `classes/form/assign_dynamic_form.php:100` |
 | `assign_dynamic_form::process_dynamic_submission` | method | `classes/form/assign_dynamic_form.php:164` |
-| `manager::create_delegations` | method | `classes/manager.php:516` |
+| `manager::create_delegations` | method | `classes/manager.php:519` |
 | `get_authorised_user_options::execute` | web service | `classes/external/get_authorised_user_options.php:54` |
 | `get_delegated_account_options::execute` | web service | `classes/external/get_delegated_account_options.php:54` |
 

@@ -21,8 +21,8 @@ Diseño: [README](../../../design/use-cases/revokeDelegations/README.md)
 | --- | --- | --- | --- |
 | `confirmRevoke` | script | `amd/src/local/delegations/actions.js:86` | sí |
 | `revoke_delegations::execute` | servicio web | `classes/external/revoke_delegations.php:56` | sí |
-| `manager::revoke_delegations` | método | `classes/manager.php:638` | sí |
-| `manager::end_sessions` | método | `classes/manager.php:435` | sí |
+| `manager::revoke_delegations` | método | `classes/manager.php:641` | sí |
+| `manager::end_sessions` | método | `classes/manager.php:438` | sí |
 
 ## Pruebas
 

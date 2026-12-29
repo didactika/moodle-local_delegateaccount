@@ -11,7 +11,7 @@ sourceOfTruth: code
 
 Cuentas delegadas es un plugin local de Moodle con tres capas:
 
-- **Puntos de entrada**: siete páginas, dieciocho servicios web, tres hooks, dos formularios en ventana, un observador de los cambios de roles y de las cuentas eliminadas, y la clase de privacidad.
+- **Puntos de entrada**: siete páginas, dieciocho servicios web, tres hooks, dos formularios en ventana, un observador de los cambios de roles y de las cuentas eliminadas, la clase de privacidad y una tarea programada.
 - **Servicios**: `manager` tiene las reglas de las delegaciones, `session_capabilities` guarda y aplica los permisos de sesión, `notification_manager` envía los mensajes, `permission` dice quién puede hacer cada acción, `listing` lee las listas página a página y `environment` dice si las tablas están listas.
 - **Persistencia**: tres tablas, los ajustes del plugin y una caché (`db/caches.php:27`).
 
@@ -23,7 +23,7 @@ Cada pantalla tiene un script en `amd/src` que llama a los servicios web y dibuj
 2. Su delegación vigente a la cuenta está activa.
 3. La cuenta existe, no está suspendida, no es la de invitado y no es de un administrador protegido.
 
-Las tres se leen juntas (`classes/manager.php:325`), al abrir la cuenta y en cada petición de la sesión (`classes/manager.php:469`).
+Las tres se leen juntas (`classes/manager.php:328`), al abrir la cuenta y en cada petición de la sesión (`classes/manager.php:472`).
 
 ## Cómo se aplican los permisos de sesión
 
@@ -83,3 +83,4 @@ Las tres se leen juntas (`classes/manager.php:325`), al abrir la cuenta y en cad
 | UC-017 | [Exportar los datos de una persona](./use-cases/exportUserData/README.md) | [secuencia](./use-cases/exportUserData/sequence.svg) |
 | UC-018 | [Eliminar los datos de una persona](./use-cases/deleteUserData/README.md) | [secuencia](./use-cases/deleteUserData/sequence.svg) |
 | UC-019 | [Revocar las delegaciones de una cuenta eliminada](./use-cases/revokeDeletedAccount/README.md) | [secuencia](./use-cases/revokeDeletedAccount/sequence.svg) |
+| UC-020 | [Eliminar las delegaciones terminadas antiguas](./use-cases/purgeHistory/README.md) | [secuencia](./use-cases/purgeHistory/sequence.svg) |

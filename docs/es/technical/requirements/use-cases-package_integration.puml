@@ -15,7 +15,7 @@ rectangle "local_delegateaccount" {
 A_Integration --> UC_syncDelegations
 
 legend
-  No dibujados: 18 casos de uso de otros paquetes
+  No dibujados: 19 casos de uso de otros paquetes
 end legend
 
 @enduml

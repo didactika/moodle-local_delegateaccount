@@ -51,7 +51,7 @@ Cómo se hace: [Establecer los límites](page:guides/administrators/set-delegati
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Abre la pestaña **Delegaciones** de los ajustes. | Muestra el máximo por persona y por acción masiva, si hace falta un fin, la protección de los administradores y las cuentas del menú de usuario. |
+| 1 | Abre la pestaña **Delegaciones** de los ajustes. | Muestra el máximo por persona y por acción masiva, si hace falta un fin, la protección de los administradores y las cuentas del menú de usuario, y los días que se conservan las delegaciones terminadas. |
 | 2 | Los cambia y guarda. | Comprueba que los números son enteros y los guarda. |
 
 ## Flujos alternativos
@@ -87,3 +87,4 @@ Fuente de verdad del comportamiento: [specification.puml](./specification.puml)
 | Proteger las cuentas de administrador del sitio | `SiteLimits.protectprivilegedtargets` |
 | Máximo de registros por acción masiva | `SiteLimits.maxbulkoperations` |
 | Cuentas delegadas mostradas en el menú de usuario | `SiteLimits.usermenulimit` |
+| Días que se conservan las delegaciones terminadas | `SiteLimits.historyretentiondays` |

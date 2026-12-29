@@ -15,7 +15,7 @@ rectangle "local_delegateaccount" {
 A_Integration --> UC_syncDelegations
 
 legend
-  Not drawn: 18 use cases of other actors
+  Not drawn: 19 use cases of other actors
 end legend
 
 @enduml

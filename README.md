@@ -142,6 +142,7 @@ Settings are located at **Site administration > Plugins > Local plugins > Delega
 | Protect site administrator accounts | On | Site administrators cannot be delegated, and an existing delegation stops working if its account becomes an administrator |
 | Maximum records per bulk action | 100 | How many delegations one bulk action can create, edit or revoke. Enter `0` for no limit |
 | Delegated accounts shown in the user menu | 10 | Accounts listed in the user menu before **View all delegated accounts**. Enter `0` to list them all |
+| Days to keep ended delegations | 0 | Delegations that expired or were revoked more than this number of days ago are deleted by a daily task, with their session permissions. Enter `0` to keep them forever. Current and scheduled delegations are never deleted |
 
 > [!CAUTION]
 > With **Protect site administrator accounts** turned off, an authorised user with a delegation to an administrator can log in as that administrator and take full control of the site.

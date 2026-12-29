@@ -39,6 +39,7 @@ final class upgrade_test extends \advanced_testcase {
         2026120905,
         2026120906,
         2026120908,
+        2026120913,
     ];
 
     /** @var string[] Tables of the plugin. */
@@ -349,6 +350,9 @@ final class upgrade_test extends \advanced_testcase {
 
         $dbman = $DB->get_manager();
         $table = new \xmldb_table('local_delegateaccount');
+        if ($step <= 2026120913) {
+            $dbman->drop_index($table, new \xmldb_index('ended', XMLDB_INDEX_NOTUNIQUE, ['timerevoked', 'timeend']));
+        }
         if ($step <= 2026120908) {
             $dbman->drop_index($table, new \xmldb_index('timelastused', XMLDB_INDEX_NOTUNIQUE, ['timelastused']));
             $dbman->drop_field($table, new \xmldb_field('timelastused'));

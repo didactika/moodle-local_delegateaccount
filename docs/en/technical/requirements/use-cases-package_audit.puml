@@ -17,7 +17,7 @@ A_Manager --> UC_reviewActivity
 A_Manager --> UC_openDelegation
 
 legend
-  Not drawn: 17 use cases of other packages
+  Not drawn: 18 use cases of other packages
 end legend
 
 @enduml

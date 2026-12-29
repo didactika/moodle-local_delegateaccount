@@ -19,6 +19,7 @@ rectangle "local_delegateaccount" {
   }
   package "Delegations" {
     usecase "Revoke the delegations of a deleted account" as UC_revokeDeletedAccount
+    usecase "Delete old ended delegations" as UC_purgeHistory
   }
 }
 
@@ -27,6 +28,7 @@ A_System --> UC_notifyPeople
 A_System --> UC_exportUserData
 A_System --> UC_deleteUserData
 A_System --> UC_revokeDeletedAccount
+A_System --> UC_purgeHistory
 
 legend
   Not drawn: 14 use cases of other actors

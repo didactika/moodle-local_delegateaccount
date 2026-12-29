@@ -22,8 +22,8 @@ Diseño: [README](../../../design/use-cases/openDelegatedAccount/README.md)
 | `pages/loginas.php` | página | `pages/loginas.php:29` | sí |
 | `before_top_of_body::execute` | método | `classes/hook/before_top_of_body.php:35` | sí |
 | `extend_user_menu::execute` | método | `classes/hook/extend_user_menu.php:35` | sí |
-| `manager::get_delegated_access_error` | método | `classes/manager.php:325` | sí |
-| `manager::start_delegated_session` | método | `classes/manager.php:367` | sí |
+| `manager::get_delegated_access_error` | método | `classes/manager.php:328` | sí |
+| `manager::start_delegated_session` | método | `classes/manager.php:370` | sí |
 
 ## Pruebas
 

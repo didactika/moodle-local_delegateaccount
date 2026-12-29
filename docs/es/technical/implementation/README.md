@@ -34,3 +34,4 @@ Una prueba marcada como «pasa» se ejecutó en las últimas comprobaciones auto
 | UC-017 | Exportar los datos de una persona | [ficha](./use-cases/exportUserData/README.md) |
 | UC-018 | Eliminar los datos de una persona | [ficha](./use-cases/deleteUserData/README.md) |
 | UC-019 | Revocar las delegaciones de una cuenta eliminada | [ficha](./use-cases/revokeDeletedAccount/README.md) |
+| UC-020 | Eliminar las delegaciones terminadas antiguas | [ficha](./use-cases/purgeHistory/README.md) |

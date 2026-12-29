@@ -6,6 +6,7 @@
     Permitir delegaciones sin fecha de fin | [X]
     Proteger las cuentas de administrador del sitio | [X]
     Máximo de registros por acción masiva | "100 "
+    Días que se conservan las delegaciones terminadas | "0  "
     Cuentas delegadas mostradas en el menú de usuario | "10 "
   }
   [Guardar cambios]

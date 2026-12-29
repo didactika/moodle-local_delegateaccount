@@ -3,7 +3,7 @@ Delegation,list,findDelegations;syncDelegations,
 Delegation,open,openDelegation,
 Delegation,create,createDelegations;syncDelegations,
 Delegation,edit,editDelegations;syncDelegations,
-Delegation,delete,deleteUserData,A manager revokes it and it stays as history
+Delegation,delete,deleteUserData;purgeHistory,A manager revokes it and it stays as history
 Delegation,relate AuthorisedUser,createDelegations,
 Delegation,unrelate AuthorisedUser,revokeDelegations;revokeDeletedAccount,
 Delegation,relate DelegatedAccount,createDelegations,
@@ -22,12 +22,12 @@ SessionPermission,list,editSessionPermissions,
 SessionPermission,open,editSessionPermissions,
 SessionPermission,create,editSessionPermissions;changePermissions,
 SessionPermission,edit,editSessionPermissions;changePermissions,
-SessionPermission,delete,editSessionPermissions;changePermissions;deleteUserData,
+SessionPermission,delete,editSessionPermissions;changePermissions;deleteUserData;purgeHistory,
 DelegatedSession,list,,The plugin only counts on their identifiers and shows none
 DelegatedSession,open,openDelegatedAccount,
 DelegatedSession,create,openDelegatedAccount,
 DelegatedSession,edit,verifySession,
-DelegatedSession,delete,verifySession;revokeDelegations;revokeDeletedAccount;deleteUserData,
+DelegatedSession,delete,verifySession;revokeDelegations;revokeDeletedAccount;deleteUserData;purgeHistory,
 Notification,list,,Moodle keeps the messages
 Notification,open,,Moodle shows the messages
 Notification,create,notifyPeople;testNotification,

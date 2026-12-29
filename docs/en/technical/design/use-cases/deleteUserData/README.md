@@ -22,7 +22,7 @@ Analysis: [README](../../../analysis/use-cases/deleteUserData/README.md)
 | `provider::delete_data_for_user` | method | `classes/privacy/provider.php:317` |
 | `provider::delete_user_data` | method | `classes/privacy/provider.php:351` |
 | `session_capabilities::delete_for_delegations` | method | `classes/session_capabilities.php:273` |
-| `manager::end_sessions` | method | `classes/manager.php:435` |
+| `manager::end_sessions` | method | `classes/manager.php:438` |
 
 ## Sequence
 

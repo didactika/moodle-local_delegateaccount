@@ -17,7 +17,7 @@ A_Administrator --> UC_editSessionPermissions
 A_Administrator --> UC_changePermissions
 
 legend
-  Not drawn: 17 use cases of other packages
+  Not drawn: 18 use cases of other packages
 end legend
 
 @enduml

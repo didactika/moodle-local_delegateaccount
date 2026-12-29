@@ -20,7 +20,7 @@ Análisis: [README](../../../analysis/use-cases/revokeDeletedAccount/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `observer::user_deleted` | método | `classes/observer.php:43` |
-| `manager::revoke_delegations_of_user` | método | `classes/manager.php:697` |
+| `manager::revoke_delegations_of_user` | método | `classes/manager.php:700` |
 | `environment::installed` | método | `classes/environment.php:38` |
 
 ## Secuencia

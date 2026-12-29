@@ -27,7 +27,7 @@ A_Manager --> UC_findDelegations
 A_Manager --> UC_openDelegation
 
 legend
-  No dibujados: 13 casos de uso de otros actores
+  No dibujados: 14 casos de uso de otros actores
 end legend
 
 @enduml

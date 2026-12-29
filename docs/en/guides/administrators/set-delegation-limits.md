@@ -15,7 +15,8 @@ A site administrator.
 3. Set **Maximum delegated accounts per user** (1). `0` means no limit.
 4. Clear **Allow delegations with no end date** (2) to require an end date. The setting **Maximum delegation duration** then appears.
 5. Keep **Protect site administrator accounts** (3) selected.
-6. Select **Save changes**.
+6. To delete ended delegations after a time, set **Days to keep ended delegations**. `0` keeps them forever. Read what deleting them means in the [settings reference](page:reference/settings) first.
+7. Select **Save changes**.
 
 ![The limits of the plugin: maximum accounts per user (1), no end date (2) and protect administrators (3)](asset:en/settings-limits.png)
 

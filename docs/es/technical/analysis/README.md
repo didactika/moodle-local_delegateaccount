@@ -68,3 +68,4 @@ Cada caso de uso tiene una frontera. Cada concepto principal tiene un control, q
 | UC-017 | [Exportar los datos de una persona](./use-cases/exportUserData/README.md) | [colaboración](./use-cases/exportUserData/collaboration.svg) |
 | UC-018 | [Eliminar los datos de una persona](./use-cases/deleteUserData/README.md) | [colaboración](./use-cases/deleteUserData/collaboration.svg) |
 | UC-019 | [Revocar las delegaciones de una cuenta eliminada](./use-cases/revokeDeletedAccount/README.md) | [colaboración](./use-cases/revokeDeletedAccount/collaboration.svg) |
+| UC-020 | [Eliminar las delegaciones terminadas antiguas](./use-cases/purgeHistory/README.md) | [colaboración](./use-cases/purgeHistory/collaboration.svg) |

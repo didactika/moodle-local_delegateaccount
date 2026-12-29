@@ -17,7 +17,7 @@ A_Administrator --> UC_editSessionPermissions
 A_Administrator --> UC_changePermissions
 
 legend
-  No dibujados: 17 casos de uso de otros paquetes
+  No dibujados: 18 casos de uso de otros paquetes
 end legend
 
 @enduml

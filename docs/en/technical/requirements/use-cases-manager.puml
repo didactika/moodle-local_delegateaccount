@@ -27,7 +27,7 @@ A_Manager --> UC_findDelegations
 A_Manager --> UC_openDelegation
 
 legend
-  Not drawn: 13 use cases of other actors
+  Not drawn: 14 use cases of other actors
 end legend
 
 @enduml

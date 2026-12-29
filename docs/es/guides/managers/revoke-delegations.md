@@ -26,4 +26,4 @@ Un gestor, o alguien con `local/delegateaccount:revoke`.
 
 ## Resultado
 
-El estado pasa a **Revocada**. El acceso termina de inmediato, también en una sesión abierta. El historial y la actividad se conservan.
+El estado pasa a **Revocada**. El acceso termina de inmediato, también en una sesión abierta. El historial y la actividad se conservan, salvo que el sitio [elimine las delegaciones terminadas antiguas](page:reference/settings).

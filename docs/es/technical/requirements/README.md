@@ -17,7 +17,7 @@ sourceOfTruth: code
 
 <!-- use-cases:start -->
 
-19 casos de uso, 5 actores.
+20 casos de uso, 5 actores.
 
 | ID | Caso de uso | Actor | Paquete | Requisito | Análisis | Diseño | Implementación | Estado |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -40,6 +40,7 @@ sourceOfTruth: code
 | UC-017 | [Exportar los datos de una persona](./use-cases/exportUserData/README.md) | [Sistema](./context-system.svg) | Privacidad | RF-018 | [ficha](../analysis/use-cases/exportUserData/README.md) | [ficha](../design/use-cases/exportUserData/README.md) | [ficha](../implementation/use-cases/exportUserData/README.md) | borrador |
 | UC-018 | [Eliminar los datos de una persona](./use-cases/deleteUserData/README.md) | [Sistema](./context-system.svg) | Privacidad | RF-019 | [ficha](../analysis/use-cases/deleteUserData/README.md) | [ficha](../design/use-cases/deleteUserData/README.md) | [ficha](../implementation/use-cases/deleteUserData/README.md) | borrador |
 | UC-019 | [Revocar las delegaciones de una cuenta eliminada](./use-cases/revokeDeletedAccount/README.md) | [Sistema](./context-system.svg) | Delegaciones | RF-020 | [ficha](../analysis/use-cases/revokeDeletedAccount/README.md) | [ficha](../design/use-cases/revokeDeletedAccount/README.md) | [ficha](../implementation/use-cases/revokeDeletedAccount/README.md) | borrador |
+| UC-020 | [Eliminar las delegaciones terminadas antiguas](./use-cases/purgeHistory/README.md) | [Sistema](./context-system.svg) | Delegaciones | RF-021 | [ficha](../analysis/use-cases/purgeHistory/README.md) | [ficha](../design/use-cases/purgeHistory/README.md) | [ficha](../implementation/use-cases/purgeHistory/README.md) | borrador |
 
 ### Diagrama de casos de uso
 

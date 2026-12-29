@@ -20,7 +20,7 @@ The status is calculated from the dates, not stored.
 | Scheduled | The start date has not been reached |
 | Active | The account can be opened now |
 | Expired | The end date has passed |
-| Revoked | Someone ended it. Revoked delegations are kept for the record |
+| Revoked | Someone ended it. Revoked delegations are kept for the record, unless the site [deletes the old ones](page:reference/settings) |
 
 To give access again after a delegation expires, [create it again](page:guides/managers/create-delegations) or [edit its period](page:guides/managers/edit-delegation-period). A new delegation keeps the session permissions of the one it replaces, and the old one stays in the history as expired.
 

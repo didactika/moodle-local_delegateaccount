@@ -26,4 +26,4 @@ A manager, or someone with `local/delegateaccount:revoke`.
 
 ## Result
 
-The status changes to **Revoked**. Access ends at once, also in a session that is open. The history and the activity are kept.
+The status changes to **Revoked**. Access ends at once, also in a session that is open. The history and the activity are kept, unless the site [deletes old ended delegations](page:reference/settings).

@@ -6,6 +6,7 @@
     Allow delegations with no end date | [X]
     Protect site administrator accounts | [X]
     Maximum records per bulk action | "100 "
+    Days to keep ended delegations | "0  "
     Delegated accounts shown in the user menu | "10 "
   }
   [Save changes]

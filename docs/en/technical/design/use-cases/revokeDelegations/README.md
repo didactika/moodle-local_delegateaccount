@@ -21,8 +21,8 @@ Analysis: [README](../../../analysis/use-cases/revokeDelegations/README.md)
 | --- | --- | --- |
 | `confirmRevoke` | script | `amd/src/local/delegations/actions.js:86` |
 | `revoke_delegations::execute` | web service | `classes/external/revoke_delegations.php:56` |
-| `manager::revoke_delegations` | method | `classes/manager.php:638` |
-| `manager::end_sessions` | method | `classes/manager.php:435` |
+| `manager::revoke_delegations` | method | `classes/manager.php:641` |
+| `manager::end_sessions` | method | `classes/manager.php:438` |
 
 ## Sequence
 

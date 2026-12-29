@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0-m405] - 2026-12-29
+
+### Added
+
+- The setting **Days to keep ended delegations** deletes every day the delegations that expired or were revoked longer ago than it says, with their session permissions. It keeps them forever unless changed, and never deletes current or scheduled delegations.
+
+### Changed
+
+- The Spanish name of the plugin is **Cuentas delegadas**, the same as the name of its pages.
+- The upgrade adds an index to the delegations by when they were revoked and when they end.
+
 ## [1.3.10-m405] - 2026-12-28
 
 ### Fixed

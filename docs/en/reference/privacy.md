@@ -8,12 +8,14 @@ order: 82
 
 | Data | Why | Deleted |
 |---|---|---|
-| Authorised user, delegated account, period, notification choice | To decide access | When the data of the authorised user or the account is deleted |
+| Authorised user, delegated account, period, notification choice | To decide access | When the data of the authorised user or the account is deleted, or when the retention of ended delegations passes |
 | Who created, changed or revoked a delegation, and when | History | The person's identity is removed when their data is deleted |
 | When the delegation was last used | Shown in the lists | With the delegation |
 | When a notification of the delegation was last sent | Record of the last notification | With the delegation |
 | Session permissions, and who last changed each one | To apply them | With the delegation, or on uninstall for those of the site. The identity of who changed them is removed when their data is deleted |
 | Identifier of each open delegated session | To end it when the delegation is revoked | When the session ends |
+
+With the setting [**Days to keep ended delegations**](page:reference/settings), a delegation that expired or was revoked is deleted after that time, with all the data of this table. By default they are kept forever.
 
 The plugin implements the Privacy API: this data can be exported and deleted on request. The export of a person holds:
 

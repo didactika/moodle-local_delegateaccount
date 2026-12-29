@@ -8,8 +8,8 @@ El plugin importa dos tours para usuario de Moodle cuando se instala o actualiza
 
 | Tour | Dónde aparece | Qué explica |
 |---|---|---|
-| Delegar cuenta: usar una cuenta delegada | Área personal y Mis cursos | Dónde encontrar **Cuentas delegadas** en el menú de usuario |
-| Delegar cuenta: mis cuentas delegadas | Página **Mis cuentas delegadas** | Las tarjetas de las cuentas y cómo abrir una |
+| Cuentas delegadas: usar una cuenta | Área personal y Mis cursos | Dónde encontrar **Cuentas delegadas** en el menú de usuario |
+| Cuentas delegadas: mis cuentas | Página **Mis cuentas delegadas** | Las tarjetas de las cuentas y cómo abrir una |
 
 ![El primer paso del tour: un cuadro que dice Acceso delegado disponible, junto al menú de usuario](asset:es/tour-popup.png)
 
@@ -20,7 +20,7 @@ Un administrador del sitio.
 ## Pasos
 
 1. Ve a **Administración del sitio > Apariencia > Tours para usuario**.
-2. Busca el tour **Delegar cuenta: mis cuentas delegadas** (1) o **Delegar cuenta: usar una cuenta delegada** (2).
+2. Busca el tour **Cuentas delegadas: mis cuentas** (1) o **Cuentas delegadas: usar una cuenta** (2).
 3. Usa los iconos de la fila para editarlo, traducirlo o desactivarlo.
 
 ![La lista de tours con los dos del plugin: mis cuentas delegadas (1) y usar una cuenta delegada (2)](asset:es/guided-tours.png)
