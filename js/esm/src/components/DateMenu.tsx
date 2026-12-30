@@ -11,7 +11,7 @@
  */
 import {useState} from 'react';
 import FilterMenu from './FilterMenu';
-import {PRESETS, orderedDays, periodOf, periods} from '../common/period';
+import {PRESETS, orderedDays, periodOf, periods, today} from '../common/period';
 import type {Days, Preset} from '../common/period';
 import useText from '../hooks/useText';
 
@@ -24,20 +24,22 @@ import useText from '../hooks/useText';
  * @param props.to The last day chosen, or empty.
  * @param props.min The first day that can be chosen.
  * @param props.max The last day that can be chosen.
+ * @param props.timezone The time zone the usual periods are counted in.
  * @param props.onChange Called with the two days.
  * @returns The menu.
  */
-export default function DateMenu({label, from, to, min, max, onChange}: {
+export default function DateMenu({label, from, to, min, max, timezone, onChange}: {
     label: string;
     from: string;
     to: string;
     min: string;
     max: string;
+    timezone: string;
     onChange: (days: Days) => void;
 }) {
     const text = useText();
     const [chosen, setChosen] = useState<Preset | ''>('');
-    const preset = periodOf(from, to, chosen);
+    const preset = periodOf(from, to, chosen, today(timezone));
     let value = '';
     if (preset) {
         value = text(`filter_date_${preset}`);
@@ -51,7 +53,7 @@ export default function DateMenu({label, from, to, min, max, onChange}: {
             {PRESETS.map((key) => <button key={key} type="button" className="dropdown-item" data-preset={key} onClick={() => {
                 close();
                 setChosen(key);
-                onChange(periods()[key]);
+                onChange(periods(today(timezone))[key]);
             }}>{text(`filter_date_${key}`)}</button>)}
             <hr />
             <div className="d-flex flex-wrap gap-2 px-3 pt-2 pb-3">

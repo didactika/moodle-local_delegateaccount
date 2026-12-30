@@ -68,7 +68,8 @@ const open = () => openForm('form', {}, 'Edit period', null, jest.fn());
 describe('openForm', () => {
     beforeEach(() => {
         jest.useFakeTimers();
-        jest.mocked(loadAmd).mockImplementation(async(id) => (id === 'core/modal_events' ? {bodyRendered: 'rendered'} : FakeForm) as never);
+        const moduleFor = (id: string) => (id === 'core/modal_events' ? {bodyRendered: 'rendered'} : FakeForm);
+        jest.mocked(loadAmd).mockImplementation(async(id) => moduleFor(id) as never);
         Object.assign(window, {Y: {use: (...args: unknown[]) => (args.pop() as () => void)()}});
     });
 

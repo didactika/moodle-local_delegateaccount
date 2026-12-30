@@ -19,14 +19,20 @@ Design: [README](../../../design/use-cases/createDelegations/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `manager::create_delegations` | service | `classes/manager.php` | yes |
-| `create_delegations::execute` | external | `classes/external/create_delegations.php` | yes |
-| Dialog form | form | `classes/form/assign_dynamic_form.php` | yes |
-| Dialog | React | `js/esm/src/CreateButton.tsx`, `js/esm/src/common/forms.ts` | yes |
+| `CreateButton` | component | `js/esm/src/CreateButton.tsx:38` | yes |
+| `assign_dynamic_form::validation` | method | `classes/form/assign_dynamic_form.php:100` | yes |
+| `assign_dynamic_form::process_dynamic_submission` | method | `classes/form/assign_dynamic_form.php:164` | yes |
+| `manager::create_delegations` | method | `classes/manager.php:516` | yes |
+| `get_authorised_user_options::execute` | web service | `classes/external/get_authorised_user_options.php:54` | yes |
+| `get_delegated_account_options::execute` | web service | `classes/external/get_delegated_account_options.php:54` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Creating delegations is idempotent and excludes self-delegation | main flow, RN-002 | `tests/manager_test.php` |
-| Delegation API | main flow | `tests/delegation_api_test.php` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| An administrator creates a delegation from the management page | main flow | `tests/behat/delegated_accounts.feature:23` | passing |
+| maximum_duration_applies_only_when_end_date_is_required | A1 | `tests/manager_test.php:494` | passing |
+| delegation_limit_is_enforced_per_authorised_user | A2 | `tests/manager_test.php:396` | passing |
+| ineligible_and_privileged_targets_are_rejected | A3 | `tests/manager_test.php:415` | passing |
+| create_delegations_is_idempotent_and_excludes_self_delegation | A4, RN-025 | `tests/manager_test.php:32` | passing |
+| expired_delegation_is_renewed | A5, RN-014 | `tests/manager_test.php:593` | passing |

@@ -71,9 +71,12 @@ describe('PermissionOptions', () => {
 describe('ListBox', () => {
     const measure = async(top: number, bottom: number, card: number): Promise<string> => {
         jest.spyOn(HTMLElement.prototype, 'offsetParent', 'get').mockReturnValue(document.body);
-        jest.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function(this: Element) {
-            return {top, bottom: this.classList.contains('card') ? card : bottom} as DOMRect;
-        });
+        const layout = {
+            boundsOf(this: Element): DOMRect {
+                return {top, bottom: this.classList.contains('card') ? card : bottom} as DOMRect;
+            },
+        };
+        jest.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(layout.boundsOf);
         await mount(<Screen icons={{}}><div className="card">
             <ListBox busy={false} error={null} onRetry={jest.fn()} isEmpty={false} empty={{icon: '', title: '', message: ''}}>
                 <p>Rows</p>

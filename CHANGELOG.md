@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.9-m503] - 2026-12-28
+
+### Added
+
+- Tests of every upgrade step, of the filters of the lists and of the accessibility of the pages.
+
+### Fixed
+
+- The description of **Maximum records per bulk action** says that the limit also applies to editing delegations, not only to creating and revoking them.
+- The usual periods of the date filter, such as **Today**, are counted from the current day in the time zone of the person in Moodle, not in the one of the browser: with different days in both, they listed nothing.
+- The labels of the risks of a permission read on their yellow tint: their contrast reaches the 4.5:1 that WCAG 2 AA asks for.
+
 ## [1.3.8-m503] - 2026-12-27
 
 ### Fixed

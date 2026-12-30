@@ -8,7 +8,7 @@
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-import {orderedDays, periodOf, periods} from '../src/common/period';
+import {orderedDays, periodOf, periods, today as todayIn} from '../src/common/period';
 
 describe('period', () => {
     const today = new Date(2026, 11, 16);
@@ -33,6 +33,14 @@ describe('period', () => {
         const first = new Date(2026, 11, 1);
         expect(periodOf('2026-12-01', '2026-12-01', 'month', first)).toBe('month');
         expect(periodOf('2026-12-01', '2026-12-01', '', first)).toBe('today');
+    });
+
+    it('reads the current day in the time zone it is given', () => {
+        jest.useFakeTimers({now: new Date('2026-12-28T18:47:00Z')});
+        expect(periods(todayIn('Australia/Perth')).today).toEqual(['2026-12-29', '2026-12-29']);
+        expect(periods(todayIn('America/New_York')).today).toEqual(['2026-12-28', '2026-12-28']);
+        expect(todayIn('Not/AZone')).toEqual(new Date());
+        jest.useRealTimers();
     });
 
     it('moves the other day when the order of the two would be wrong', () => {

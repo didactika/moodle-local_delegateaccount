@@ -92,6 +92,10 @@
     --dd-c-ink: color-mix(in srgb, var(--dd-c) 18%, var(--dd-ink));
 }
 
+:is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) [class*=-warning] {
+    --dd-c-ink: color-mix(in srgb, var(--dd-c) 40%, var(--dd-ink));
+}
+
 /* stylelint-disable declaration-no-important */
 
 :is(.lda, :where(.path-local-delegateaccount, .path-admin-local-delegateaccount, #page-admin-setting-local_delegateaccount_settings) :is([role=main], .modal)) .text-muted {

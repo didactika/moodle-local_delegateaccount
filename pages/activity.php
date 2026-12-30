@@ -74,6 +74,7 @@ echo $OUTPUT->render_from_template('local_delegateaccount/activity/page', [
         'delegationid' => $delegationid,
         'mindate' => $day((int)$delegation->timestart),
         'maxdate' => $day($accessend > 0 ? min($accessend, time()) : time()),
+        'timezone' => core_date::get_user_timezone(),
     ]),
 ]);
 echo $OUTPUT->footer();
