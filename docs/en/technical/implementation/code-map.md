@@ -10,21 +10,21 @@ sourceOfTruth: code
 | Model element | Kind | Code location | Verified |
 | --- | --- | --- | --- |
 | Delegation | entity | `db/install.xml:2` | yes |
-| AuthorisedUser | entity | `classes/manager.php:61` | yes |
-| DelegatedAccount | entity | `classes/manager.php:165` | yes |
+| AuthorisedUser | entity | `classes/manager.php:64` | yes |
+| DelegatedAccount | entity | `classes/manager.php:168` | yes |
 | SessionPermission | entity | `classes/session_capabilities.php:41` | yes |
-| DelegatedSession | entity | `classes/manager.php:367` | yes |
+| DelegatedSession | entity | `classes/manager.php:370` | yes |
 | Notification | entity | `classes/notification_manager.php:26` | yes |
 | SiteLimits | entity | `settings.php:39` | yes |
-| ActivityRecord | entity | `classes/manager.php:1218` | yes |
+| ActivityRecord | entity | `classes/manager.php:1256` | yes |
 | DelegationController | class | `classes/manager.php:26` | yes |
 | SessionController | class | `classes/hook/after_config.php:30` | yes |
 | SessionPermissionController | class | `classes/session_capabilities.php:41` | yes |
 | NotificationController | class | `classes/notification_manager.php:26` | yes |
 | ActivityRecordController | class | `classes/external/get_activity_list.php:35` | yes |
 | SiteLimitsController | class | `settings.php:34` | yes |
-| Status of a delegation | method | `classes/manager.php:815` | yes |
-| Decision of access | method | `classes/manager.php:325` | yes |
+| Status of a delegation | method | `classes/manager.php:853` | yes |
+| Decision of access | method | `classes/manager.php:328` | yes |
 | Management permissions | class | `classes/permission.php:34` | yes |
 | Lists | class | `classes/local/listing.php:30` | yes |
 | Rows of the lists | class | `classes/output/exporter.php:33` | yes |

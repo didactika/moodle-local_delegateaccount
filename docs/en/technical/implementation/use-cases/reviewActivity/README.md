@@ -22,8 +22,8 @@ Design: [README](../../../design/use-cases/reviewActivity/README.md)
 | `pages/activity.php` | page | `pages/activity.php:33` | yes |
 | `ActivityList` | component | `js/esm/src/ActivityList.tsx:122` | yes |
 | `get_activity_list::execute` | web service | `classes/external/get_activity_list.php:67` | yes |
-| `manager::get_delegation_activity_page` | method | `classes/manager.php:1218` | yes |
-| `manager::get_delegation_log_selector` | method | `classes/manager.php:1182` | yes |
+| `manager::get_delegation_activity_page` | method | `classes/manager.php:1256` | yes |
+| `manager::get_delegation_log_selector` | method | `classes/manager.php:1220` | yes |
 
 ## Tests
 

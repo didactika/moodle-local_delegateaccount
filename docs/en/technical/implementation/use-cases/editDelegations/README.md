@@ -22,8 +22,8 @@ Design: [README](../../../design/use-cases/editDelegations/README.md)
 | `DelegationActions` | component | `js/esm/src/DelegationActions.tsx:63` | yes |
 | `bulk_edit_dynamic_form::validation` | method | `classes/form/bulk_edit_dynamic_form.php:56` | yes |
 | `bulk_edit_dynamic_form::process_dynamic_submission` | method | `classes/form/bulk_edit_dynamic_form.php:90` | yes |
-| `manager::update_delegations` | method | `classes/manager.php:762` | yes |
-| `manager::validate_update` | method | `classes/manager.php:1429` | yes |
+| `manager::update_delegations` | method | `classes/manager.php:800` | yes |
+| `manager::validate_update` | method | `classes/manager.php:1467` | yes |
 
 ## Tests
 

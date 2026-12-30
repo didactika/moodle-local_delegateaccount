@@ -20,8 +20,8 @@ Design: [README](../../../design/use-cases/openDelegation/README.md)
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
 | `pages/delegation.php` | page | `pages/delegation.php:36` | yes |
-| `manager::get_delegation_status` | method | `classes/manager.php:815` | yes |
-| `manager::get_delegation_display_end` | method | `classes/manager.php:863` | yes |
+| `manager::get_delegation_status` | method | `classes/manager.php:853` | yes |
+| `manager::get_delegation_display_end` | method | `classes/manager.php:901` | yes |
 | `session_capabilities::get_overrides` | method | `classes/session_capabilities.php:72` | yes |
 
 ## Tests

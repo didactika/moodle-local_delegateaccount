@@ -149,6 +149,7 @@ Settings are located at **Site administration > Plugins > Local plugins > Delega
 | Protect site administrator accounts | On | Site administrators cannot be delegated, and an existing delegation stops working if its account becomes an administrator |
 | Maximum records per bulk action | 100 | How many delegations one bulk action can create, edit or revoke. Enter `0` for no limit |
 | Delegated accounts shown in the user menu | 10 | Accounts listed in the user menu before **View all delegated accounts**. Enter `0` to list them all |
+| Days to keep ended delegations | 0 | Delegations that expired or were revoked more than this number of days ago are deleted by a daily task, with their session permissions. Enter `0` to keep them forever. Current and scheduled delegations are never deleted |
 
 > [!CAUTION]
 > With **Protect site administrator accounts** turned off, an authorised user with a delegation to an administrator can log in as that administrator and take full control of the site.
@@ -164,11 +165,11 @@ Settings are located at **Site administration > Plugins > Local plugins > Delega
 > [!TIP]
 > Use **Send a test notification**, in the same tab, to receive the saved messages of an action in one language, as each of the two recipients would. Save your changes first.
 
-Each recipient gets the notification in their profile language, or in the site language when theirs is not installed. Messages use the **Delegated account notifications** provider, sent as web and email notifications by default; users and administrators can change that in the usual notification preferences.
+Each recipient gets the notification in their profile language, or in the site language when theirs is not installed. Messages use the **Delegated account notifications** provider, sent as web and email notifications by default; users and administrators can change that in the usual notification preferences. Emails are sent by the support contact of the site, set in **Site administration > Server > Support contact**, or from the no-reply address under the name of the site when there is none, and the signature of the built-in message shows that contact.
 
 ### Messages
 
-The **Messages** tab has one subject and one message for each action (access granted or revoked), each recipient (the authorised user or the delegated account) and each installed language. The **Message** and **Language** menus choose which one the page shows, and are not saved. Empty fields use the built-in text, and the page lists the placeholders that both accept.
+The **Messages** tab has one subject and one message for each action (access granted or revoked), each recipient (the authorised user or the delegated account) and each installed language. The **Message** and **Language** menus choose which one the page shows, and are not saved. Empty fields use the built-in text, and the page lists the placeholders that both accept. The built-in message is signed by the support contact of the site, who also sends the email; without one it comes from the no-reply address under the name of the site and has no signature.
 
 ### Session permissions
 
