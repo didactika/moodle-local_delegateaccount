@@ -34,3 +34,4 @@ A test marked as passing ran with the last automatic checks of the branch. A flo
 | UC-017 | Export the data of a person | [card](./use-cases/exportUserData/README.md) |
 | UC-018 | Delete the data of a person | [card](./use-cases/deleteUserData/README.md) |
 | UC-019 | Revoke the delegations of a deleted account | [card](./use-cases/revokeDeletedAccount/README.md) |
+| UC-020 | Delete old ended delegations | [card](./use-cases/purgeHistory/README.md) |

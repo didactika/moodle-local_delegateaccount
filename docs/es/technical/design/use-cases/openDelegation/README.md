@@ -20,8 +20,8 @@ Análisis: [README](../../../analysis/use-cases/openDelegation/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `pages/delegation.php` | página | `pages/delegation.php:34` |
-| `manager::get_delegation_status` | método | `classes/manager.php:815` |
-| `manager::get_delegation_display_end` | método | `classes/manager.php:863` |
+| `manager::get_delegation_status` | método | `classes/manager.php:853` |
+| `manager::get_delegation_display_end` | método | `classes/manager.php:901` |
 | `session_capabilities::get_overrides` | método | `classes/session_capabilities.php:72` |
 
 ## Secuencia

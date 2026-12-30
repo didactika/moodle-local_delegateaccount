@@ -17,7 +17,7 @@ A_AuthorisedUser --> UC_openDelegatedAccount
 A_AuthorisedUser --> UC_findAccounts
 
 legend
-  Not drawn: 17 use cases of other actors
+  Not drawn: 18 use cases of other actors
 end legend
 
 @enduml

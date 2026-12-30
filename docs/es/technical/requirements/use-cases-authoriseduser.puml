@@ -17,7 +17,7 @@ A_AuthorisedUser --> UC_openDelegatedAccount
 A_AuthorisedUser --> UC_findAccounts
 
 legend
-  No dibujados: 17 casos de uso de otros actores
+  No dibujados: 18 casos de uso de otros actores
 end legend
 
 @enduml

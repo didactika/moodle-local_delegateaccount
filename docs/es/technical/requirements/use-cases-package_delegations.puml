@@ -14,6 +14,7 @@ rectangle "local_delegateaccount" {
     usecase "Editar el periodo de delegaciones" as UC_editDelegations
     usecase "Buscar personas y delegaciones" as UC_findDelegations
     usecase "Revocar las delegaciones de una cuenta eliminada" as UC_revokeDeletedAccount
+    usecase "Eliminar las delegaciones terminadas antiguas" as UC_purgeHistory
   }
 }
 
@@ -22,6 +23,7 @@ A_Manager --> UC_revokeDelegations
 A_Manager --> UC_editDelegations
 A_Manager --> UC_findDelegations
 A_System --> UC_revokeDeletedAccount
+A_System --> UC_purgeHistory
 
 legend
   No dibujados: 14 casos de uso de otros paquetes

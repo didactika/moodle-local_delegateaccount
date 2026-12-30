@@ -21,7 +21,7 @@ Analysis: [README](../../../analysis/use-cases/testNotification/README.md)
 | --- | --- | --- |
 | `pages/testnotification.php` | page | `pages/testnotification.php:32` |
 | `test_notification_form` | class | `classes/form/test_notification_form.php:32` |
-| `notification_manager::send_test` | method | `classes/notification_manager.php:126` |
+| `notification_manager::send_test` | method | `classes/notification_manager.php:129` |
 
 ## Sequence
 

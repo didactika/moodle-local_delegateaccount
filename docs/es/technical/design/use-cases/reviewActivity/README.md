@@ -22,8 +22,8 @@ Análisis: [README](../../../analysis/use-cases/reviewActivity/README.md)
 | `pages/activity.php` | página | `pages/activity.php:33` |
 | `activity` | script | `amd/src/activity.js:92` |
 | `get_activity_list::execute` | servicio web | `classes/external/get_activity_list.php:67` |
-| `manager::get_delegation_activity_page` | método | `classes/manager.php:1218` |
-| `manager::get_delegation_log_selector` | método | `classes/manager.php:1182` |
+| `manager::get_delegation_activity_page` | método | `classes/manager.php:1256` |
+| `manager::get_delegation_log_selector` | método | `classes/manager.php:1220` |
 
 ## Secuencia
 

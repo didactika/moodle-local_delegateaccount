@@ -4,7 +4,7 @@ summary: Las dos condiciones que deben cumplirse, la vida de una delegación y c
 order: 20
 ---
 
-Delegar cuenta no abre cuentas por sí mismo. Decide si se puede usar **Entrar como** de Moodle para un par de usuarios concreto en un momento concreto.
+El plugin Cuentas delegadas no abre cuentas por sí mismo. Decide si se puede usar **Entrar como** de Moodle para un par de usuarios concreto en un momento concreto.
 
 ## Dos condiciones
 
@@ -20,7 +20,7 @@ El estado se calcula a partir de las fechas, no se guarda.
 | Programada | Todavía no ha llegado la fecha de inicio |
 | Activa | La cuenta se puede abrir ahora |
 | Caducada | La fecha de fin ha pasado |
-| Revocada | Alguien la ha terminado. Las delegaciones revocadas se conservan |
+| Revocada | Alguien la ha terminado. Las delegaciones revocadas se conservan, salvo que el sitio [elimine las antiguas](page:reference/settings) |
 
 Para volver a dar acceso cuando una delegación caduca, [créala de nuevo](page:guides/managers/create-delegations) o [edita su periodo](page:guides/managers/edit-delegation-period). La nueva delegación conserva los permisos de sesión de la que sustituye, y la antigua queda en el historial como caducada.
 

@@ -28,10 +28,7 @@
       "side": "left"
     },
     {
-      "selector": {
-        "en": "#local_delegateaccount_permissions button:has-text(\"Prohibit\") >> nth=0",
-        "es": "#local_delegateaccount_permissions button:has-text(\"Prohibir\") >> nth=0"
-      },
+      "selector": "#local_delegateaccount_permissions button[role=radio][data-permission=\"-1000\"] >> nth=0",
       "side": "bottom"
     }
   ],

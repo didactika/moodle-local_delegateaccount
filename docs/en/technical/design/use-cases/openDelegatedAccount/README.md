@@ -22,8 +22,8 @@ Analysis: [README](../../../analysis/use-cases/openDelegatedAccount/README.md)
 | `pages/loginas.php` | page | `pages/loginas.php:29` |
 | `before_top_of_body::execute` | method | `classes/hook/before_top_of_body.php:35` |
 | `extend_user_menu::execute` | method | `classes/hook/extend_user_menu.php:35` |
-| `manager::get_delegated_access_error` | method | `classes/manager.php:325` |
-| `manager::start_delegated_session` | method | `classes/manager.php:367` |
+| `manager::get_delegated_access_error` | method | `classes/manager.php:328` |
+| `manager::start_delegated_session` | method | `classes/manager.php:370` |
 
 ## Sequence
 

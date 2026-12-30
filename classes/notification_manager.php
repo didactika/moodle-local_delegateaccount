@@ -39,6 +39,7 @@ class notification_manager {
     /** Placeholders that subjects and messages may use. */
     public const PLACEHOLDERS = [
         'recipient',
+        'recipientfirstname',
         'authoriseduser',
         'delegateduser',
         'actor',
@@ -47,6 +48,8 @@ class notification_manager {
         'sitefullname',
         'siteurl',
         'accountsurl',
+        'supportname',
+        'supportemail',
     ];
 
     /**
@@ -304,7 +307,10 @@ class notification_manager {
         \stdClass $recipient,
         string $language
     ): array {
-        global $CFG, $SITE;
+        global $CFG;
+
+        $contact = self::get_support_contact();
+        $hideemail = isset($CFG->supportavailability) && (int)$CFG->supportavailability === CONTACT_SUPPORT_DISABLED;
 
         $previouslanguage = force_current_language($language);
         try {
@@ -318,37 +324,79 @@ class notification_manager {
 
         return [
             'recipient' => fullname($recipient),
+            'recipientfirstname' => (string)$recipient->firstname,
             'authoriseduser' => fullname($authoriseduser),
             'delegateduser' => fullname($delegateduser),
             'actor' => $actor ? fullname($actor) : '',
             'timestart' => $timestart,
             'timeend' => $timeend,
-            'sitefullname' => format_string($SITE->fullname, true, ['context' => \context_system::instance(), 'escape' => false]),
+            'sitefullname' => self::get_site_name(),
             'siteurl' => $CFG->wwwroot,
             'accountsurl' => (new \moodle_url('/local/delegateaccount/pages/accounts.php'))->out(false),
+            'supportname' => $contact ? trim(fullname($contact)) : '',
+            'supportemail' => $contact && !$hideemail ? (string)$contact->email : '',
         ];
     }
 
     /**
-     * Returns the user that notifications come from: the no-reply address, named after the site.
+     * Returns the user that notifications come from: the support contact of the site.
      *
-     * The name is what mail programs show as the sender, so recipients see the site rather than "No reply".
+     * Without a support contact they come from the no-reply address, named after the site. The name is what
+     * mail programs show as the sender, so recipients see the site rather than "No reply".
      *
      * @return \stdClass Sender user record.
      */
     private static function get_sender(): \stdClass {
+        return self::get_support_contact() ?? self::name_after_site(clone \core_user::get_noreply_user());
+    }
+
+    /**
+     * Returns the support contact set for the site, as a support user or a support email address.
+     *
+     * Core falls back to the main administrator when neither is set, which is not a support contact here.
+     * A support email address without a support name is named after the site.
+     *
+     * @return \stdClass|null Support contact user record, or null when the site has none.
+     */
+    private static function get_support_contact(): ?\stdClass {
+        global $CFG;
+
+        if (empty($CFG->supportuserid) && empty($CFG->supportemail)) {
+            return null;
+        }
+
+        // Core caches the support user, so changes go to a copy.
+        $contact = clone \core_user::get_support_user();
+        // For an address without a name, core puts the name of the no-reply user.
+        $unnamed = empty($CFG->supportuserid) && trim((string)($CFG->supportname ?? '')) === '';
+
+        return $unnamed || trim(fullname($contact)) === '' ? self::name_after_site($contact) : $contact;
+    }
+
+    /**
+     * Replaces the name of a user record with the full name of the site.
+     *
+     * @param \stdClass $user User record to rename.
+     * @return \stdClass The same record.
+     */
+    private static function name_after_site(\stdClass $user): \stdClass {
+        foreach (\core_user\fields::get_name_fields() as $field) {
+            $user->$field = '';
+        }
+        $user->firstname = self::get_site_name();
+
+        return $user;
+    }
+
+    /**
+     * Returns the full name of the site as plain text.
+     *
+     * @return string Site name.
+     */
+    private static function get_site_name(): string {
         global $SITE;
 
-        $sender = clone \core_user::get_noreply_user();
-        foreach (\core_user\fields::get_name_fields() as $field) {
-            $sender->$field = '';
-        }
-        $sender->firstname = format_string($SITE->fullname, true, [
-            'context' => \context_system::instance(),
-            'escape' => false,
-        ]);
-
-        return $sender;
+        return format_string($SITE->fullname, true, ['context' => \context_system::instance(), 'escape' => false]);
     }
 
     /**
@@ -389,10 +437,6 @@ class notification_manager {
         $settingaction = self::get_setting_action($action);
 
         $context = [
-            'footer' => $string('notificationfooter', (object)[
-                'siteurl' => $escaped['siteurl'],
-                'sitefullname' => $escaped['sitefullname'],
-            ]),
             'preferencesurl' => (new \moodle_url('/message/notificationpreferences.php'))->out(false),
             'preferences' => $string('notificationpreferences'),
         ];
@@ -415,9 +459,11 @@ class notification_manager {
         $names->delegateduser = \html_writer::tag('strong', $escaped['delegateduser']);
         $names->siteurl = \html_writer::link($values['siteurl'], s(preg_replace('#^https?://#', '', $values['siteurl'])));
 
+        $firstname = $values['recipientfirstname'];
+
         return $OUTPUT->render_from_template('local_delegateaccount/notification/message', $context + [
             'hascustomcontent' => false,
-            'greeting' => $string('notificationgreeting', $values['recipient']),
+            'greeting' => $string('notificationgreeting', trim($firstname) !== '' ? $firstname : $values['recipient']),
             'summary' => $string('notification_' . $settingaction . '_' . $audience, $names),
             'detail' => $action === self::ACTION_CREATED
                 ? $string('notification_' . $settingaction . '_' . $audience . '_detail', $names)
@@ -427,11 +473,14 @@ class notification_manager {
             'timestart' => $values['timestart'],
             'accessends' => $string('notificationaccessends'),
             'timeend' => $values['timeend'],
-            'buttonurl' => $isauthorised ? $values['accountsurl'] : $values['siteurl'],
-            'buttontext' => $isauthorised
+            'linkurl' => $isauthorised ? $values['accountsurl'] : $values['siteurl'],
+            'linktext' => $isauthorised
                 ? $string('notificationviewaccounts')
                 : $string('notificationgotosite', $values['sitefullname']),
             'supportmessage' => $string('notificationsupportmessage'),
+            'hassignature' => $values['supportname'] !== '',
+            'supportname' => $values['supportname'],
+            'supportemail' => $values['supportemail'],
         ]);
     }
 

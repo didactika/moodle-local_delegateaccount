@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Sistema" as actor1
+
+package "Delegaciones" as pkg {
+  rectangle "Entrada" <<externalLayer>> {
+    boundary "HistoryPurge" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DelegationController" as DelegationController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Delegación" as Delegation
+  }
+}
+
+actor1 -down-> view : 1: tarea diaria
+view -down-> DelegationController : 2: purge()
+DelegationController -down-> Delegation : 3: findEnded(), delete()
+
+@enduml

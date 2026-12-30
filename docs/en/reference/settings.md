@@ -4,7 +4,7 @@ summary: "Every setting of the plugin: delegation limits, user menu, notificatio
 order: 80
 ---
 
-**Site administration > Plugins > Local plugins > Delegated account settings** has four tabs: **Delegations**, **Notifications**, **Messages** and **Session permissions**. All settings belong to `local_delegateaccount`. The plugin has no scheduled tasks.
+**Site administration > Plugins > Local plugins > Delegated account settings** has four tabs: **Delegations**, **Notifications**, **Messages** and **Session permissions**. All settings belong to `local_delegateaccount`. The scheduled task **Delete old ended delegations** (`\local_delegateaccount\task\purge_history`) runs every day.
 
 ## Delegations
 
@@ -16,6 +16,9 @@ order: 80
 | Protect site administrator accounts | `protectprivilegedtargets` | On | Administrators cannot be delegated, and a delegation stops working if its account becomes one |
 | Maximum records per bulk action | `maxbulkoperations` | 100 | Delegations one bulk action can create, edit or revoke. `0` means no limit |
 | Delegated accounts shown in the user menu | `usermenulimit` | 10 | Accounts listed before **View all delegated accounts**. `0` lists all |
+| Days to keep ended delegations | `historyretentiondays` | 0 | Delegations that expired or were revoked more than this number of days ago are deleted. `0` keeps them forever |
+
+The age is counted from the revocation or, when there was none, from the end date. The daily task deletes each old delegation with its session permissions: it leaves the lists and their counts, its activity can no longer be opened, links to it in the logs no longer work and data exports do not include it. The events in the logs are kept as the log settings of the site say. Current and scheduled delegations are never deleted. A new delegation for the same two accounts no longer takes the permissions of a deleted expired one.
 
 ## Notifications
 
@@ -36,7 +39,7 @@ order: 80
 | Subject | `notificationsubject_<action>_<audience>_<language>` | Empty | Plain text. Empty uses the built-in subject |
 | Message text | `notificationtemplate_<action>_<audience>_<language>` | Empty | HTML. Empty uses the built-in message |
 
-`<action>` is `granted` or `revoked`, and `<audience>` is `authorised` or `target`, for every installed language. The placeholders are `{$a->recipient}`, `{$a->authoriseduser}`, `{$a->delegateduser}`, `{$a->actor}`, `{$a->timestart}`, `{$a->timeend}`, `{$a->sitefullname}`, `{$a->siteurl}` and `{$a->accountsurl}`.
+`<action>` is `granted` or `revoked`, and `<audience>` is `authorised` or `target`, for every installed language. The placeholders are `{$a->recipient}`, `{$a->recipientfirstname}`, `{$a->authoriseduser}`, `{$a->delegateduser}`, `{$a->actor}`, `{$a->timestart}`, `{$a->timeend}`, `{$a->sitefullname}`, `{$a->siteurl}`, `{$a->accountsurl}`, `{$a->supportname}` and `{$a->supportemail}`.
 
 ## Session permissions
 

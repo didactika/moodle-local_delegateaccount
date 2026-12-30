@@ -22,7 +22,7 @@ Design: [README](../../../design/use-cases/deleteUserData/README.md)
 | `provider::delete_data_for_user` | method | `classes/privacy/provider.php:317` | yes |
 | `provider::delete_user_data` | method | `classes/privacy/provider.php:351` | yes |
 | `session_capabilities::delete_for_delegations` | method | `classes/session_capabilities.php:273` | yes |
-| `manager::end_sessions` | method | `classes/manager.php:435` | yes |
+| `manager::end_sessions` | method | `classes/manager.php:438` | yes |
 
 ## Tests
 

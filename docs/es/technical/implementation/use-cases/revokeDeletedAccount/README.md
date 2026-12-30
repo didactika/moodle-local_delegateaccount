@@ -20,7 +20,7 @@ Diseño: [README](../../../design/use-cases/revokeDeletedAccount/README.md)
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
 | `observer::user_deleted` | método | `classes/observer.php:43` | sí |
-| `manager::revoke_delegations_of_user` | método | `classes/manager.php:697` | sí |
+| `manager::revoke_delegations_of_user` | método | `classes/manager.php:700` | sí |
 | `environment::installed` | método | `classes/environment.php:38` | sí |
 
 ## Pruebas

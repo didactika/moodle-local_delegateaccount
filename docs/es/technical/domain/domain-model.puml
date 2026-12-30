@@ -43,6 +43,7 @@ package "Nivel 4 - Apoyo\n " <<level4>> {
     maxbulkoperations
     protectprivilegedtargets
     usermenulimit
+    historyretentiondays
   }
   class "Registro de actividad" as ActivityRecord
 }

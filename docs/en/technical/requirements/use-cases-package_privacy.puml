@@ -17,7 +17,7 @@ A_System --> UC_exportUserData
 A_System --> UC_deleteUserData
 
 legend
-  Not drawn: 17 use cases of other packages
+  Not drawn: 18 use cases of other packages
 end legend
 
 @enduml

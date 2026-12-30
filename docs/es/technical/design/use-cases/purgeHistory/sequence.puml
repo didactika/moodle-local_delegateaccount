@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+participant "Moodle" as M
+participant "purge_history" as task
+participant "manager" as mgr
+participant "session_capabilities" as caps
+M -> task : execute()
+task -> mgr : purge_history()
+loop cada lote, A1 ninguno
+  mgr -> mgr : end_sessions()
+  mgr -> caps : delete_for_delegations()
+  mgr -> mgr : delete_records_list()
+end
+mgr --> task : eliminadas
+
+@enduml

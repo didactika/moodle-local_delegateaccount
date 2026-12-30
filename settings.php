@@ -93,6 +93,13 @@ if ($hassiteconfig) {
             100,
             PARAM_INT
         ));
+        $delegations->add(new admin_setting_configtext(
+            'local_delegateaccount/historyretentiondays',
+            get_string('historyretentiondays', 'local_delegateaccount'),
+            get_string('historyretentiondays_desc', 'local_delegateaccount'),
+            0,
+            PARAM_INT
+        ));
         $delegations->add(new admin_setting_heading(
             'local_delegateaccount/usermenuheading',
             get_string('settings_usermenu', 'local_delegateaccount'),

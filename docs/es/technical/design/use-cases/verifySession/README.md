@@ -20,9 +20,9 @@ Análisis: [README](../../../analysis/use-cases/verifySession/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `after_config::execute` | método | `classes/hook/after_config.php:39` |
-| `manager::end_invalid_delegated_session` | método | `classes/manager.php:469` |
+| `manager::end_invalid_delegated_session` | método | `classes/manager.php:472` |
 | `session_capabilities::apply` | método | `classes/session_capabilities.php:357` |
-| `manager::record_use` | método | `classes/manager.php:391` |
+| `manager::record_use` | método | `classes/manager.php:394` |
 | `observer::access_changed` | método | `classes/observer.php:32` |
 
 ## Secuencia

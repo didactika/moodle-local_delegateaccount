@@ -20,9 +20,9 @@ Análisis: [README](../../../analysis/use-cases/setSiteLimits/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `settings.php` | página | `settings.php:39` |
-| `manager::get_delegation_limit_error` | método | `classes/manager.php:1456` |
-| `manager::get_bulk_operation_error` | método | `classes/manager.php:1505` |
-| `manager::protect_privileged_targets` | método | `classes/manager.php:504` |
+| `manager::get_delegation_limit_error` | método | `classes/manager.php:1494` |
+| `manager::get_bulk_operation_error` | método | `classes/manager.php:1543` |
+| `manager::protect_privileged_targets` | método | `classes/manager.php:507` |
 
 ## Secuencia
 

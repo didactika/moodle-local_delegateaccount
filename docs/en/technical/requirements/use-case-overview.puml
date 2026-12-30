@@ -11,7 +11,7 @@ actor "Manager" as A_Manager
 actor "System" as A_System
 
 rectangle "local_delegateaccount" {
-  rectangle "Delegations\n5 use cases" as P_Delegations
+  rectangle "Delegations\n6 use cases" as P_Delegations
   rectangle "Sessions\n3 use cases" as P_Sessions
   rectangle "Permissions\n2 use cases" as P_Permissions
   rectangle "Audit\n2 use cases" as P_Audit

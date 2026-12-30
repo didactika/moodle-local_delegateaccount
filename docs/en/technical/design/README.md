@@ -11,7 +11,7 @@ sourceOfTruth: code
 
 Delegate account is a Moodle local plugin with three layers:
 
-- **Entry points**: seven pages, eighteen web services, three hooks, two forms in a window, an observer of the changes of roles and the deleted accounts, and the privacy class.
+- **Entry points**: seven pages, eighteen web services, three hooks, two forms in a window, an observer of the changes of roles and the deleted accounts, the privacy class and one scheduled task.
 - **Services**: `manager` holds the rules of the delegations, `session_capabilities` keeps and applies the session permissions, `notification_manager` sends the messages, `permission` says who may do each action, `listing` reads the lists page by page and `environment` says whether the tables are ready.
 - **Persistence**: three tables, the settings of the plugin and one cache (`db/caches.php:27`).
 
@@ -23,7 +23,7 @@ Each screen has one script in `amd/src` that calls the web services and draws th
 2. Their current delegation to the account is active.
 3. The account exists, is not suspended, is not the guest and is not of a protected administrator.
 
-The three are read together (`classes/manager.php:325`), when the account is opened and on every request of the session (`classes/manager.php:469`).
+The three are read together (`classes/manager.php:328`), when the account is opened and on every request of the session (`classes/manager.php:472`).
 
 ## How the session permissions are applied
 
@@ -83,3 +83,4 @@ The three are read together (`classes/manager.php:325`), when the account is ope
 | UC-017 | [Export the data of a person](./use-cases/exportUserData/README.md) | [sequence](./use-cases/exportUserData/sequence.svg) |
 | UC-018 | [Delete the data of a person](./use-cases/deleteUserData/README.md) | [sequence](./use-cases/deleteUserData/sequence.svg) |
 | UC-019 | [Revoke the delegations of a deleted account](./use-cases/revokeDeletedAccount/README.md) | [sequence](./use-cases/revokeDeletedAccount/sequence.svg) |
+| UC-020 | [Delete old ended delegations](./use-cases/purgeHistory/README.md) | [sequence](./use-cases/purgeHistory/sequence.svg) |

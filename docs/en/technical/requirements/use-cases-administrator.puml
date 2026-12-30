@@ -27,7 +27,7 @@ A_Administrator --> UC_setSiteLimits
 A_Administrator --> UC_configureNotifications
 
 legend
-  Not drawn: 14 use cases of other actors
+  Not drawn: 15 use cases of other actors
 end legend
 
 @enduml

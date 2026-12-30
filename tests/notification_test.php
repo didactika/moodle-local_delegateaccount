@@ -74,11 +74,11 @@ final class notification_test extends \advanced_testcase {
         }
 
         $authorised = $this->text($messages[(int)$this->realuser->id]);
-        $this->assertStringContainsString('Dear Ada Authorised,', $authorised);
-        $this->assertStringContainsString('you have been granted delegated access to the account of Tom Target', $authorised);
+        $this->assertStringContainsString('Hi Ada,', $authorised);
+        $this->assertStringContainsString('You have been granted delegated access to the account of Tom Target', $authorised);
 
         $target = $this->text($messages[(int)$this->target->id]);
-        $this->assertStringContainsString('Dear Tom Target,', $target);
+        $this->assertStringContainsString('Hi Tom,', $target);
         $this->assertStringContainsString('Ada Authorised has been granted delegated access to your account', $target);
     }
 
@@ -97,7 +97,7 @@ final class notification_test extends \advanced_testcase {
             $this->assertStringNotContainsString('granted', $message->fullmessagehtml);
         }
         $this->assertStringContainsString(
-            'your delegated access to the account of Tom Target',
+            'Your delegated access to the account of Tom Target',
             $this->text($messages[(int)$this->realuser->id])
         );
         $this->assertStringContainsString(
@@ -149,7 +149,7 @@ final class notification_test extends \advanced_testcase {
         $this->assertStringContainsString('Ada Authorised ya no accede', $this->text($messages[(int)$this->target->id]));
         $this->assertSame('PHPUnit test site: Delegated account access revoked', $messages[(int)$this->realuser->id]->subject);
         $this->assertStringContainsString(
-            'your delegated access to the account of Tom Target',
+            'Your delegated access to the account of Tom Target',
             $this->text($messages[(int)$this->realuser->id])
         );
     }
@@ -204,7 +204,7 @@ final class notification_test extends \advanced_testcase {
 
         $this->assertSame([(int)$this->realuser->id], array_keys($messages));
         $this->assertStringContainsString(
-            'you have been granted delegated access to the account of Tom Target',
+            'You have been granted delegated access to the account of Tom Target',
             $this->text($messages[(int)$this->realuser->id])
         );
 
@@ -288,7 +288,7 @@ final class notification_test extends \advanced_testcase {
         }
         $this->assertSame('[Test: authorised user] PHPUnit test site: Delegated account access revoked', $messages[0]->subject);
         $this->assertStringContainsString(
-            'your delegated access to the account of Sam Example',
+            'Your delegated access to the account of Sam Example',
             $this->text($messages[0])
         );
         $this->assertSame('[Test: delegated account] PHPUnit test site: Delegated account access revoked', $messages[1]->subject);
@@ -341,7 +341,7 @@ final class notification_test extends \advanced_testcase {
         $authorised = $messages[(int)$this->realuser->id];
         $this->assertSame('PHPUnit test site: you can use Tom Target', $authorised->subject);
         $this->assertStringContainsString(
-            'you have been granted delegated access to the account of Tom Target',
+            'You have been granted delegated access to the account of Tom Target',
             $this->text($authorised)
         );
 
@@ -387,12 +387,60 @@ final class notification_test extends \advanced_testcase {
     }
 
     /**
-     * The email comes from the no-reply address under the name of the site.
+     * With a support name and address, the email comes from that contact, who signs the built-in message.
      */
-    public function test_email_sender_is_named_after_the_site(): void {
+    public function test_email_is_sent_and_signed_by_the_support_contact(): void {
         global $CFG;
 
         $CFG->emailfromvia = EMAIL_VIA_NEVER;
+        $this->set_support_contact('Campus support', 'support@example.com');
+
+        $sink = $this->redirectEmails();
+        $this->create_delegation();
+        $emails = $sink->get_messages();
+
+        $this->assertCount(2, $emails);
+        foreach ($emails as $email) {
+            $this->assertMatchesRegularExpression('/^From: "?Campus support"? </m', $email->header);
+            $body = quoted_printable_decode($email->body);
+            $this->assertStringContainsString('Campus support', $body);
+            $this->assertStringContainsString('mailto:support@example.com', $body);
+        }
+    }
+
+    /**
+     * A support user set for the site is the sender.
+     */
+    public function test_the_support_user_is_the_sender(): void {
+        global $CFG;
+
+        $support = $this->getDataGenerator()->create_user([
+            'firstname' => 'Sue',
+            'lastname' => 'Support',
+            'email' => 'sue@example.com',
+        ]);
+        $CFG->supportuserid = $support->id;
+        $CFG->supportavailability = CONTACT_SUPPORT_AUTHENTICATED;
+
+        $sink = $this->redirectMessages();
+        $this->create_delegation();
+
+        $this->assertCount(2, $sink->get_messages());
+        foreach ($sink->get_messages() as $message) {
+            $this->assertSame((int)$support->id, (int)$message->useridfrom);
+            $this->assertStringContainsString('mailto:sue@example.com', $message->fullmessagehtml);
+        }
+    }
+
+    /**
+     * Without a support contact the email comes from the no-reply address under the name of the site, unsigned.
+     */
+    public function test_without_a_support_contact_the_site_is_the_sender(): void {
+        global $CFG;
+
+        $CFG->emailfromvia = EMAIL_VIA_NEVER;
+        $this->set_support_contact('', '');
+
         $sink = $this->redirectEmails();
         $this->create_delegation();
         $emails = $sink->get_messages();
@@ -401,6 +449,64 @@ final class notification_test extends \advanced_testcase {
         foreach ($emails as $email) {
             $this->assertMatchesRegularExpression('/^From: "?PHPUnit test site\s*"? </m', $email->header);
             $this->assertSame('PHPUnit test site: Delegated account access granted', $email->subject);
+            $body = quoted_printable_decode($email->body);
+            $this->assertStringNotContainsString('mailto:', $body);
+            $this->assertStringNotContainsString(get_admin()->email, $body);
+        }
+    }
+
+    /**
+     * The built-in message greets each recipient by first name only.
+     */
+    public function test_built_in_message_greets_by_first_name(): void {
+        $sink = $this->redirectMessages();
+        $this->create_delegation();
+        $messages = $this->index_by_recipient($sink->get_messages());
+
+        $this->assertStringContainsString('<p>Hi Ada,</p>', $messages[(int)$this->realuser->id]->fullmessagehtml);
+        $this->assertStringContainsString('<p>Hi Tom,</p>', $messages[(int)$this->target->id]->fullmessagehtml);
+    }
+
+    /**
+     * Custom subjects and messages can use the first name of the recipient and the support contact.
+     */
+    public function test_first_name_and_support_placeholders(): void {
+        $this->set_support_contact('Campus support', 'support@example.com');
+        $this->set_message('notificationsubject', 'granted', 'en', '{$a->recipientfirstname}, ask {$a->supportname}');
+        $template = '<p>{$a->recipientfirstname}: [{$a->supportemail}] [{$a->supportname}]</p>';
+        $this->set_message('notificationtemplate', 'granted', 'en', $template);
+
+        $sink = $this->redirectMessages();
+        $this->create_delegation();
+        $message = $this->index_by_recipient($sink->get_messages())[(int)$this->target->id];
+
+        $this->assertSame('Tom, ask Campus support', $message->subject);
+        $this->assertStringContainsString('Tom: [support@example.com] [Campus support]', $this->text($message));
+    }
+
+    /**
+     * When contacting support is disabled, the address is neither in the signature nor in the placeholder.
+     */
+    public function test_disabled_support_availability_hides_the_address(): void {
+        global $CFG;
+
+        $this->set_support_contact('Campus support', 'support@example.com');
+        $CFG->supportavailability = CONTACT_SUPPORT_DISABLED;
+
+        $sink = $this->redirectMessages();
+        $id = $this->create_delegation();
+        $this->assertCount(2, $sink->get_messages());
+        foreach ($sink->get_messages() as $message) {
+            $this->assertStringContainsString('<p>Campus support</p>', $message->fullmessagehtml);
+            $this->assertStringNotContainsString('support@example.com', $message->fullmessagehtml);
+        }
+
+        $this->set_message('notificationtemplate', 'revoked', 'en', '<p>[{$a->supportemail}]</p>');
+        $sink->clear();
+        manager::revoke_delegations([$id]);
+        $this->assertCount(2, $sink->get_messages());
+        foreach ($sink->get_messages() as $message) {
+            $this->assertStringContainsString('<p>[]</p>', $message->fullmessagehtml);
         }
     }
 
@@ -417,6 +523,21 @@ final class notification_test extends \advanced_testcase {
             'realuserid' => $this->realuser->id,
         ]));
         $this->assertCount(2, $sink->get_messages());
+    }
+
+    /**
+     * Sets the support contact of the site to a name and address, without a support user.
+     *
+     * @param string $name Support name.
+     * @param string $email Support email address.
+     */
+    private function set_support_contact(string $name, string $email): void {
+        global $CFG;
+
+        $CFG->supportuserid = 0;
+        $CFG->supportname = $name;
+        $CFG->supportemail = $email;
+        $CFG->supportavailability = CONTACT_SUPPORT_AUTHENTICATED;
     }
 
     /**

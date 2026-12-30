@@ -20,7 +20,7 @@ A_Administrator --> UC_testNotification
 A_Administrator --> UC_configureNotifications
 
 legend
-  Not drawn: 16 use cases of other packages
+  Not drawn: 17 use cases of other packages
 end legend
 
 @enduml

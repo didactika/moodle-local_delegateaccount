@@ -51,7 +51,7 @@ How it is done: [Set the limits](page:guides/administrators/set-delegation-limit
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Opens the **Delegations** tab of the settings. | Shows the maximum for each person and for a bulk action, whether an end is needed, the protection of administrators and the accounts of the user menu. |
+| 1 | Opens the **Delegations** tab of the settings. | Shows the maximum for each person and for a bulk action, whether an end is needed, the protection of administrators and the accounts of the user menu, and the days the ended delegations are kept. |
 | 2 | Changes them and saves. | Checks that the numbers are whole and saves them. |
 
 ## Alternative flows
@@ -87,3 +87,4 @@ Behaviour source of truth: [specification.puml](./specification.puml)
 | Protect site administrator accounts | `SiteLimits.protectprivilegedtargets` |
 | Maximum records per bulk action | `SiteLimits.maxbulkoperations` |
 | Delegated accounts shown in the user menu | `SiteLimits.usermenulimit` |
+| Days to keep ended delegations | `SiteLimits.historyretentiondays` |
