@@ -1,18 +1,29 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Administrador" as user <<actor>>
-class "Página de actividad" as screen <<boundary>>
-class "Gestor de delegaciones" as manager <<control>>
-class "Delegación" as delegation <<entity>>
-class "Registro de Moodle" as log <<entity>>
+actor "Gestor" as actor1
 
-user --> screen : 1: elige los filtros
-screen --> manager : 2: actividad(delegación, filtros)
-manager --> delegation : 3: su periodo y sus cuentas
-manager --> log : 4: los eventos de la cuenta, dentro del periodo
+package "Auditoría" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ReviewActivityView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ActivityRecordController" as ActivityRecordController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Delegación" as Delegation
+    entity "Registro de actividad" as ActivityRecord
+  }
+}
+
+actor1 -down-> view : 1: palabras y fechas
+view -down-> ActivityRecordController : 2: listActivity(delegation, search, days)
+ActivityRecordController -down-> Delegation : 3: getPeriod()
+ActivityRecordController -down-> ActivityRecord : 4: hasLog() : boolean
+ActivityRecordController -down-> ActivityRecord : 5: readEvents(period, words)
 
 @enduml

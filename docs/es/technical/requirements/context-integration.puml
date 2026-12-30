@@ -1,0 +1,17 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 70
+skinparam ranksep 45
+top to bottom direction
+title Contexto - Integración
+
+state "TOKEN_READY" as TOKEN_READY
+state "ANSWER_RECEIVED" as ANSWER_RECEIVED
+
+[*] -down-> TOKEN_READY
+TOKEN_READY -down-> ANSWER_RECEIVED : syncDelegations
+ANSWER_RECEIVED -down-> [*]
+
+@enduml

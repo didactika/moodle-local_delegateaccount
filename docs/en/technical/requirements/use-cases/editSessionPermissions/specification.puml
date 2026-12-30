@@ -2,26 +2,34 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
 
 state "editSessionPermissions" as editSessionPermissions {
-  state " " as Editor
-  state " " as Validating
-  state " " as Confirming
-  state " " as Saved
-
-  [*] --> Editor : Administrator opens the permissions
-  Editor --> Validating : Administrator sets capabilities and saves
-  Validating --> Editor : System rejects an unknown capability or permission
-  Validating --> Confirming : System finds that a restriction of the site is lifted
-  Confirming --> Saved : Administrator confirms
-  Confirming --> Editor : Administrator cancels
-  Validating --> Saved : System writes the overrides and triggers the event
-  Saved --> [*]
-
-  note on link
-    Administrator: saves the overrides
-    System: validates, writes, triggers session_permissions_updated
-  end note
+  state "Permissions shown only" as ReadOnly
+  state "Capabilities with their permission" as Editor
+  state "Changes not saved" as Changed
+  state "Lifting restrictions of the site?" as Confirm
+  state "Permissions saved" as Saved
+  state may <<choice>>
+  state allow <<choice>>
+  state lifts <<choice>>
+  [*] -down[bold]-> may : opens Session permissions
+  may -left[dashed]-> ReadOnly : [may not change them] A1
+  ReadOnly -down-> [*]
+  may -down[bold]-> Editor : [may change them]
+  Editor -down[bold]-> Changed : search capabilities, choose the permission
+  Editor -left[dashed]-> Changed : copy from another delegation A3
+  Changed -up-> Editor : discard A2
+  Changed -down[bold]-> allow : save
+  allow -left[dashed]-> Changed : error: [Allow, not an administrator] A4
+  allow -down[bold]-> lifts
+  lifts -right[dashed]-> Confirm : [lifts a restriction] A5
+  Confirm -up-> Changed : cancel A5
+  Confirm -down-> Saved : confirm
+  lifts -down[bold]-> Saved : [does not]
+  Saved -down[bold]-> [*]
 }
 
 @enduml

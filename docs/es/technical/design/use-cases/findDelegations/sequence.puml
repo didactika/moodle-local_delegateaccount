@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Gestor" as A
+participant "manage.php" as page
+participant "manager" as mgr
+participant "servicio web de la lista" as ws
+participant "listing" as ls
+A -> page : tab
+page -> mgr : needs_role_setup()
+page --> A : A1 cómo dar el permiso
+A -> ws : search, status, sort, page
+ws -> ls : users() / delegations()
+ls -> ls : counts()
+ls --> ws : total, filas, recuentos
+ws --> A : filas; A2 sin resultados
+A -> page : A3 delegations.php de una persona
+page -> ls : initial_status()
+
+@enduml

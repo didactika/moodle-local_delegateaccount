@@ -1,0 +1,14 @@
+@startsalt
+{+
+  <b>Alex Ejemplo como Sam Muestra
+  {/ <b>Resumen | Permisos de sesión }
+  {
+    Estado | Activa
+    Periodo | 29/12/2026 - 15/01/2027
+    Último uso | 28/12/2026 10:15
+  }
+  <b>Historial
+  Creada por Robin Doe
+  {[Editar periodo] | [Ver la actividad delegada] | [Revocar]}
+}
+@endsalt

@@ -19,14 +19,16 @@ Diseño: [README](../../../design/use-cases/revokeDelegations/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `manager::revoke_delegations` | servicio | `classes/manager.php` | sí |
-| `manager::end_sessions` | servicio | `classes/manager.php` | sí |
-| Evento de revocación | evento | `classes/event/delegation_revoked.php` | sí |
+| `confirmRevoke` | script | `amd/src/local/delegations/actions.js:86` | sí |
+| `revoke_delegations::execute` | servicio web | `classes/external/revoke_delegations.php:56` | sí |
+| `manager::revoke_delegations` | método | `classes/manager.php:638` | sí |
+| `manager::end_sessions` | método | `classes/manager.php:435` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Revocar solo afecta a las delegaciones elegidas | flujo principal, RN-010 | `tests/manager_test.php` |
-| Una sesión revocada termina | RN-011 | `tests/delegated_session_test.php` |
-| Recorrido Behat de una revocación | flujo principal | `tests/behat/delegated_accounts.feature` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| An administrator revokes a delegation | flujo principal | `tests/behat/delegated_accounts.feature:56` | pasa |
+| Revoking a delegation ends the session that is using it | flujo principal, RN-011 | `tests/behat/delegated_accounts.feature:71` | pasa |
+| delegation_lifecycle_preserves_audit_evidence | A3, RN-010 | `tests/manager_test.php:91` | pasa |
+| Sin prueba automática | A1, A2 |  | sin ejecutar |

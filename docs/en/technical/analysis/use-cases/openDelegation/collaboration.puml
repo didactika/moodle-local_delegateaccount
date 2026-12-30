@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Manager" as actor1
+
+package "Audit" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "OpenDelegationView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DelegationController" as DelegationController
+    control "SessionPermissionController" as SessionPermissionController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Delegation" as Delegation
+    entity "AuthorisedUser" as AuthorisedUser
+    entity "SessionPermission" as SessionPermission
+  }
+}
+
+actor1 -down-> view : 1: delegation
+view -down-> DelegationController : 2: openDelegation(delegation)
+DelegationController -down-> Delegation : 3: isRevoked(), readHistory()
+DelegationController -down-> AuthorisedUser : 4: readName()
+view -down-> SessionPermissionController : 5: countPermissions(delegation)
+SessionPermissionController -down-> SessionPermission : 6: readPermissions()
+
+@enduml

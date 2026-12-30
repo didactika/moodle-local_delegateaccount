@@ -16,7 +16,7 @@ A teacher, or any person who holds `local/delegateaccount:use`, with an active d
 
 ![The user menu (1) open on Delegated accounts, with the account to choose (2)](asset:en/user-menu.png)
 
-<video src="asset:en/open-account.mp4" controls></video>
+<video src="asset:en/open-account.mp4" poster="asset:en/open-account-poster.png" width="1280" height="800" controls aria-label="Opening a delegated account from the user menu"><a href="asset:en/open-account.mp4">Watch the video</a></video>
 
 You go to the Dashboard of that account. You see **You are logged in as** and the name of the account next to your own menu.
 

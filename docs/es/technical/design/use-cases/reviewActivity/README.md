@@ -1,13 +1,13 @@
 ---
 id: UC-005
 name: reviewActivity
-title: Revisar la actividad delegada
+title: Revisar la actividad de una delegación
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-005 Revisar la actividad delegada — realización del diseño
+# UC-005 Revisar la actividad de una delegación — realización del diseño
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,10 +19,11 @@ Análisis: [README](../../../analysis/use-cases/reviewActivity/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `manager::get_delegation_activity_page` | servicio | `classes/manager.php` |
-| `manager::get_delegation_log_selector` | servicio | `classes/manager.php` |
-| Función externa `get_activity_list` | servicio | `classes/external/get_activity_list.php` |
-| Función externa `get_delegation_activity`, para integraciones | servicio | `classes/external/get_delegation_activity.php` |
+| `pages/activity.php` | página | `pages/activity.php:33` |
+| `activity` | script | `amd/src/activity.js:92` |
+| `get_activity_list::execute` | servicio web | `classes/external/get_activity_list.php:67` |
+| `manager::get_delegation_activity_page` | método | `classes/manager.php:1218` |
+| `manager::get_delegation_log_selector` | método | `classes/manager.php:1182` |
 
 ## Secuencia
 
@@ -32,11 +33,11 @@ Análisis: [README](../../../analysis/use-cases/reviewActivity/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `get_activity_list(delegation, filters, page)` | la delegación, las fechas, las palabras de la búsqueda y la página | una página de eventos | delegación no encontrada, sin registro |
+| `local_delegateaccount_get_activity_list` | `delegationid`, `datefrom`, `dateto`, `search`, `page`, `perpage` | `total`, `haslog`, `rows` | `invalidparameter`, `nopermissions` |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `logstore_standard_log` | lectura |
-| `local_delegateaccount` | lectura |
+| `logstore_standard_log` | leer |
+| `local_delegateaccount` | leer |

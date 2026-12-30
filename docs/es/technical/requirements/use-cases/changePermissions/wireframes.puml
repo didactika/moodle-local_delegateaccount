@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Permisos de sesión de 2 delegaciones
+  {(X) Cambiar permisos | () Copiar de una delegación}
+  {"Buscar capacidades   " | [Añadir]}
+  {#
+    Nuevos permisos | Permiso
+    moodle/user:update | Prevenir
+  }
+  {[Cancelar] | [Aplicar a 2 delegaciones]}
+}
+@endsalt

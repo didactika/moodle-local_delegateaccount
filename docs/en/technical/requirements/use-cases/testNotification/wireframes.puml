@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Send a test notification
+  {
+    Language | ^English^
+    Notification | ^Access granted^
+  }
+  {[Send a test notification] | [Cancel]}
+}
+@endsalt

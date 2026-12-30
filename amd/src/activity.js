@@ -24,7 +24,7 @@
 
 import {prefetchTemplates} from 'core/prefetch';
 import {getStrings} from 'core/str';
-import {orderedDays, periodOf, periods} from 'local_delegateaccount/local/activity/period';
+import {orderedDays, periodOf, periods, today} from 'local_delegateaccount/local/activity/period';
 import {getActivity} from 'local_delegateaccount/local/activity/repository';
 import Selectors from 'local_delegateaccount/local/activity/selectors';
 import List from 'local_delegateaccount/local/list/list';
@@ -39,9 +39,10 @@ const TEMPLATE = 'local_delegateaccount/activity/table';
  * @param {HTMLElement} menu The menu.
  * @param {List} list The list it narrows.
  * @param {{range: string, since: string, until: string}} texts What the menu says of two days, or of one of them.
+ * @param {string} timezone The time zone the usual periods are counted in.
  * @returns {Function} Writes what the menu says.
  */
-const bindDateMenu = (menu, list, texts) => {
+const bindDateMenu = (menu, list, texts, timezone) => {
     const from = menu.querySelector(Selectors.regions.dateFrom);
     const to = menu.querySelector(Selectors.regions.dateTo);
     const narrow = ([datefrom, dateto]) => list.update({datefrom, dateto, page: 0});
@@ -49,7 +50,7 @@ const bindDateMenu = (menu, list, texts) => {
 
     const write = () => {
         const {datefrom, dateto} = list.state;
-        const preset = periodOf(datefrom, dateto, chosen);
+        const preset = periodOf(datefrom, dateto, chosen, today(timezone));
         let value = '';
         if (preset) {
             value = menu.querySelector(`[data-preset="${preset}"]`).textContent.trim();
@@ -68,7 +69,7 @@ const bindDateMenu = (menu, list, texts) => {
         if (preset) {
             closeMenu(menu);
             chosen = preset.dataset.preset;
-            narrow(periods()[chosen]);
+            narrow(periods(today(timezone))[chosen]);
             // The list is not drawn again when the period chosen has the same days as the one before.
             write();
         } else if (event.target.closest(Selectors.actions.clearMenu)) {
@@ -91,7 +92,7 @@ const bindDateMenu = (menu, list, texts) => {
 export const init = async(selector) => {
     prefetchTemplates([TEMPLATE]);
     const root = document.querySelector(selector);
-    const {delegationid} = JSON.parse(root.dataset.config);
+    const {delegationid, timezone} = JSON.parse(root.dataset.config);
     const [range, since, until, title, text, nolog] = await getStrings([
         {key: 'filter_date_range', component: 'local_delegateaccount', param: {from: '{from}', to: '{to}'}},
         {key: 'filter_date_since', component: 'local_delegateaccount', param: '{n}'},
@@ -114,7 +115,7 @@ export const init = async(selector) => {
         empty: () => ({icon: 'i/log', title, text: haslog ? text : nolog}),
         onRender: () => paint(),
     });
-    paint = bindDateMenu(root.querySelector(Selectors.regions.dateMenu), list, {range, since, until});
+    paint = bindDateMenu(root.querySelector(Selectors.regions.dateMenu), list, {range, since, until}, timezone);
     await list.init();
     return list;
 };

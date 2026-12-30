@@ -1,0 +1,33 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Sistema" as actor1
+
+package "Notificaciones" as pkg {
+  rectangle "Entrada" <<externalLayer>> {
+    boundary "DelegationSaved" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "NotificationController" as NotificationController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Delegación" as Delegation
+    entity "Usuario autorizado" as AuthorisedUser
+    entity "Cuenta delegada" as DelegatedAccount
+    entity "Notificación" as Notification
+  }
+}
+
+actor1 -down-> view : 1: delegación guardada
+view -down-> NotificationController : 2: notifyPeople(delegation, action)
+NotificationController -down-> Delegation : 3: shouldNotify() : boolean
+NotificationController -down-> AuthorisedUser : 4: chooseLanguage()
+NotificationController -down-> DelegatedAccount : 5: chooseLanguage()
+NotificationController -down-> Notification : 6: writeMessage(), sendMessage()
+NotificationController -down-> Delegation : 7: setNotified(time)
+
+@enduml

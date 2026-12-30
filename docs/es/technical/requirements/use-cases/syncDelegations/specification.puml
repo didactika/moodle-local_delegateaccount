@@ -1,0 +1,33 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "syncDelegations" as syncDelegations {
+  state "Error, nada ha cambiado" as Denied
+  state "Leyendo o cambiando delegaciones" as Working
+  state "Se devuelve la vigente" as Same
+  state "Nada revocado" as Unconfirmed
+  state "Registros, o el resultado" as Answered
+  state may <<choice>>
+  state page <<choice>>
+  state action <<choice>>
+  [*] -down[bold]-> may : llama con su token
+  may -left[dashed]-> Denied : error: [sin capacidad] A1
+  may -down[bold]-> page
+  page -left[dashed]-> Denied : error: [más de 100 registros] A2
+  page -down[bold]-> Working : [válidos]
+  Working -down[bold]-> action : función
+  action -left[dashed]-> Same : [pareja ya vigente] A3
+  action -down[dashed]-> Unconfirmed : error: [revocar sin confirmar] A4
+  action -down[bold]-> Answered : [hecho]
+  Same -down-> Answered
+  Unconfirmed -down-> [*]
+  Answered -down[bold]-> [*]
+  Denied -down-> [*]
+}
+
+@enduml

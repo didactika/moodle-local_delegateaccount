@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+participant "manager" as mgr
+participant "notification_manager" as msg
+participant "Moodle" as M
+mgr -> msg : notify(delegation, action, actor)
+msg -> msg : should_notify()
+msg --> mgr : A1 nunca, A2 revocación sin notificar
+loop cada destinatario
+  msg -> msg : idioma, A3 el del sitio
+  msg -> msg : render_message()
+  msg -> M : message_send()
+  M --> msg : A4 no entregado
+end
+msg -> msg : guardar timenotified
+
+@enduml

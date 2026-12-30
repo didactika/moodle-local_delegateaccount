@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrator" as actor1
+
+package "Permissions" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ChangePermissionsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "SessionPermissionController" as SessionPermissionController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Delegation" as Delegation
+    entity "SessionPermission" as SessionPermission
+  }
+}
+
+actor1 -down-> view : 1: delegations and permissions
+view -down-> SessionPermissionController : 2: changePermissions(delegations, changes)
+SessionPermissionController -down-> Delegation : 3: findDelegations(selection)
+SessionPermissionController -down-> SessionPermission : 4: checkChanges(), findLifted()
+SessionPermissionController -down-> SessionPermission : 5: saveMany()
+view -down-> SessionPermissionController : 6: copyPermissions(source, delegations)
+
+@enduml

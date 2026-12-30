@@ -1,0 +1,33 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "syncDelegations" as syncDelegations {
+  state "Error, nothing changed" as Denied
+  state "Reading or changing delegations" as Working
+  state "Current one returned" as Same
+  state "Nothing revoked" as Unconfirmed
+  state "Records, or the result" as Answered
+  state may <<choice>>
+  state page <<choice>>
+  state action <<choice>>
+  [*] -down[bold]-> may : calls with its token
+  may -left[dashed]-> Denied : error: [no capability] A1
+  may -down[bold]-> page
+  page -left[dashed]-> Denied : error: [over 100 records] A2
+  page -down[bold]-> Working : [valid]
+  Working -down[bold]-> action : function
+  action -left[dashed]-> Same : [pair already current] A3
+  action -down[dashed]-> Unconfirmed : error: [revoke without confirm] A4
+  action -down[bold]-> Answered : [done]
+  Same -down-> Answered
+  Unconfirmed -down-> [*]
+  Answered -down[bold]-> [*]
+  Denied -down-> [*]
+}
+
+@enduml

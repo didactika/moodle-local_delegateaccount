@@ -34,13 +34,35 @@ const iso = (date) => [
 ].join('-');
 
 /**
+ * The current day in a time zone, as a date whose local year, month and day are those of that day. A zone the browser does not
+ * know gives the day of the browser.
+ *
+ * @param {string} timezone The name of the zone.
+ * @returns {Date} The day.
+ */
+export const today = (timezone) => {
+    const now = new Date();
+    try {
+        const parts = new Intl.DateTimeFormat('en-CA', {timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit'})
+            .formatToParts(now);
+        const part = (type) => Number(parts.find((item) => item.type === type).value);
+        return new Date(part('year'), part('month') - 1, part('day'));
+    } catch (error) {
+        if (error instanceof RangeError) {
+            return now;
+        }
+        throw error;
+    }
+};
+
+/**
  * The usual periods, counted back from today. They keep their own days when the delegation is shorter: there is nothing to list
  * outside it, and the periods of a short one would all be the same otherwise.
  *
  * @param {Date} today The day they are counted from.
  * @returns {Object<string, string[]>} The first and the last day of each period.
  */
-export const periods = (today = new Date()) => {
+export const periods = (today) => {
     const back = (days) => iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() - days));
     const until = iso(today);
     return {
@@ -61,7 +83,7 @@ export const periods = (today = new Date()) => {
  * @param {Date} today The day they are counted from.
  * @returns {string|undefined} The period, if they are one.
  */
-export const periodOf = (from, to, chosen, today = new Date()) => {
+export const periodOf = (from, to, chosen, today) => {
     const same = Object.entries(periods(today)).filter(([, days]) => days[0] === from && days[1] === to).map(([key]) => key);
     return same.includes(chosen) ? chosen : same[0];
 };

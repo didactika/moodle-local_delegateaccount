@@ -4,7 +4,7 @@ summary: Las funciones del servicio web, la capacidad que necesita cada una, sus
 order: 83
 ---
 
-El plugin registra el servicio **Delegated account management** (`local_delegateaccount_management`). Está deshabilitado por defecto, restringido a usuarios autorizados y no permite subir ni descargar archivos. Para habilitarlo, consulte [Conectar una integración](page:guides/developers/connect-an-integration).
+El plugin registra el servicio **Delegated account management** (`local_delegateaccount_management`). Está deshabilitado por defecto, restringido a usuarios autorizados y no permite subir ni descargar archivos. Para habilitarlo, consulta [Conectar una integración](page:guides/developers/connect-an-integration).
 
 ## Funciones para integraciones
 
@@ -45,7 +45,7 @@ Las páginas también llaman a `local_delegateaccount_get_user_list`, `local_del
 
 ## Ejemplos
 
-Los identificadores son inventados. Sustituya `https://moodle.example` y guarde la ficha en un almacén de secretos.
+Los identificadores son inventados. Sustituye `https://moodle.example` y guarda la ficha en un almacén de secretos.
 
 ```text
 POST https://moodle.example/webservice/rest/server.php

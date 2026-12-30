@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "revokeDeletedAccount" as revokeDeletedAccount {
+  state "Revoking a group" as Group
+  state "Upgrade running" as Waiting
+  state "Account without delegations" as Clean
+  state installed <<choice>>
+  state more <<choice>>
+  [*] -down[bold]-> installed : account deleted
+  installed -left[dashed]-> Waiting : [upgrade running] A2
+  Waiting -down-> [*]
+  installed -down[bold]-> more : [installed]
+  more -down[bold]-> Group : [some current]
+  Group -down[bold]-> Clean : group after group
+  more -left[dashed]-> Clean : [none] A1
+  Clean -down[bold]-> [*]
+}
+
+@enduml

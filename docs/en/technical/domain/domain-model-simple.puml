@@ -1,23 +1,28 @@
 @startuml
 !theme plain
+skinparam linetype polyline
 hide empty members
 hide circle
-skinparam linetype polyline
+skinparam nodesep 45
+skinparam ranksep 60
 top to bottom direction
 
-class AuthorisedUser
-class DelegatedAccount
-class Delegation
-class SessionPermission
-class DelegatedSession
-class Notification
-class ActivityRecord
+class "Delegation" as Delegation
+class "AuthorisedUser" as AuthorisedUser
+class "DelegatedAccount" as DelegatedAccount
+class "SessionPermission" as SessionPermission
+class "DelegatedSession" as DelegatedSession
+class "Notification" as Notification
+class "SiteLimits" as SiteLimits
+class "ActivityRecord" as ActivityRecord
 
-AuthorisedUser "1" -- "0..*" Delegation
-DelegatedAccount "1" -- "0..*" Delegation
-Delegation "1" o-- "0..*" SessionPermission
-Delegation "1" o-- "0..*" DelegatedSession
-Delegation "1" o-- "0..*" Notification
-DelegatedSession "1" -- "0..*" ActivityRecord
+Delegation "0..*" -down- "1" AuthorisedUser : authorises
+Delegation "0..*" -down- "1" DelegatedAccount : opens
+Delegation "1" *-down- "0..*" SessionPermission : sets
+AuthorisedUser "0..*" -down- "0..*" Notification : receives
+DelegatedAccount "1" -down- "0..*" DelegatedSession : is used in
+SessionPermission "0..*" -down- "0..*" DelegatedSession : applies to
+DelegatedSession "1" -down- "0..*" ActivityRecord : leaves
+SiteLimits "1" .up.> "0..*" Delegation : bounds
 
 @enduml

@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "findDelegations" as findDelegations {
+  state "Pestaña con su primera página" as Tab
+  state "Cómo dar el permiso" as Help
+  state "Delegaciones de una persona" as Person
+  state "Sin resultados" as NoRows
+  state "Filas que coinciden" as Rows
+  state role <<choice>>
+  state match <<choice>>
+  [*] -down[bold]-> role : abre Cuentas delegadas
+  role -left[dashed]-> Help : [ningún rol lo tiene] A1
+  Help -up-> role : lo da
+  role -down[bold]-> Tab : [un rol lo tiene]
+  Tab -right[dashed]-> Person : abre una persona A3
+  Tab -down[bold]-> match : buscar personas y cuentas, estado
+  Person -down-> match : buscar, estado
+  match -left[dashed]-> NoRows : [ninguna] A2
+  NoRows -up-> Tab : limpia los filtros
+  match -down[bold]-> Rows : [algunas]
+  Rows -down[bold]-> [*]
+}
+
+@enduml

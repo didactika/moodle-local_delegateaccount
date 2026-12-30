@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "testNotification" as testNotification {
+  state "Idioma y notificación" as Choosing
+  state "Ninguna entregada" as Failed
+  state "Dos mensajes para uno mismo" as Sent
+  state delivered <<choice>>
+  [*] -down[bold]-> Choosing : enviar una notificación de prueba
+  Choosing -right[dotted]-> [*] : cancelar A1
+  Choosing -down[bold]-> delivered : idioma, notificación
+  delivered -left[dashed]-> Failed : [ninguna] A2
+  Failed -up-> Choosing
+  delivered -down[bold]-> Sent : [alguna]
+  Sent -down[bold]-> [*]
+}
+
+@enduml

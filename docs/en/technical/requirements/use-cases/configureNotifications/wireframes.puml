@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Messages
+  {
+    Message | ^Access granted: to the authorised user^
+    Language | ^English^
+    Subject | "You can use an account"
+    Text | "Hello..."
+  }
+  [Save changes]
+}
+@endsalt

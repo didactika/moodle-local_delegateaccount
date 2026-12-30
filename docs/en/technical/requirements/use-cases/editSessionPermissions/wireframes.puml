@@ -1,15 +1,12 @@
 @startsalt
-{
-  {* Summary | Session permissions }
-  ==
-  Session permissions - Marta Ruiz as Carmen Vidal
-  --
-  { "Name or capability    " | ^All components^ | ^Permission^ }
+{+
+  <b>Session permissions
+  {"Search capabilities   " | ^Component^}
   {#
-    Capability | Permission
-    moodle/course:delete | (X) Not set ( ) Allow ( ) Prevent ( ) Prohibit
-    moodle/user:update | ( ) Not set ( ) Allow (X) Prevent ( ) Prohibit
+    Capability | Site | Permission
+    moodle/user:update | Not set | ^Prevent^
+    moodle/course:delete | Prohibit | ^Not set^
   }
-  Unsaved changes: 1 | [ Discard ] | [ Save changes ]
+  {Unsaved changes: 1 | [Discard] | [Save changes]}
 }
 @endsalt

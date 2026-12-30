@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 70
+skinparam ranksep 45
+top to bottom direction
+title Contexto - Usuario autorizado
+
+state "OWN_ACCOUNT" as OWN_ACCOUNT
+state "ACCOUNTS_LISTED" as ACCOUNTS_LISTED
+state "DELEGATED_ACCOUNT" as DELEGATED_ACCOUNT
+
+[*] -down-> OWN_ACCOUNT
+OWN_ACCOUNT -right-> ACCOUNTS_LISTED : findAccounts
+OWN_ACCOUNT -down-> DELEGATED_ACCOUNT : openDelegatedAccount
+ACCOUNTS_LISTED -down-> DELEGATED_ACCOUNT : openDelegatedAccount
+DELEGATED_ACCOUNT -down-> [*]
+
+@enduml

@@ -1,70 +1,74 @@
 ---
 id: UC-005
 name: reviewActivity
-title: Revisar la actividad delegada
-actor: Administrator
+title: Revisar la actividad de una delegación
+actor: Manager
 package: Audit
 status: draft
 origin: code
 sourceOfTruth: code
 requirement: RF-006
-includes: 
-extends: 
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
-# UC-005 Revisar la actividad delegada
+# UC-005 Revisar la actividad de una delegación
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
-| [Casos de uso](../../use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/reviewActivity/README.md) | [Diseño](../../../design/use-cases/reviewActivity/README.md) | [Implementación](../../../implementation/use-cases/reviewActivity/README.md) | [Pruebas](../../../implementation/use-cases/reviewActivity/README.md#pruebas) |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/reviewActivity/README.md) | [Diseño](../../../design/use-cases/reviewActivity/README.md) | [Implementación](../../../implementation/use-cases/reviewActivity/README.md) | [Pruebas](../../../implementation/use-cases/reviewActivity/README.md#pruebas) |
 
 ## Información del caso de uso
 
 | Campo | Valor |
 | --- | --- |
-| Actor | Administrador |
-| Paquete | Audit |
-| Objetivo | Ver lo que se hizo mediante una delegación. |
+| Actor | Gestor |
+| Paquete | Auditoría |
+| Objetivo | Ver qué se hizo con una delegación. |
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
 | Requisito | RF-006 |
-| Entidades del dominio | Delegation, DelegatedSession, ActivityRecord |
+| Entidades del dominio | Registro de actividad, Delegación |
 
 ## Contexto
 
-Quien permite un acceso tiene que poder ver cómo se usó. El informe lista los eventos que Moodle registró en la cuenta mientras la delegación era válida, con ambos nombres.
+Quien da un acceso puede ver cómo se usa. El informe lee el registro de Moodle: los eventos de la cuenta hechos por el usuario autorizado mientras la delegación daba acceso.
+
+Cómo se hace: [Revisar la actividad](page:guides/managers/review-activity).
 
 ## Precondiciones
 
-- El administrador tiene `local/delegateaccount:viewactivity`.
-- Hay un almacén de registros SQL activado.
+- La persona tiene `local/delegateaccount:viewactivity`, o `local/delegateaccount:manage` y ningún rol le niega esa.
+- La persona no está dentro de una sesión delegada.
 
 ## Postcondiciones
 
-- Éxito: los eventos de la cuenta, dentro del periodo de la delegación, se listan con fecha, componente y acción.
-- Fallo: el informe dice que no hay registro que leer.
+- Éxito: Los eventos se enumeran, primero los más recientes.
+- Fallo: El informe dice que no hay nada que mostrar.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Abre la **Actividad** de una delegación. | Muestra la búsqueda, el menú de la fecha y el periodo de la delegación. |
-| 2 | Escribe palabras, o elige un periodo en el menú de la fecha. | Lee los eventos de la cuenta dentro del periodo cuyo componente, acción o evento tienen todas las palabras. |
-| 3 |  | Los lista por páginas, de más reciente a más antiguo. |
+| 1 | Abre la actividad de una delegación. | Enumera los eventos de su periodo, página a página. |
+| 2 | Escribe palabras, o elige una fecha en el menú. | Enumera los eventos que tienen todas las palabras en el componente, la acción o el nombre, dentro de esos días. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 2 | No hay almacén de registros SQL activado. | Explica que no hay nada que leer. | Paso 1 |
-| A2 | 2 | El periodo elegido va más allá de la delegación. | Lee solo los días que están dentro de la delegación; el informe queda vacío si no hay ninguno. | Paso 3 |
+| A1 | 1 | El sitio no tiene un registro que el informe pueda leer. | Lo dice. | Fin |
+| A2 | 2 | Los días quedan fuera del periodo de la delegación. | Muestra una lista vacía. | Paso 2 |
+| A3 | 1 | La persona no puede ver eventos anónimos. | Los omite. | Fin |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-012 | Los resultados se limitan al inicio y al fin de la delegación. |
-| RN-013 | Los periodos del menú de la fecha se cuentan hacia atrás desde hoy, dure lo que dure la delegación, y el menú muestra el que se eligió. Sus dos días nunca quedan al revés: un día que pasa al otro mueve el otro hasta él. |
+| RN-012 | La actividad de una delegación va de su inicio al fin o a la revocación, lo que ocurra antes. |
+| RN-013 | La actividad se busca por palabras, cada una en el componente, la acción o el nombre del evento, y por días en la zona horaria de quien mira. |
 
 ## Especificación
 

@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "configureNotifications" as configureNotifications {
+  state "Política y destinatarios" as Policy
+  state "Demás ajustes ocultos" as Off
+  state "Escribiendo un mensaje" as Text
+  state "Texto incluido en uso" as BuiltIn
+  state "Textos guardados" as Saved
+  state never <<choice>>
+  state known <<choice>>
+  state empty <<choice>>
+  [*] -down[bold]-> Policy : abre Notificaciones
+  Policy -down[bold]-> never : política, destinatarios
+  never -down[dashed]-> Off : [no notificar nunca] A1
+  Off -down-> [*]
+  never -down[bold]-> Text : [notificar]
+  Text -down[bold]-> known : mensaje, idioma, asunto y texto
+  known -left[dashed]-> Text : error: [marcador desconocido] A2
+  known -down[bold]-> empty : [conocidos]
+  empty -left[dashed]-> BuiltIn : [texto vacío] A3
+  empty -down[bold]-> Saved : [texto propio]
+  BuiltIn -down-> Saved
+  Saved -down[bold]-> [*]
+}
+
+@enduml

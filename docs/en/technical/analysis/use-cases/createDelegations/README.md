@@ -19,16 +19,25 @@ Requirements: [README](../../../requirements/use-cases/createDelegations/README.
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Delegations page | boundary | Collects users, accounts, period and mode. |
-| Delegation manager | control | Validates, applies limits and inserts in one transaction. |
-| Permission policy | control | Checks the capability to create. |
-| Notifier | control | Sends the messages after the transaction commits. |
-| Delegation | entity | The stored record. |
+| CreateDelegationsView | boundary | The page that the actor uses. |
+| DelegationController | control | Creates, changes, revokes and lists the delegations, and decides whether an access is allowed. |
+| SessionPermissionController | control | Keeps the session permissions and applies them to a session. |
+| NotificationController | control | Writes and sends the messages of a delegation. |
+| SiteLimits | entity | The settings that bound the delegations of the site. |
+| DelegatedAccount | entity | The account that is opened: it exists, is active and, unless the site allows it, is not of a site administrator. |
+| Delegation | entity | The permission of one authorised user to open one account, for a period. |
+| SessionPermission | entity | The permission of one capability inside delegated sessions: allow, prevent or prohibit. It belongs to one delegation or to the whole site. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `checkPeriod` returns the reason. |
+| A2 | `checkLimits` returns the limit. |
+| A3 | `canTakePart` is false. |
+| A4 | `findCurrent` returns every pair. |
+| A5 | `renewDelegation` copies the permissions. |
 
 ## Collaboration
 
 ![Collaboration](./collaboration.svg)
-
-## Notes
-
-Skipping existing pairs and self-delegations is a rule of the manager, not of the screen. The notification is sent after the commit, so a failed message never undoes a delegation.

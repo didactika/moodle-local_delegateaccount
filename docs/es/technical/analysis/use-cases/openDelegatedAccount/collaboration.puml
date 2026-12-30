@@ -1,21 +1,36 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Usuario autorizado" as user <<actor>>
-class "Página de mis cuentas" as screen <<boundary>>
-class "Gestor de delegaciones" as manager <<control>>
-class "Guardián de la sesión" as guard <<control>>
-class "Permisos de sesión" as permissions <<control>>
-class "Delegación" as delegation <<entity>>
+actor "Usuario autorizado" as actor1
 
-user --> screen : 1: elige una cuenta
-screen --> manager : 2: abrir(cuenta)
-manager --> delegation : 3: comprueba el derecho, la delegación y la cuenta
-manager --> permissions : 4: aplica las excepciones
-guard --> manager : 5: verifica en cada petición
-guard --> permissions : 6: vuelve a aplicar las excepciones
+package "Sesiones" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "OpenDelegatedAccountView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "SessionController" as SessionController
+    control "DelegationController" as DelegationController
+    control "SessionPermissionController" as SessionPermissionController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Delegación" as Delegation
+    entity "Cuenta delegada" as DelegatedAccount
+    entity "Usuario autorizado" as AuthorisedUser
+    entity "Sesión delegada" as DelegatedSession
+  }
+}
+
+actor1 -down-> view : 1: cuenta
+view -down-> SessionController : 2: openAccount(account)
+SessionController -right-> DelegationController : 3: checkAccess(user, account)
+DelegationController -down-> Delegation : 4: getStatus()
+DelegationController -down-> DelegatedAccount : 5: isAvailable() : boolean
+SessionController -down-> AuthorisedUser : 6: canUseDelegations() : boolean
+SessionController -down-> DelegatedSession : 7: startSession(delegation)
+SessionController -right-> SessionPermissionController : 8: applyPermissions(session)
 
 @enduml

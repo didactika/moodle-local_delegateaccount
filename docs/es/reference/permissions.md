@@ -20,4 +20,4 @@ Todas las capacidades se aplican en el contexto del sistema.
 Los administradores del sitio tienen todas las capacidades. Desde una sesión delegada no se puede gestionar nada.
 
 > [!WARNING]
-> Quien puede crear delegaciones decide quién puede entrar como quién. Dé `create` y `manage` solo a personas a las que confiaría el **Entrar como** de Moodle.
+> Quien puede crear delegaciones decide quién puede entrar como quién. Da `create` y `manage` solo a personas a las que confiarías el **Entrar como** de Moodle.

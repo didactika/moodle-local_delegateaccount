@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "setSiteLimits" as setSiteLimits {
+  state "Límites del sitio" as Limits
+  state "Duración máxima a la vista" as Duration
+  state "Los administradores se pueden delegar" as Open
+  state "Límites guardados" as Saved
+  state valid <<choice>>
+  state protect <<choice>>
+  [*] -down[bold]-> Limits : abre la pestaña Delegaciones
+  Limits -left[dashed]-> Duration : permitir delegaciones sin fecha de fin: no A1
+  Duration -down-> valid : duración máxima de la delegación
+  Limits -down[bold]-> valid : máximo de cuentas delegadas por usuario, máximo de registros por acción masiva
+  valid -right[dashed]-> Limits : error: [no es un número] A2
+  valid -down[bold]-> protect : [válidos]
+  protect -left[dashed]-> Open : [sin protección] A3
+  protect -down[bold]-> Saved : [con protección]
+  Open -down-> [*]
+  Saved -down[bold]-> [*]
+}
+
+@enduml

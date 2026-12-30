@@ -2,26 +2,34 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
 
 state "editSessionPermissions" as editSessionPermissions {
-  state " " as Editor
-  state " " as Validating
-  state " " as Confirming
-  state " " as Saved
-
-  [*] --> Editor : El administrador abre los permisos
-  Editor --> Validating : El administrador establece capacidades y guarda
-  Validating --> Editor : El sistema rechaza una capacidad o un permiso desconocidos
-  Validating --> Confirming : El sistema ve que se levanta una restricción del sitio
-  Confirming --> Saved : El administrador confirma
-  Confirming --> Editor : El administrador cancela
-  Validating --> Saved : El sistema escribe las excepciones y lanza el evento
-  Saved --> [*]
-
-  note on link
-    Administrador: guarda las excepciones
-    Sistema: valida, escribe, lanza session_permissions_updated
-  end note
+  state "Permisos solo a la vista" as ReadOnly
+  state "Capacidades con su permiso" as Editor
+  state "Cambios sin guardar" as Changed
+  state "¿Levantar restricciones del sitio?" as Confirm
+  state "Permisos guardados" as Saved
+  state may <<choice>>
+  state allow <<choice>>
+  state lifts <<choice>>
+  [*] -down[bold]-> may : abre Permisos de sesión
+  may -left[dashed]-> ReadOnly : [no puede cambiarlos] A1
+  ReadOnly -down-> [*]
+  may -down[bold]-> Editor : [puede cambiarlos]
+  Editor -down[bold]-> Changed : buscar capacidades, elegir el permiso
+  Editor -left[dashed]-> Changed : copiar de otra delegación A3
+  Changed -up-> Editor : descartar A2
+  Changed -down[bold]-> allow : guardar
+  allow -left[dashed]-> Changed : error: [Permitir, no es administrador] A4
+  allow -down[bold]-> lifts
+  lifts -right[dashed]-> Confirm : [levanta una restricción] A5
+  Confirm -up-> Changed : cancelar A5
+  Confirm -down-> Saved : confirmar
+  lifts -down[bold]-> Saved : [no levanta]
+  Saved -down[bold]-> [*]
 }
 
 @enduml

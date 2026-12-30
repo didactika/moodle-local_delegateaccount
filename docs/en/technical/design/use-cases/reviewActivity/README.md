@@ -1,13 +1,13 @@
 ---
 id: UC-005
 name: reviewActivity
-title: Review delegated activity
+title: Review the activity of a delegation
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-005 Review delegated activity — design realization
+# UC-005 Review the activity of a delegation — design realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,10 +19,11 @@ Analysis: [README](../../../analysis/use-cases/reviewActivity/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `manager::get_delegation_activity_page` | service | `classes/manager.php` |
-| `manager::get_delegation_log_selector` | service | `classes/manager.php` |
-| `get_activity_list` external function | service | `classes/external/get_activity_list.php` |
-| `get_delegation_activity` external function, for integrations | service | `classes/external/get_delegation_activity.php` |
+| `pages/activity.php` | page | `pages/activity.php:33` |
+| `activity` | script | `amd/src/activity.js:92` |
+| `get_activity_list::execute` | web service | `classes/external/get_activity_list.php:67` |
+| `manager::get_delegation_activity_page` | method | `classes/manager.php:1218` |
+| `manager::get_delegation_log_selector` | method | `classes/manager.php:1182` |
 
 ## Sequence
 
@@ -32,7 +33,7 @@ Analysis: [README](../../../analysis/use-cases/reviewActivity/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `get_activity_list(delegation, filters, page)` | the delegation, the dates, the words of the search and the page | a page of events | delegation not found, no log |
+| `local_delegateaccount_get_activity_list` | `delegationid`, `datefrom`, `dateto`, `search`, `page`, `perpage` | `total`, `haslog`, `rows` | `invalidparameter`, `nopermissions` |
 
 ## Data touched
 

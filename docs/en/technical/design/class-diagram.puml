@@ -1,79 +1,34 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
 top to bottom direction
 
-package "Entry points" {
-  class "external functions" as External
-  class "pages (php)" as Pages
-  class "hook after_config" as AfterConfig
-  class "hook extend_user_menu" as UserMenuHook
-  class "hook before_top_of_body" as TopOfBody
-  class observer
+package "Entry points" as entry {
+  rectangle "pages and forms" as pages
+  rectangle "external" as ws
+  rectangle "hooks and observer" as hooks
+  rectangle "privacy" as privacy
+}
+package "local_delegateaccount" as local {
+  rectangle "listing" as listing
+  rectangle "permission" as permission
+  rectangle "manager" as manager
+  rectangle "session_capabilities" as caps
+  rectangle "notification_manager" as notif
+  rectangle "environment" as env
 }
 
-package "Services" {
-  class manager {
-    +create_delegations()
-    +revoke_delegations()
-    +update_delegations()
-    +get_delegated_access_error()
-    +start_delegated_session()
-    +end_invalid_delegated_session()
-    +end_sessions()
-    +get_delegation_status()
-  }
-  class session_capabilities {
-    +update()
-    +copy()
-    +apply()
-    +get_effective_permissions()
-  }
-  class notification_manager {
-    +notify()
-    +send_test()
-  }
-  class permission {
-    +has()
-    +require_action()
-    +require_not_delegated()
-  }
-  class listing {
-    +users()
-    +delegations()
-  }
-  class environment {
-    +installed()
-    +ready()
-  }
-}
-
-package "Persistence" {
-  class "local_delegateaccount" as TDelegation <<table>>
-  class "local_delegateaccount_caps" as TCaps <<table>>
-  class "local_delegateaccount_sess" as TSessions <<table>>
-}
-
-External --> manager
-External --> session_capabilities
-External --> listing
-Pages --> manager
-Pages --> permission
-AfterConfig --> manager
-AfterConfig --> session_capabilities
-AfterConfig --> environment
-UserMenuHook --> manager
-UserMenuHook --> environment
-TopOfBody --> manager
-observer --> manager
-observer --> session_capabilities
-manager --> permission
-manager --> notification_manager
-manager --> TDelegation
-manager --> TSessions
-manager ..> session_capabilities
-session_capabilities --> TCaps
-listing --> TDelegation
+pages -down-> listing
+ws -down-> permission
+ws -down-> listing
+hooks -down-> manager
+hooks -down-> env
+privacy -down-> manager
+listing -down-> manager
+permission -down-> caps
+manager -down-> caps
+manager -down-> notif
 
 @enduml

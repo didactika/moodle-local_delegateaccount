@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Session permissions of 2 delegations
+  {(X) Change permissions | () Copy from a delegation}
+  {"Search capabilities   " | [Add]}
+  {#
+    New permissions | Permission
+    moodle/user:update | Prevent
+  }
+  {[Cancel] | [Apply to 2 delegations]}
+}
+@endsalt

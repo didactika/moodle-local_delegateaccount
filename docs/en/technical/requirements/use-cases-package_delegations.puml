@@ -1,0 +1,30 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Manager" as A_Manager
+actor "System" as A_System
+
+rectangle "local_delegateaccount" {
+  package "Delegations" {
+    usecase "Create delegations" as UC_createDelegations
+    usecase "Revoke delegations" as UC_revokeDelegations
+    usecase "Edit the period of delegations" as UC_editDelegations
+    usecase "Find people and delegations" as UC_findDelegations
+    usecase "Revoke the delegations of a deleted account" as UC_revokeDeletedAccount
+  }
+}
+
+A_Manager --> UC_createDelegations
+A_Manager --> UC_revokeDelegations
+A_Manager --> UC_editDelegations
+A_Manager --> UC_findDelegations
+A_System --> UC_revokeDeletedAccount
+
+legend
+  Not drawn: 14 use cases of other packages
+end legend
+
+@enduml

@@ -1,0 +1,13 @@
+@startsalt
+{+
+  <b>Limits
+  {
+    Maximum delegated accounts per user | "10 "
+    Allow delegations with no end date | [X]
+    Protect site administrator accounts | [X]
+    Maximum records per bulk action | "100 "
+    Delegated accounts shown in the user menu | "10 "
+  }
+  [Save changes]
+}
+@endsalt

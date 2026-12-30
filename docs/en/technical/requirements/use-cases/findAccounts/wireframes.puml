@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>My delegated accounts
+  {"Search accounts   "}
+  {#
+    Sam Example | Ends on 15 January | [Open account]
+    Robin Doe | No end date | [Open account]
+  }
+}
+@endsalt

@@ -1,0 +1,11 @@
+@startsalt
+{+
+  <b>Edit period
+  {
+    Access starts | ^2026-12-29 09:00^
+    Access ends | ^2027-01-31 18:00^
+    Notify affected users | ^Do not send a notification^
+  }
+  {[Save changes] | [Cancel]}
+}
+@endsalt

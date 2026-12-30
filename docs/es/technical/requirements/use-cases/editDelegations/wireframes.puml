@@ -1,0 +1,11 @@
+@startsalt
+{+
+  <b>Editar periodo
+  {
+    Inicio del acceso | ^2026-12-29 09:00^
+    Fin del acceso | ^2027-01-31 18:00^
+    Notificar a los usuarios afectados | ^No enviar ninguna notificación^
+  }
+  {[Guardar cambios] | [Cancelar]}
+}
+@endsalt

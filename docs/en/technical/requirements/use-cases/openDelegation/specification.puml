@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "openDelegation" as openDelegation {
+  state "Summary with the history" as Summary
+  state "Summary without actions" as Closed
+  state "History with a deleted user" as Unknown
+  state "Tab of permissions" as Permissions
+  state revoked <<choice>>
+  state author <<choice>>
+  [*] -down[bold]-> revoked : selects the account
+  revoked -left[dashed]-> Closed : [revoked] A1
+  revoked -down[bold]-> author : [current]
+  author -down[bold]-> Summary : [known author]
+  author -down[dashed]-> Unknown : [deleted account] A2
+  Summary -down[dashed]-> Permissions : opens the tab A3
+  Permissions -up-> Summary
+  Summary -down[bold]-> [*]
+  Unknown -down-> [*]
+  Closed -down-> [*]
+}
+
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Delegaciones" {
+  rectangle "Frontera" <<viewLayer>> {
+    boundary CreateDelegationsView
+    boundary RevokeDelegationsView
+    boundary EditDelegationsView
+    boundary FindDelegationsView
+    boundary AccountDeleted
+  }
+  rectangle "Control" <<controlLayer>> {
+    control DelegationController
+    control SessionPermissionController
+    control NotificationController
+    control SessionController
+  }
+}
+
+CreateDelegationsView --> DelegationController
+DelegationController --> SessionPermissionController
+DelegationController --> NotificationController
+RevokeDelegationsView --> DelegationController
+DelegationController --> SessionController
+EditDelegationsView --> DelegationController
+FindDelegationsView --> DelegationController
+AccountDeleted --> DelegationController
+
+legend
+  Sin dibujar: las entidades
+end legend
+
+@enduml

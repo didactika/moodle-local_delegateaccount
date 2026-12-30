@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "findAccounts" as findAccounts {
+  state "No delegated accounts" as Empty
+  state "First accounts in the menu" as Submenu
+  state "One link in the menu" as Link
+  state "My delegated accounts" as Page
+  state "Accounts that match" as Found
+  state inside <<choice>>
+  state any <<choice>>
+  state script <<choice>>
+  [*] -down[bold]-> inside : opens the user menu
+  inside -left[dashed]-> Empty : [inside another account] A3
+  inside -down[bold]-> any : [own account]
+  any -left[dashed]-> Empty : [none active] A1
+  any -down[bold]-> script : [some]
+  script -down[bold]-> Submenu : [scripts]
+  script -down[dashed]-> Link : [no scripts] A2
+  Submenu -down[bold]-> Page : view all
+  Link -down-> Page
+  Page -down[bold]-> Found : search accounts
+  Found -down[bold]-> [*]
+  Empty -down-> [*]
+}
+
+@enduml

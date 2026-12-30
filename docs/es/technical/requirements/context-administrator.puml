@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 70
+skinparam ranksep 45
+top to bottom direction
+title Contexto - Administrador
+
+state "SETTINGS_OPEN" as SETTINGS_OPEN
+state "LIMITS_SAVED" as LIMITS_SAVED
+state "MESSAGES_SAVED" as MESSAGES_SAVED
+state "PERMISSIONS_SAVED" as PERMISSIONS_SAVED
+state "MESSAGES_TESTED" as MESSAGES_TESTED
+
+[*] -down-> SETTINGS_OPEN
+SETTINGS_OPEN -left-> LIMITS_SAVED : setSiteLimits
+SETTINGS_OPEN -down-> MESSAGES_SAVED : configureNotifications
+SETTINGS_OPEN -right-> PERMISSIONS_SAVED : editSessionPermissions
+SETTINGS_OPEN -right-> PERMISSIONS_SAVED : changePermissions
+MESSAGES_SAVED -down-> MESSAGES_TESTED : testNotification
+MESSAGES_TESTED -down-> [*]
+LIMITS_SAVED -down-> [*]
+PERMISSIONS_SAVED -down-> [*]
+
+@enduml

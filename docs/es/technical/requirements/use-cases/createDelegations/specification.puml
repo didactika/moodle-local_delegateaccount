@@ -2,27 +2,33 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 120
+skinparam ranksep 45
+top to bottom direction
 
 state "createDelegations" as createDelegations {
-  state " " as Start
-  state " " as Dialog
-  state " " as Checking
-  state " " as Limits
-  state " " as Saved
-
-  [*] --> Start
-  Start --> Dialog : El administrador elige Crear delegaciones
-  Dialog --> Checking : El administrador confirma usuarios, periodo y modo de notificación
-  Checking --> Dialog : El sistema avisa de un error en el periodo o en los usuarios
-  Checking --> Limits : El sistema los acepta y omite los pares que ya existen
-  Limits --> Dialog : El sistema avisa del límite que se superaría
-  Limits --> Saved : El sistema inserta los registros en una transacción y notifica
-  Saved --> [*]
-
-  note on link
-    Administrador: envía el diálogo
-    Sistema: valida, limita, guarda, notifica
-  end note
+  state "Eligiendo personas y periodo" as Dialog
+  state "Nada creado" as Refused
+  state "Renovada con sus permisos" as Renewed
+  state "Delegaciones creadas" as Created
+  state period <<choice>>
+  state limits <<choice>>
+  state people <<choice>>
+  state pairs <<choice>>
+  [*] -down[bold]-> Dialog : selecciona Crear delegaciones
+  Dialog -down[bold]-> period : guarda usuarios autorizados, cuentas delegadas, inicio del acceso, fin del acceso y notificar a los usuarios afectados
+  period -right[dashed]-> Dialog : error: [no válido] A1
+  period -down[bold]-> limits : [permitido]
+  limits -left[dashed]-> Dialog : error: [supera un límite] A2
+  limits -down[bold]-> people : [dentro]
+  people -left[dashed]-> Refused : error: [no puede participar] A3
+  people -down[bold]-> pairs : [todas válidas]
+  pairs -left[dashed]-> Refused : [todas vigentes] A4
+  pairs -right[dashed]-> Renewed : [caducada] A5
+  pairs -down[bold]-> Created : [nuevas]
+  Renewed -down-> Created
+  Refused -down-> [*]
+  Created -down[bold]-> [*]
 }
 
 @enduml

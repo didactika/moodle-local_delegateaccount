@@ -1,60 +1,62 @@
 @startuml
 !theme plain
-hide circle
 skinparam linetype polyline
+hide empty members
+hide circle
+skinparam nodesep 30
+skinparam ranksep 60
 top to bottom direction
 
-entity "user (Moodle)" as user {
-  * id : int <<PK>>
-}
-
-entity "local_delegateaccount" as delegation {
+entity "local_delegateaccount" as d {
   * id : int <<PK>>
   --
   * realuserid : int <<FK>>
   * delegateduserid : int <<FK>>
+  * timecreated : int
   * usercreated : int <<FK>>
-  timecreated : int
-  timestart : int
-  timeend : int
-  timemodified : int
-  usermodified : int
-  timerevoked : int
-  userrevoked : int
-  activekey : int
-  notificationmode : char(10)
-  timenotified : int
-  timelastused : int
+  * timestart : int
+  * timeend : int
+  * timemodified : int
+  * usermodified : int
+  * timerevoked : int
+  * userrevoked : int
+  * activekey : int
+  * notificationmode : char(10)
+  * timenotified : int
+  * timelastused : int
 }
-
-entity "local_delegateaccount_caps" as caps {
+entity "local_delegateaccount_caps" as c {
   * id : int <<PK>>
   --
-  delegationid : int
-  capability : char(255)
-  permission : int
-  timemodified : int
+  * delegationid : int
+  * capability : char(255)
+  * permission : int
+  * timemodified : int
   * usermodified : int <<FK>>
 }
-
-entity "local_delegateaccount_sess" as sess {
+entity "local_delegateaccount_sess" as s {
   * id : int <<PK>>
   --
   * delegationid : int <<FK>>
-  sid : char(128)
-  timecreated : int
+  * sid : char(128)
+  * timecreated : int
+}
+entity "user (de Moodle)" as u {
+  * id : int <<PK>>
 }
 
-user ||--o{ delegation : realuserid
-user ||--o{ delegation : delegateduserid
-user ||--o{ delegation : usercreated
-user ||--o{ caps : usermodified
-delegation ||--o{ caps : delegationid (0 = el sitio)
-delegation ||--o{ sess : delegationid
+u ||-down-o{ d : abre o es abierta por
+d |o-down-o{ c : establece
+d ||-down-o{ s : abre
 
-note bottom of delegation
+note right of d
   Único: realuserid, delegateduserid, activekey
-  (un registro en curso por par, los demás quedan como historial)
+  activekey 0: la delegación vigente de la pareja
+  timeend 0: sin fin
+end note
+note bottom of c
+  Único: delegationid, capability
+  delegationid 0: todo el sitio
 end note
 
 @enduml

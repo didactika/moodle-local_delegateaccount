@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Notifications" {
+  rectangle "Boundary" <<viewLayer>> {
+    boundary DelegationSaved
+    boundary TestNotificationView
+    boundary ConfigureNotificationsView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control NotificationController
+  }
+}
+
+DelegationSaved --> NotificationController
+TestNotificationView --> NotificationController
+ConfigureNotificationsView --> NotificationController
+
+legend
+  Not drawn: the entities
+end legend
+
+@enduml

@@ -9,43 +9,58 @@ sourceOfTruth: code
 
 ## Arquitectura
 
-Delegate Account es un plugin local de Moodle con tres capas:
+Cuentas delegadas es un plugin local de Moodle con tres capas:
 
-- **Puntos de entrada**: funciones de servicio web (`classes/external/`), páginas (`pages/`), tres hooks (`after_config`, `extend_user_menu` y `before_top_of_body`) y un observador de los cambios de roles y de las cuentas eliminadas.
-- **Servicios**: clases estáticas en `classes/`. `manager` guarda las reglas de las delegaciones, `session_capabilities` guarda y aplica las excepciones, `notification_manager` envía mensajes `permission` asigna a cada acción su capacidad, `listing` lee las listas página a página y `environment` indica si las tablas del plugin están listas, para que el sitio siga cargando mientras hay una actualización pendiente.
-- **Persistencia**: tres tablas: `local_delegateaccount` (las delegaciones), `local_delegateaccount_caps` (las excepciones) y `local_delegateaccount_sess` (las sesiones abiertas, para que una revocación las cierre al instante).
+- **Puntos de entrada**: siete páginas, dieciocho servicios web, tres hooks, dos formularios en ventana, un observador de los cambios de roles y de las cuentas eliminadas, y la clase de privacidad.
+- **Servicios**: `manager` tiene las reglas de las delegaciones, `session_capabilities` guarda y aplica los permisos de sesión, `notification_manager` envía los mensajes, `permission` dice quién puede hacer cada acción, `listing` lee las listas página a página y `environment` dice si las tablas están listas.
+- **Persistencia**: tres tablas, los ajustes del plugin y una caché (`db/caches.php:27`).
 
-Dos decisiones dan forma al diseño. La primera: el acceso se **reevalúa en cada petición** mediante un hook, de modo que una delegación revocada cierra sus sesiones sin ninguna tarea en segundo plano. La segunda: los permisos de sesión se **aplican a los datos de acceso de la sesión**, no se guardan en roles, así que se pueden cambiar con sesiones abiertas y nunca dejan un rol olvidado.
+Cada pantalla tiene un script en `amd/src` que llama a los servicios web y dibuja las plantillas del plugin. Lo que comparten las pantallas está en `amd/src/local`.
+
+## Cómo se decide un acceso
+
+1. La persona está activa y es administradora del sitio o tiene `local/delegateaccount:use`.
+2. Su delegación vigente a la cuenta está activa.
+3. La cuenta existe, no está suspendida, no es la de invitado y no es de un administrador protegido.
+
+Las tres se leen juntas (`classes/manager.php:325`), al abrir la cuenta y en cada petición de la sesión (`classes/manager.php:469`).
+
+## Cómo se aplican los permisos de sesión
+
+1. Los permisos del sitio se unen con los de la delegación, que prevalecen (`classes/session_capabilities.php:96`).
+2. **Permitir** y **Prohibir** van en un rol que existe solo en la sesión.
+3. **Prevenir** va en una copia de cada rol de la cuenta, también en sus cursos (`classes/session_capabilities.php:422`).
+4. En la siguiente petición se quita todo y se aplica de nuevo (`classes/session_capabilities.php:482`).
 
 ## Clases de diseño
 
-![Clases de diseño](./class-diagram.svg)
+![Paquetes](./class-diagram.svg)
+
+### Delegaciones
+
+![Delegaciones](./class-diagram-delegations.svg)
+
+### Sesiones y permisos
+
+![Sesiones y permisos](./class-diagram-sessions.svg)
 
 ## Componentes
 
 ![Componentes](./components/components.svg)
 
-El plugin se apoya en cinco partes de Moodle: el acceso como otro usuario, el sistema de capacidades, el registro de eventos, la mensajería y la base de datos. No añade ninguna tabla a ellas ni cambia el núcleo.
-
-## Listas
-
-Cada lista (los usuarios autorizados, las delegaciones, las cuentas de una persona y la actividad de una delegación) se dibuja igual, como pide el sistema de diseño de Didactika:
-
-| Qué | Cómo | Código |
-| --- | --- | --- |
-| Altura | El recuadro de cada tabla ocupa lo que le deja la ventana desde donde empieza, menos su paginador, y nunca menos de 18 rem, sea cual sea su contenido; las filas se desplazan dentro, bajo un encabezado siempre a la vista. En un teléfono, el recuadro es tan alto como sus filas y se desplaza la página. | `scss/_tables.scss`, `amd/src/local/ui/fit_height.js` |
-| Líneas | El recuadro conserva siempre el espacio de su barra de desplazamiento, así las columnas no se mueven cuando las filas lo superan, y la última fila conserva su línea. | `scss/_tables.scss` |
-| Columnas | Cada columna indica qué contiene (un nombre, un estado, una fecha, las acciones) y toma el ancho de ese tipo, desde el primer momento y mientras cargan las filas. | `scss/_tables.scss` |
-| Paginador | Filas por página ofrece los tamaños menores que la lista, y Todos. | `templates/list/pager.mustache` |
-| Desplazamiento lateral | Cuando las columnas no caben, la casilla y la primera columna siguen a la vista mientras las demás se desplazan. | `scss/_tables.scss` |
-| Acciones de fila | Todas las filas dibujan los mismos botones. Los que no se pueden usar, por el estado de la delegación o por los permisos de la persona, están desactivados, en gris y sin tooltip. | `templates/list/delegations_table.mustache` |
-| Tooltips | Un solo listener muestra los títulos de la página en el tooltip del tema. Un texto que se lee entero no lo tiene. | `amd/src/local/ui/tips.js` |
-
 ## Modelo de datos
 
 ![Modelo de datos](./data-model/data-model.svg)
 
-## Realizaciones de los casos de uso
+## Despliegue
+
+![Despliegue](./deployment/deployment.svg)
+
+## Configuración del proyecto
+
+[Lenguajes, framework, pruebas y ajustes](./project-configuration.md)
+
+## Realizaciones de casos de uso
 
 | ID | Caso de uso | Secuencia |
 | --- | --- | --- |
@@ -53,4 +68,18 @@ Cada lista (los usuarios autorizados, las delegaciones, las cuentas de una perso
 | UC-002 | [Abrir una cuenta delegada](./use-cases/openDelegatedAccount/README.md) | [secuencia](./use-cases/openDelegatedAccount/sequence.svg) |
 | UC-003 | [Editar los permisos de sesión](./use-cases/editSessionPermissions/README.md) | [secuencia](./use-cases/editSessionPermissions/sequence.svg) |
 | UC-004 | [Revocar delegaciones](./use-cases/revokeDelegations/README.md) | [secuencia](./use-cases/revokeDelegations/sequence.svg) |
-| UC-005 | [Revisar la actividad delegada](./use-cases/reviewActivity/README.md) | [secuencia](./use-cases/reviewActivity/sequence.svg) |
+| UC-005 | [Revisar la actividad de una delegación](./use-cases/reviewActivity/README.md) | [secuencia](./use-cases/reviewActivity/sequence.svg) |
+| UC-006 | [Editar el periodo de delegaciones](./use-cases/editDelegations/README.md) | [secuencia](./use-cases/editDelegations/sequence.svg) |
+| UC-007 | [Buscar personas y delegaciones](./use-cases/findDelegations/README.md) | [secuencia](./use-cases/findDelegations/sequence.svg) |
+| UC-008 | [Abrir una delegación](./use-cases/openDelegation/README.md) | [secuencia](./use-cases/openDelegation/sequence.svg) |
+| UC-009 | [Buscar mis cuentas delegadas](./use-cases/findAccounts/README.md) | [secuencia](./use-cases/findAccounts/sequence.svg) |
+| UC-010 | [Verificar una sesión delegada](./use-cases/verifySession/README.md) | [secuencia](./use-cases/verifySession/sequence.svg) |
+| UC-011 | [Cambiar los permisos de varias delegaciones](./use-cases/changePermissions/README.md) | [secuencia](./use-cases/changePermissions/sequence.svg) |
+| UC-012 | [Notificar a las personas de una delegación](./use-cases/notifyPeople/README.md) | [secuencia](./use-cases/notifyPeople/sequence.svg) |
+| UC-013 | [Enviar una notificación de prueba](./use-cases/testNotification/README.md) | [secuencia](./use-cases/testNotification/sequence.svg) |
+| UC-014 | [Establecer los límites del sitio](./use-cases/setSiteLimits/README.md) | [secuencia](./use-cases/setSiteLimits/sequence.svg) |
+| UC-015 | [Configurar las notificaciones](./use-cases/configureNotifications/README.md) | [secuencia](./use-cases/configureNotifications/sequence.svg) |
+| UC-016 | [Sincronizar delegaciones con otro sistema](./use-cases/syncDelegations/README.md) | [secuencia](./use-cases/syncDelegations/sequence.svg) |
+| UC-017 | [Exportar los datos de una persona](./use-cases/exportUserData/README.md) | [secuencia](./use-cases/exportUserData/sequence.svg) |
+| UC-018 | [Eliminar los datos de una persona](./use-cases/deleteUserData/README.md) | [secuencia](./use-cases/deleteUserData/sequence.svg) |
+| UC-019 | [Revocar las delegaciones de una cuenta eliminada](./use-cases/revokeDeletedAccount/README.md) | [secuencia](./use-cases/revokeDeletedAccount/sequence.svg) |

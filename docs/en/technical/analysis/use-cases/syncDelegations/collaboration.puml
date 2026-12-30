@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Integration" as actor1
+
+package "Integration" as pkg {
+  rectangle "Incoming" <<externalLayer>> {
+    boundary "WebService" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DelegationController" as DelegationController
+    control "ActivityRecordController" as ActivityRecordController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Delegation" as Delegation
+    entity "AuthorisedUser" as AuthorisedUser
+    entity "ActivityRecord" as ActivityRecord
+  }
+}
+
+actor1 -down-> view : 1: function and token
+view -down-> DelegationController : 2: checkPermission(), checkPage()
+view -down-> DelegationController : 3: createDelegations(pairs)
+DelegationController -down-> Delegation : 4: findCurrent(), addDelegation()
+view -down-> DelegationController : 5: revokeDelegations(delegations, confirmed)
+DelegationController -down-> AuthorisedUser : 6: canUseDelegations() : boolean
+view -down-> ActivityRecordController : 7: listActivity(delegation, period)
+ActivityRecordController -down-> ActivityRecord : 8: readEvents(period)
+
+@enduml

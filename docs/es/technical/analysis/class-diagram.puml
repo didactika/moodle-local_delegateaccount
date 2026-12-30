@@ -1,34 +1,45 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
-top to bottom direction
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
 
-class "Página de delegaciones" as ManageScreen <<boundary>>
-class "Página de mis cuentas" as AccountsScreen <<boundary>>
-class "Editor de permisos" as PermissionScreen <<boundary>>
-class "Menú de usuario" as UserMenu <<boundary>>
+package "Cuentas delegadas" {
+  rectangle "Control" <<controlLayer>> {
+    control DelegationController
+    control SessionPermissionController
+    control SessionController
+    control ActivityRecordController
+    control NotificationController
+    control SiteLimitsController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Límites del sitio" as SiteLimits
+    entity "Cuenta delegada" as DelegatedAccount
+    entity "Delegación" as Delegation
+    entity "Permiso de sesión" as SessionPermission
+    entity "Usuario autorizado" as AuthorisedUser
+    entity "Sesión delegada" as DelegatedSession
+    entity "Registro de actividad" as ActivityRecord
+    entity "Notificación" as Notification
+  }
+}
 
-class "Gestor de delegaciones" as DelegationManager <<control>>
-class "Guardián de la sesión" as SessionGuard <<control>>
-class "Política de permisos" as PermissionPolicy <<control>>
-class "Permisos de sesión" as SessionPermissions <<control>>
-class "Notificador" as Notifier <<control>>
+DelegationController --> SiteLimits
+DelegationController --> DelegatedAccount
+DelegationController --> Delegation
+SessionPermissionController --> SessionPermission
+SessionController --> AuthorisedUser
+SessionController --> DelegatedSession
+ActivityRecordController --> ActivityRecord
+DelegationController --> AuthorisedUser
+NotificationController --> Notification
+SiteLimitsController --> SiteLimits
 
-class Delegation <<entity>>
-class SessionPermission <<entity>>
-class "Usuario de Moodle" as MoodleUser <<entity>>
-
-ManageScreen --> DelegationManager
-AccountsScreen --> DelegationManager
-UserMenu --> DelegationManager
-PermissionScreen --> SessionPermissions
-DelegationManager --> PermissionPolicy
-DelegationManager --> Delegation
-DelegationManager --> Notifier
-DelegationManager --> SessionGuard
-SessionGuard --> SessionPermissions
-SessionPermissions --> SessionPermission
-Delegation --> MoodleUser
+legend
+  Sin dibujar: las fronteras, en el diagrama de cada paquete,
+y los enlaces de un solo caso de uso, en su colaboración
+end legend
 
 @enduml

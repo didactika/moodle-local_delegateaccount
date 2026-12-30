@@ -1,14 +1,13 @@
 @startsalt
-{
-  {* Inicio | Área personal | Mis cursos }
-  ==
-  Mis cuentas delegadas
-  --
+{+
+  <b>Menú de usuario
   {
-    Carmen Vidal | El acceso termina: 11 de diciembre de 2026 | [ Abrir la cuenta ]
-    Pablo Soler | Sin fecha de fin | [ Abrir la cuenta ]
+    Perfil
+    <b>Cuentas delegadas
+    ==
+    [Sam Muestra]
+    [Alex Ejemplo]
+    [Ver todas las cuentas delegadas]
   }
-  --
-  <&info> Todo lo que haga en ellas queda registrado con su nombre y con el de la cuenta.
 }
 @endsalt

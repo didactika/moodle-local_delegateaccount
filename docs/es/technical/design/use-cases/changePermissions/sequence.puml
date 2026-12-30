@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrador" as A
+participant "cuadro" as dlg
+participant "update_session_permissions" as ws
+participant "session_capabilities" as caps
+A -> dlg : permisos, o un origen
+dlg -> ws : execute(selection, changes, copyfrom, replace)
+ws -> ws : resolve_selection(), changes_to_map()
+ws --> A : A3 solo los administradores permiten
+ws --> A : A4 confirmar que se levantan restricciones
+alt cambios
+  ws -> caps : update_many()
+else A1 combinar, A2 sustituir
+  ws -> caps : copy()
+end
+ws --> A : count
+
+@enduml

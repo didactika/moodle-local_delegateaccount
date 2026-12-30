@@ -19,9 +19,10 @@ Análisis: [README](../../../analysis/use-cases/revokeDelegations/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `manager::revoke_delegations` | servicio | `classes/manager.php` |
-| `manager::end_sessions` | servicio | `classes/manager.php` |
-| Función externa `revoke_delegations` | servicio | `classes/external/revoke_delegations.php` |
+| `confirmRevoke` | script | `amd/src/local/delegations/actions.js:86` |
+| `revoke_delegations::execute` | servicio web | `classes/external/revoke_delegations.php:56` |
+| `manager::revoke_delegations` | método | `classes/manager.php:638` |
+| `manager::end_sessions` | método | `classes/manager.php:435` |
 
 ## Secuencia
 
@@ -31,13 +32,11 @@ Análisis: [README](../../../analysis/use-cases/revokeDelegations/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `revoke_delegations(ids, confirm)` | los ids y la confirmación | cuántas se revocaron | límite masivo superado, sin confirmación |
+| `local_delegateaccount_revoke_delegations` | `delegationids`, `confirm` | `revokedcount` | `invalidparameter`, `error_maxbulkoperations` |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_delegateaccount` | actualización |
-| `logstore_standard_log` | inserción (un evento por delegación) |
-| `local_delegateaccount_sess` | borrado |
-| `sessions` | borrado |
+| `local_delegateaccount` | actualizar `timerevoked`, `userrevoked`, `activekey` |
+| `local_delegateaccount_sess` | eliminar |

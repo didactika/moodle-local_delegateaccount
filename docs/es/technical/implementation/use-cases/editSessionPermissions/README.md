@@ -19,13 +19,19 @@ Diseño: [README](../../../design/use-cases/editSessionPermissions/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `session_capabilities::update` | servicio | `classes/session_capabilities.php` | sí |
-| `session_capabilities::apply` | servicio | `classes/session_capabilities.php` | sí |
-| Editor de permisos | AMD | `amd/src/permission_editor.js`, `amd/src/local/permissions/` | sí |
+| `permission_editor` | script | `amd/src/permission_editor.js:33` | sí |
+| `get_session_permissions::execute` | servicio web | `classes/external/get_session_permissions.php:62` | sí |
+| `save_session_permissions::execute` | servicio web | `classes/external/save_session_permissions.php:60` | sí |
+| `session_capabilities::update` | método | `classes/session_capabilities.php:182` | sí |
+| `session_capabilities::get_weakened` | método | `classes/session_capabilities.php:320` | sí |
+| `admin_setting_sessioncapabilities` | clase | `classes/admin_setting_sessioncapabilities.php:32` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Las excepciones se guardan y se aplican | flujo principal, RN-007 | `tests/session_capabilities_test.php` |
-| Servicios web | flujo principal, A1 | `tests/external/session_permissions_test.php` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| An override of a delegation applies to the session it opens | flujo principal | `tests/behat/delegated_accounts.feature:86` | pasa |
+| only_administrators_can_allow | A4, RN-018 | `tests/external/session_permissions_test.php:139` | pasa |
+| Lifting a restriction of the site for one delegation asks for a second confirmation | A5, RN-016 | `tests/behat/delegated_accounts.feature:122` | pasa |
+| delegation_overrides_win_over_site | RN-019 | `tests/session_capabilities_test.php:81` | pasa |
+| Sin prueba automática | A1, A2, A3 |  | sin ejecutar |

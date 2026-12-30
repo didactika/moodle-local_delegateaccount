@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "openDelegation" as openDelegation {
+  state "Resumen con el historial" as Summary
+  state "Resumen sin acciones" as Closed
+  state "Historial con un usuario eliminado" as Unknown
+  state "Pestaña de permisos" as Permissions
+  state revoked <<choice>>
+  state author <<choice>>
+  [*] -down[bold]-> revoked : selecciona la cuenta
+  revoked -left[dashed]-> Closed : [revocada] A1
+  revoked -down[bold]-> author : [vigente]
+  author -down[bold]-> Summary : [autor conocido]
+  author -down[dashed]-> Unknown : [cuenta eliminada] A2
+  Summary -down[dashed]-> Permissions : abre la pestaña A3
+  Permissions -up-> Summary
+  Summary -down[bold]-> [*]
+  Unknown -down-> [*]
+  Closed -down-> [*]
+}
+
+@enduml

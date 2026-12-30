@@ -1,18 +1,30 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Administrator" as user <<actor>>
-class "Permission editor" as screen <<boundary>>
-class "Session permissions" as permissions <<control>>
-class "Permission policy" as policy <<control>>
-class "Session permission" as override <<entity>>
+actor "Administrator" as actor1
 
-user --> screen : 1: sets capabilities
-screen --> policy : 2: may this user manage permissions?
-screen --> permissions : 3: update(delegation, changes)
-permissions --> override : 4: validates and writes
+package "Permissions" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "EditSessionPermissionsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "SessionPermissionController" as SessionPermissionController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "SessionPermission" as SessionPermission
+    entity "DelegatedSession" as DelegatedSession
+  }
+}
+
+actor1 -down-> view : 1: permission of a capability
+view -down-> SessionPermissionController : 2: mayEdit(delegation) : boolean
+view -down-> SessionPermissionController : 3: savePermissions(delegation, changes)
+SessionPermissionController -down-> SessionPermission : 4: readPermissions(), checkChanges()
+SessionPermissionController -down-> SessionPermission : 5: findLifted(changes)
+SessionPermissionController -down-> DelegatedSession : 6: applyFromNextPage()
 
 @enduml

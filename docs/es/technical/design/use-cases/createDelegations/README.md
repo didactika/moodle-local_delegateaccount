@@ -19,11 +19,12 @@ Análisis: [README](../../../analysis/use-cases/createDelegations/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| Función web `create_delegations` | servicio | `classes/external/create_delegations.php` |
-| `manager::create_delegations` | servicio | `classes/manager.php` |
-| `manager::validate_users`, `validate_period`, `validate_delegation_limit` | validación | `classes/manager.php` |
-| `notification_manager::notify` | servicio | `classes/notification_manager.php` |
-| Evento `delegation_created` | evento | `classes/event/delegation_created.php` |
+| `create` | script | `amd/src/create.js:32` |
+| `assign_dynamic_form::validation` | método | `classes/form/assign_dynamic_form.php:100` |
+| `assign_dynamic_form::process_dynamic_submission` | método | `classes/form/assign_dynamic_form.php:164` |
+| `manager::create_delegations` | método | `classes/manager.php:516` |
+| `get_authorised_user_options::execute` | servicio web | `classes/external/get_authorised_user_options.php:54` |
+| `get_delegated_account_options::execute` | servicio web | `classes/external/get_delegated_account_options.php:54` |
 
 ## Secuencia
 
@@ -33,12 +34,11 @@ Análisis: [README](../../../analysis/use-cases/createDelegations/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `create_delegations(realuserids, delegateduserids, options)` | ids de usuario, `timestart`, `timeend`, `notificationmode` | número de delegaciones creadas | periodo no válido, usuarios no válidos, límite de la acción, límite por persona |
+| `local_delegateaccount_create_delegations` | `realuserids`, `delegateduserids`, `timestart`, `timeend`, `notificationmode` | un resultado por pareja | `error_invalidperiod`, `error_maxbulkoperations`, `error_maxdelegations`, `error_ineligibleuser`, `error_privilegedtarget` |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_delegateaccount` | inserción |
-| `user` | lectura |
-| `logstore_standard_log` | inserción (un evento por delegación) |
+| `local_delegateaccount` | crear; cerrar la caducada |
+| `local_delegateaccount_caps` | crear la copia |

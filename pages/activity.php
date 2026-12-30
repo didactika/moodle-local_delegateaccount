@@ -66,7 +66,7 @@ $day = fn(int $time): string => (new DateTimeImmutable('@' . $time))->setTimezon
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_delegateaccount/activity/page', [
     'id' => 'lda-activity',
-    'config' => json_encode(['delegationid' => $delegationid]),
+    'config' => json_encode(['delegationid' => $delegationid, 'timezone' => core_date::get_user_timezone()]),
     'subtitle' => get_string('activity_subtitle', 'local_delegateaccount', $names),
     'period' => get_string('activity_period', 'local_delegateaccount', (object)[
         'timestart' => userdate((int)$delegation->timestart),

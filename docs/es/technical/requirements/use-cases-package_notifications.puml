@@ -1,0 +1,26 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrador" as A_Administrator
+actor "Sistema" as A_System
+
+rectangle "local_delegateaccount" {
+  package "Notificaciones" {
+    usecase "Notificar a las personas de una delegación" as UC_notifyPeople
+    usecase "Enviar una notificación de prueba" as UC_testNotification
+    usecase "Configurar las notificaciones" as UC_configureNotifications
+  }
+}
+
+A_System --> UC_notifyPeople
+A_Administrator --> UC_testNotification
+A_Administrator --> UC_configureNotifications
+
+legend
+  No dibujados: 16 casos de uso de otros paquetes
+end legend
+
+@enduml

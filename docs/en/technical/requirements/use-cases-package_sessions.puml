@@ -1,0 +1,26 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Authorised user" as A_AuthorisedUser
+actor "System" as A_System
+
+rectangle "local_delegateaccount" {
+  package "Sessions" {
+    usecase "Open a delegated account" as UC_openDelegatedAccount
+    usecase "Find my delegated accounts" as UC_findAccounts
+    usecase "Verify a delegated session" as UC_verifySession
+  }
+}
+
+A_AuthorisedUser --> UC_openDelegatedAccount
+A_AuthorisedUser --> UC_findAccounts
+A_System --> UC_verifySession
+
+legend
+  Not drawn: 16 use cases of other packages
+end legend
+
+@enduml

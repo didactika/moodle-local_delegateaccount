@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "changePermissions" as changePermissions {
+  state "Eligiendo qué hacer" as Mode
+  state "Copiados sobre lo que tienen" as Merged
+  state "Copiados en lugar de lo que tienen" as Replaced
+  state "Sin guardar" as Refused
+  state "Segunda confirmación" as Again
+  state "Aplicados a todas" as Applied
+  state safe <<choice>>
+  [*] -down[bold]-> Mode : permisos de sesión de la selección
+  Mode -left[dashed]-> Merged : copiar y añadir A1
+  Mode -down[dashed]-> Replaced : copiar y sustituir A2
+  Mode -down[bold]-> safe : buscar capacidades y aplicar
+  safe -left[dashed]-> Refused : error: [Permitir, no es administrador] A3
+  safe -down[dashed]-> Again : [levanta una restricción] A4
+  Again -left-> Refused : no
+  Again -down-> Applied : sí
+  safe -down[bold]-> Applied : [sin riesgo]
+  Merged -down-> Applied
+  Replaced -down-> Applied
+  Refused -down-> [*]
+  Applied -down[bold]-> [*]
+}
+
+@enduml

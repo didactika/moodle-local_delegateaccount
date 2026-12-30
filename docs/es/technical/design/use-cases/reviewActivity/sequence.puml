@@ -2,25 +2,20 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Administrador" as actor
-participant "Pantalla de actividad" as js
-participant "get_activity_list" as service
-participant "manager" as manager
-participant "Lector del registro de Moodle" as log
-
-actor -> js : palabras o un periodo
-js -> service : delegación, fechas, palabras, página
-service -> manager : get_delegation_activity_page(...)
-manager -> manager : get_log_reader()
-alt sin almacén de registros SQL
-  manager --> service : sin registro
-  service --> actor : explica que no hay nada que leer
-else
-  manager -> log : eventos de la cuenta dentro del periodo de la delegación
-  log --> manager : filas
-  manager --> service : página de eventos
-  service --> actor : el informe
-end
+actor "Gestor" as A
+participant "informe" as rep
+participant "get_activity_list" as ws
+participant "manager" as mgr
+participant "registro de Moodle" as L
+A -> rep : palabras, días
+rep -> ws : execute(delegationid, search, datefrom, dateto)
+ws -> mgr : get_delegation_activity_page()
+mgr -> mgr : get_log_reader()
+mgr --> A : A1 sin registro
+mgr -> mgr : límites de la delegación (A2), sin eventos anónimos (A3)
+mgr -> L : get_events_select()
+ws --> A : eventos, primero los más recientes
 
 @enduml

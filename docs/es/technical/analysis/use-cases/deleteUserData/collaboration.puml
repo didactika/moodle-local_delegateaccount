@@ -1,0 +1,35 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Sistema" as actor1
+
+package "Privacidad" as pkg {
+  rectangle "Entrada" <<externalLayer>> {
+    boundary "PrivacyDeletion" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DelegationController" as DelegationController
+    control "SessionController" as SessionController
+    control "SessionPermissionController" as SessionPermissionController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Delegación" as Delegation
+    entity "Sesión delegada" as DelegatedSession
+    entity "Permiso de sesión" as SessionPermission
+  }
+}
+
+actor1 -down-> view : 1: persona
+view -down-> DelegationController : 2: deleteData(user)
+DelegationController -down-> Delegation : 3: findOwn(user)
+DelegationController -right-> SessionController : 4: endSessions(delegations)
+SessionController -down-> DelegatedSession : 5: end()
+DelegationController -right-> SessionPermissionController : 6: deletePermissions(delegations)
+SessionPermissionController -down-> SessionPermission : 7: remove()
+DelegationController -down-> Delegation : 8: deleteOwn(), clearUser()
+
+@enduml

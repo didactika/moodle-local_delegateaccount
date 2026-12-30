@@ -1,0 +1,23 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Gestor" as A_Manager
+
+rectangle "local_delegateaccount" {
+  package "Auditoría" {
+    usecase "Revisar la actividad de una delegación" as UC_reviewActivity
+    usecase "Abrir una delegación" as UC_openDelegation
+  }
+}
+
+A_Manager --> UC_reviewActivity
+A_Manager --> UC_openDelegation
+
+legend
+  No dibujados: 17 casos de uso de otros paquetes
+end legend
+
+@enduml

@@ -1,0 +1,35 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "verifySession" as verifySession {
+  state "Comprobando el acceso de nuevo" as Checking
+  state "Identificador nuevo guardado" as Remembered
+  state "Permisos aplicados" as Applied
+  state "Sesión terminada, motivo en la página de acceso" as Ended
+  state "Sesión terminada, sin redirigir" as Silent
+  state "Nada que hacer" as Nothing
+  state delegated <<choice>>
+  state access <<choice>>
+  state same <<choice>>
+  [*] -down[bold]-> delegated : empieza la petición
+  delegated -left[dashed]-> Nothing : [sesión normal] A1
+  Nothing -down-> [*]
+  delegated -down[bold]-> Checking : [delegada]
+  Checking -down[bold]-> access
+  access -left[dashed]-> Ended : [no permitido] A2
+  access -down[dashed]-> Silent : [no permitido, desde un script] A3
+  access -down[bold]-> same : [permitido]
+  same -left[dashed]-> Remembered : [identificador cambiado] A4
+  same -down[bold]-> Applied : [mismo identificador]
+  Remembered -down-> Applied
+  Applied -down[bold]-> [*] : registra el uso
+  Ended -down-> [*]
+  Silent -down-> [*]
+}
+
+@enduml

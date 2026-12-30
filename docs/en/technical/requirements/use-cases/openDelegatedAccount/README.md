@@ -2,21 +2,23 @@
 id: UC-002
 name: openDelegatedAccount
 title: Open a delegated account
-actor: Authorised user
+actor: AuthorisedUser
 package: Sessions
 status: draft
 origin: code
 sourceOfTruth: code
 requirement: RF-003
-includes: 
-extends: 
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
 # UC-002 Open a delegated account
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
-| [Use cases](../../use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/openDelegatedAccount/README.md) | [Design](../../../design/use-cases/openDelegatedAccount/README.md) | [Implementation](../../../implementation/use-cases/openDelegatedAccount/README.md) | [Tests](../../../implementation/use-cases/openDelegatedAccount/README.md#tests) |
+| [Use cases](../../../requirements/use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/openDelegatedAccount/README.md) | [Design](../../../design/use-cases/openDelegatedAccount/README.md) | [Implementation](../../../implementation/use-cases/openDelegatedAccount/README.md) | [Tests](../../../implementation/use-cases/openDelegatedAccount/README.md#tests) |
 
 ## Use-case information
 
@@ -24,52 +26,53 @@ extends:
 | --- | --- |
 | Actor | Authorised user |
 | Package | Sessions |
-| Goal | Work inside an account the user is delegated, and leave it. |
+| Goal | Work in an account that has been delegated to the person, and leave it. |
 | Type | Primary, essential |
 | Level | User goal |
-| Requirement | RF-003, RF-004 |
+| Requirement | RF-003 |
 | Domain entities | Delegation, AuthorisedUser, DelegatedAccount, DelegatedSession, SessionPermission |
 
 ## Context
 
-The authorised user needs to see or do something as another person. The plugin lets them do it through Moodle's own login-as, but only while the delegation is valid, and it keeps checking.
+The plugin uses the **Log in as** of Moodle, only while the delegation allows it. The log of Moodle keeps every action with both names.
+
+How it is done: [Use a delegated account](page:guides/teachers/use-a-delegated-account).
 
 ## Preconditions
 
-- The user is signed in, active, and a site administrator or holder of `local/delegateaccount:use`.
-- An active delegation exists from the user to the account.
+- The person is a site administrator or holds `local/delegateaccount:use`.
+- The delegation is active.
 
 ## Postconditions
 
-- Success: the user works as the account; Moodle's log records every action under both names; the session is marked with its delegation.
-- Failure: the user stays in their own account and sees why access was refused.
+- Success: The person is in the account, with the session permissions of the delegation, and the last use is recorded.
+- Failure: The person stays in their own account and sees why.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Opens **Delegated accounts** in the user menu. | Lists the accounts the user may open, from their active delegations. |
-| 2 | Chooses an account. | Re-checks the use right, the delegation, the state of the account and the administrator protection. |
-| 3 | | Starts Moodle's login-as, marks the user of the session (`$USER`) with the delegation id and applies the session permissions. |
-| 4 | Works in the account. | On each request verifies the delegation and re-applies the permissions. |
-| 5 | Logs out. | Ends the session. |
+| 1 | Opens **Delegated accounts** in the user menu and chooses an account. | Checks again the person, the delegation and the account, and starts the session in the account, on its Dashboard. |
+| 2 | Works in the account and logs out. | Ends the session. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 2 | The user is not allowed or the delegation does not exist. | Refuses with `error_unauthorised`. | End |
-| A2 | 2 | The account is deleted, suspended or the guest. | Refuses with `error_targetunavailable`. | End |
-| A3 | 2 | The account is a site administrator and the protection is on. | Refuses with `error_privilegedtarget`. | End |
-| A4 | 4 | The delegation is revoked, expires or the account is suspended. | Logs the user out and explains why on the login page. | End |
+| A1 | 1 | The delegation is no longer active, or the person has lost the permission. | Goes back to **My delegated accounts** and says that access is not allowed. | End |
+| A2 | 1 | The account is suspended, deleted or the guest. | Goes back and says that it cannot be used. | End |
+| A3 | 1 | The account is of a site administrator and they are protected. | Goes back and says that it cannot be delegated. | End |
+| A4 | 1 | The person is already logged in as someone else. | Asks to return to their own account first. | End |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
-| RN-003 | Access is checked every time. |
-| RN-004 | Administrators are protected by default. |
-| RN-006 | A session that stops being valid is ended. |
+| RN-001 | A delegation is active when it is not revoked, its start has been reached and its end has not. |
+| RN-003 | Access is checked every time it is asked for: the person is active and has the permission, the delegation is active and the account is available. |
+| RN-004 | The account of a site administrator cannot be delegated or opened while the site protects them. |
+| RN-026 | During a delegated session, the person enters the courses that the account can enter, although they could not with their own. |
+| RN-027 | The last use of a delegation is recorded at most once a minute, and a script of a page does not count. |
 
 ## Specification
 

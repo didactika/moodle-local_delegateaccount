@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Integration" as I
+participant "function" as ws
+participant "permission" as perm
+participant "manager" as mgr
+I -> ws : parameters, token
+ws -> perm : require_action()
+perm --> I : A1 no permission
+ws -> ws : validate_page()
+ws --> I : A2 page too large
+alt read
+  ws -> mgr : get_delegations_page()
+else create
+  ws -> mgr : create_delegations()
+  ws --> I : created; A3 unchanged
+else revoke
+  ws --> I : A4 confirm is needed
+  ws -> mgr : revoke_delegations()
+end
+ws --> I : answer
+
+@enduml

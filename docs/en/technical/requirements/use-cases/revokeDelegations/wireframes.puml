@@ -1,13 +1,8 @@
 @startsalt
-{
-  {* Authorised users | Users without permission | All delegations }
-  ==
-  { "Search people and accounts" | ^Active^ }
-  {#
-    [X] | Delegated account | Authorised user | Status
-    [X] | Carmen Vidal | Marta Ruiz | Active
-    [X] | Pablo Soler | Marta Ruiz | Active
-  }
-  2 selected | [ Edit period ] | [ Session permissions ] | [ Revoke ]
+{+
+  <b>Revoke 2 delegations?
+  Access ends at once, also in a session that is open now.
+  The history and the activity are kept.
+  {[Cancel] | [Revoke 2 delegations]}
 }
 @endsalt

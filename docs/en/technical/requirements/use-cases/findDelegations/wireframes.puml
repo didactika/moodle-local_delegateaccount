@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Delegated accounts
+  {/ <b>Authorised users | Users without permission | All delegations }
+  {"Search people and accounts " | ^Status^ | [Create delegations]}
+  {#
+    Authorised user | Accounts in use | Next change
+    Alex Sample | 2 | Ends on 15 January
+    Robin Doe | None in use | Nothing planned
+  }
+}
+@endsalt

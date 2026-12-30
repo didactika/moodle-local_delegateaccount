@@ -1,15 +1,12 @@
 @startsalt
-{
-  {* Resumen | Permisos de sesión }
-  ==
-  Permisos de sesión - Marta Ruiz como Carmen Vidal
-  --
-  { "Nombre o capacidad    " | ^Todos los componentes^ | ^Permiso^ }
+{+
+  <b>Permisos de sesión
+  {"Buscar capacidades   " | ^Componente^}
   {#
-    Capacidad | Permiso
-    moodle/course:delete | (X) No establecido ( ) Permitir ( ) Impedir ( ) Prohibir
-    moodle/user:update | ( ) No establecido ( ) Permitir (X) Impedir ( ) Prohibir
+    Capacidad | Sitio | Permiso
+    moodle/user:update | No ajustado | ^Prevenir^
+    moodle/course:delete | Prohibir | ^No ajustado^
   }
-  Cambios sin guardar: 1 | [ Descartar ] | [ Guardar cambios ]
+  {Cambios sin guardar: 1 | [Descartar] | [Guardar cambios]}
 }
 @endsalt

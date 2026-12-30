@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Authorised user" as A
+participant "extend_user_menu" as menu
+participant "accounts.php" as page
+participant "get_my_accounts" as ws
+participant "listing" as ls
+A -> menu : opens the user menu
+menu --> A : submenu, A2 a link, A1 and A3 nothing
+A -> page : view all
+page -> ls : my_accounts()
+page --> A : accounts; A1 none yet
+A -> ws : search
+ws -> ls : my_accounts()
+ws --> A : accounts that match
+
+@enduml

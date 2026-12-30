@@ -1,0 +1,35 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Sistema" as actor1
+
+package "Sesiones" as pkg {
+  rectangle "Entrada" <<externalLayer>> {
+    boundary "MoodleRequest" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "SessionController" as SessionController
+    control "DelegationController" as DelegationController
+    control "SessionPermissionController" as SessionPermissionController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Sesión delegada" as DelegatedSession
+    entity "Delegación" as Delegation
+    entity "Permiso de sesión" as SessionPermission
+  }
+}
+
+actor1 -down-> view : 1: petición
+view -down-> SessionController : 2: verifySession()
+SessionController -down-> DelegatedSession : 3: isDelegated() : boolean
+SessionController -right-> DelegationController : 4: checkAccess(user, account)
+DelegationController -down-> Delegation : 5: getStatus()
+SessionController -down-> DelegatedSession : 6: endSession(), rememberSession()
+view -down-> SessionPermissionController : 7: applyPermissions(session)
+SessionPermissionController -down-> SessionPermission : 8: readPermissions()
+
+@enduml

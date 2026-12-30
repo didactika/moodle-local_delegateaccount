@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Cuentas delegadas
+  {/ <b>Usuarios autorizados | Usuarios sin permiso | Todas las delegaciones }
+  {"Buscar personas y cuentas " | ^Estado^ | [Crear delegaciones]}
+  {#
+    Usuario autorizado | Cuentas en uso | Próximo cambio
+    Alex Ejemplo | 2 | Termina el 15 de enero
+    Robin Doe | Ninguna en uso | Nada previsto
+  }
+}
+@endsalt

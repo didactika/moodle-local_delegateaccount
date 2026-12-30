@@ -2,32 +2,27 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 70
+top to bottom direction
 
 state "Programada" as Scheduled
 state "Activa" as Active
 state "Caducada" as Expired
 state "Revocada" as Revoked
 
-[*] --> Scheduled : creada con un inicio futuro
-[*] --> Active : creada, inicio alcanzado
-Scheduled --> Active : llega el inicio
-Active --> Expired : llega el fin
-Scheduled --> Revoked : revocada
-Active --> Revoked : revocada
-Expired --> Active : se amplía el periodo
-Expired --> Revoked : revocada
-Expired --> [*]
-Revoked --> [*]
+[*] -down-> Scheduled : createDelegations
+[*] -down-> Active : createDelegations,\nsyncDelegations
+Scheduled -right-> Active : llega su inicio
+Active -right-> Expired : llega su fin
+Expired -up-> Active : editDelegations
+Scheduled -down-> Revoked : revokeDelegations
+Active -down-> Revoked : revokeDelegations,\nrevokeDeletedAccount
+Expired -down-> Revoked : revokeDelegations
+Revoked -down-> [*] : deleteUserData
 
-note right of Revoked
-  Una delegación revocada se queda en la tabla
-  como historial; su activekey pasa a ser su propio id,
-  así que el mismo par se puede delegar otra vez.
-end note
-
-note right of Expired
-  Crearla otra vez inicia una delegación nueva con
-  sus permisos de sesión; esta se queda caducada.
-end note
+legend
+  El estado se calcula con las fechas cada vez que se
+  lee, así que ninguna tarea tiene que cambiarlo.
+end legend
 
 @enduml

@@ -1,0 +1,21 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Integración" as A_Integration
+
+rectangle "local_delegateaccount" {
+  package "Integración" {
+    usecase "Sincronizar delegaciones con otro sistema" as UC_syncDelegations
+  }
+}
+
+A_Integration --> UC_syncDelegations
+
+legend
+  No dibujados: 18 casos de uso de otros paquetes
+end legend
+
+@enduml

@@ -19,16 +19,22 @@ Requisitos: [README](../../../requirements/use-cases/revokeDelegations/README.md
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Página de delegaciones | frontera | Elige las delegaciones y pide confirmación. |
-| Gestor de delegaciones | control | Revoca en una transacción. |
-| Vigilante de sesión | control | Termina las sesiones abiertas por las delegaciones. |
-| Notificador | control | Envía los mensajes cuando la transacción se ha confirmado. |
-| Delegación | entidad | El registro, ahora revocado. |
+| RevokeDelegationsView | frontera | La página que usa el actor. |
+| DelegationController | control | Crea, cambia, revoca y enumera las delegaciones, y decide si se permite un acceso. |
+| SessionController | control | Abre, verifica y termina las sesiones delegadas. |
+| NotificationController | control | Escribe y envía los mensajes de una delegación. |
+| Límites del sitio | entidad | Los ajustes que acotan las delegaciones del sitio. |
+| Delegación | entidad | El permiso de un usuario autorizado para abrir una cuenta, durante un periodo. |
+| Sesión delegada | entidad | Una sesión abierta con una delegación. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | La vista no envía nada. |
+| A2 | `checkLimits` devuelve el límite. |
+| A3 | `findCurrent` la omite. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-Las sesiones se terminan después de confirmar la transacción; una sesión que no se recordó termina igualmente en su siguiente petición, porque cada petición se comprueba.
